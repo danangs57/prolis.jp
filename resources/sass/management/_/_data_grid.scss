@@ -1,0 +1,149 @@
+@use "_variable" as v;
+@use 'mixin' as mx;
+
+@use 'sass:math';
+@use 'sass:list'; // listモジュールをインポート
+$all_width: (
+    ('agent-data-grid', "", ('auto', 170px)),
+    ('category-data-grid', "", ('auto', 100px, 170px)),
+
+);
+
+.admin-container .main .data-grid-container {
+    @each $widths in $all_width {
+        $class: list.nth($widths, 1);
+        $width_line: list.nth($widths, 2);
+        $medias: list.nth($widths, 3);
+
+        .data-grid {
+            &.#{$class} {
+                min-width: #{$width_line};
+                $index: 0; // インデックス用のカウンタ変数を初期化
+
+                @each $value in $medias {
+                    $index: $index + 1; // 各イテレーションでカウンタをインクリメント
+
+                    @if $value !='auto' {
+
+                        .head p:nth-child(#{$index}),
+                        .line p:nth-child(#{$index}) {
+                            width: $value; // 対応する横幅を設定
+                            flex: none !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    button {
+        height: 30px;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 5px 5px;
+        margin-left: auto;
+
+        .page-item {
+            color: v.$colorSkyBlue;
+
+            &.link {
+                margin: 0 5px;
+                border-radius: 5px;
+
+                &.disabled {
+                    pointer-events: none;
+                    opacity: 0.5;
+                    display: none;
+                }
+
+                &.active {
+                    font-weight: bold;
+                    background-color: v.$colorSkyBlue;
+
+                    .page-link {
+                        color: white;
+
+                    }
+                }
+
+                .page-link {
+                    display: block;
+                    line-height: 35px;
+                    width: 35px;
+                    text-align: center;
+
+                    color: v.$fontBlack;
+                    text-decoration: none;
+                    transition: background-color 0.3s;
+                    border-radius: 5px;
+                    color: v.$colorSkyBlue;
+                    border: 1px solid v.$colorSkyBlue;
+
+                    &:hover {
+                        background-color: v.$colorSkyBlue;
+                        color: white
+                    }
+                }
+            }
+
+            &.between {
+                border: none;
+                display: flex;
+                align-items: end;
+                padding: 0 5px;
+            }
+        }
+    }
+
+    .data-grid-header {
+        display: flex;
+        align-items: center;
+
+
+
+        .create {
+            margin: 10px 0px;
+            padding-left: 10px;
+        }
+
+        .search {
+            margin: 10px 0px;
+            padding-left: 10px;
+            display: flex;
+            align-items: center;
+            padding-right: 20px;
+
+            .search-input {
+                margin-right: 10px;
+                height: 30px;
+
+                input {
+                    height: 100%;
+                }
+            }
+        }
+    }
+
+    .search-detail {
+        padding: 10px 10px 0 10px;
+        background-color: v.$colorLightOrange;
+        margin-bottom: 10px;
+
+        button {
+            margin-top: 20px;
+        }
+    }
+}
+
+.search-detail-open {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    color: v.$colorBlueDark;
+    cursor: pointer;
+}

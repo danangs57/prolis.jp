@@ -1,0 +1,277 @@
+@use 'variable';
+
+//初期設定
+$pc: 481px; // PC
+$sp: 480px; // スマホ
+
+@mixin pc {
+    @media (min-width: ($pc)) {
+        @content;
+    }
+}
+
+@mixin sp {
+    @media (max-width: ($sp)) {
+        @content;
+    }
+}
+
+//余白関係
+
+@mixin m_s {
+    margin: 5px;
+}
+
+@mixin m_m {
+    margin: 10px;
+}
+
+@mixin m_l {
+    margin: 15px;
+}
+
+@mixin m_xl {
+    margin: 20px;
+}
+
+@mixin m_t_s {
+    margin-top: 5px;
+}
+
+@mixin m_t_m {
+    margin-top: 10px;
+}
+
+@mixin m_t_l {
+    margin-top: 15px;
+}
+
+@mixin m_t_xl {
+    margin-top: 20px;
+}
+
+@mixin m_r_s {
+    margin-right: 5px;
+}
+
+@mixin m_r_m {
+    margin-right: 10px;
+}
+
+@mixin m_r_l {
+    margin-right: 15px;
+}
+
+@mixin m_r_xl {
+    margin-right: 20px;
+}
+
+@mixin m_b_s {
+    margin-bottom: 5px;
+}
+
+@mixin m_b_m {
+    margin-bottom: 10px;
+}
+
+@mixin m_b_l {
+    margin-bottom: 15px;
+}
+
+@mixin m_b_xl {
+    margin-bottom: 20px;
+}
+
+@mixin m_l_s {
+    margin-left: 5px;
+}
+
+@mixin m_l_m {
+    margin-left: 10px;
+}
+
+@mixin m_l_l {
+    margin-left: 15px;
+}
+
+@mixin m_l_xl {
+    margin-left: 20px;
+}
+
+@mixin p_s {
+    padding: 5px;
+}
+
+@mixin p_m {
+    padding: 10px;
+}
+
+@mixin p_l {
+    padding: 15px;
+}
+
+@mixin p_xl {
+    padding: 20px;
+}
+
+@mixin p_t_s {
+    padding-top: 5px;
+}
+
+@mixin p_t_m {
+    padding-top: 10px;
+}
+
+@mixin p_t_l {
+    padding-top: 15px;
+}
+
+@mixin p_t_xl {
+    padding-top: 20px;
+}
+
+@mixin p_r_s {
+    padding-right: 5px;
+}
+
+@mixin p_r_m {
+    padding-right: 10px;
+}
+
+@mixin p_r_l {
+    padding-right: 15px;
+}
+
+@mixin p_r_xl {
+    padding-right: 20px;
+}
+
+@mixin p_b_s {
+    padding-bottom: 5px;
+}
+
+@mixin p_b_m {
+    padding-bottom: 10px;
+}
+
+@mixin p_b_l {
+    padding-bottom: 15px;
+}
+
+@mixin p_b_xl {
+    padding-bottom: 20px;
+}
+
+@mixin p_l_s {
+    padding-left: 5px;
+}
+
+@mixin p_l_m {
+    padding-left: 10px;
+}
+
+@mixin p_l_l {
+    padding-left: 15px;
+}
+
+@mixin p_l_xl {
+    padding-left: 20px;
+}
+
+//文字関係
+@mixin f_s_s {
+    font-size: 12px;
+}
+
+@mixin f_s_m {
+    font-size: 14px;
+}
+
+@mixin f_s_l {
+    font-size: 16px;
+}
+
+@mixin f_s_xl {
+    font-size: 18px;
+}
+
+//float系
+@mixin float_3 {
+    float: left;
+    width: calc((100% / 3) - (variable.$p_m_s * 2));
+    box-sizing: border-box;
+    margin: variable.$p_m_s;
+}
+
+@mixin float_2 {
+    float: left;
+    width: calc((100% / 2) - (variable.$p_m_s * 2));
+    box-sizing: border-box;
+    margin: variable.$p_m_s;
+}
+
+@mixin pc_float_left_2 {
+    @include pc {
+        float: left;
+        width: calc((100% / 2) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+        margin: variable.$p_m_s;
+    }
+}
+
+@mixin pc_float_left_2 {
+    @include pc {
+        float: left;
+        width: calc((100% / 2) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+        margin: variable.$p_m_s;
+    }
+}
+
+@mixin pc_float_right_2 {
+    @include pc {
+        float: right;
+        width: calc((100% / 2) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+        margin: variable.$p_m_s;
+    }
+}
+
+@mixin pc_float_left_3 {
+    @include pc {
+        float: left;
+        width: calc((100% / 3) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+    }
+
+    margin: variable.$p_m_s;
+}
+
+@mixin pc_float_left_4 {
+    @include pc {
+        float: left;
+        width: calc((100% / 4) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+    }
+
+    margin: variable.$p_m_s;
+}
+
+@mixin pc_float_left_6 {
+    @include pc {
+        float: left;
+        width: calc((100% / 6) - (variable.$p_m_s * 2));
+        box-sizing: border-box;
+    }
+
+    margin: variable.$p_m_s;
+}
+
+//その他
+@mixin background_img {
+    content: '';
+    display: inline-block;
+    background-size: contain;
+    vertical-align: middle;
+    margin-top: -4px;
+}

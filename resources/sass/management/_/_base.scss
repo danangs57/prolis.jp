@@ -1,0 +1,129 @@
+@charset "utf-8";
+@use "_variable" as v;
+@use 'mixin' as mx;
+
+body {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+p,
+li {
+    margin: 0;
+    color: v.$fontBlack;
+    font-size: 13px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+table,
+tr,
+th,
+td {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    margin: 0;
+    margin-block-start: 0em;
+    margin-block-end: 0em;
+    padding-inline-start: 0px;
+
+    li {
+        list-style: none;
+    }
+}
+
+
+
+img {
+    max-width: 100%;
+    max-height: 100%;
+    vertical-align: top;
+}
+
+input,
+select,
+textarea {
+    background-color: #FFFFFF;
+    border: 1px solid v.$colorLightGray;
+    border-radius: 5px;
+    line-height: 30px;
+    padding: 0 5px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: text;
+
+    &::placeholder {
+        color: v.$fontLightGray;
+    }
+
+    &:disabled {
+        background-color: lightgray;
+        cursor: auto;
+        opacity: 1;
+    }
+}
+
+select {
+    cursor: pointer;
+}
+
+input[type=color] {
+    height: 40px;
+}
+
+input[type=checkbox] {
+    cursor: pointer;
+    width: 15px;
+    height: 15px;
+    margin-bottom: 0px;
+    margin-right: 5px;
+    margin-left: 15px;
+    margin-top: 4px;
+}
+
+textarea {
+    padding: 5px;
+    line-height: 150%;
+}
+
+select {
+    height: 40px;
+}
+
+.read-only {
+    select {
+        pointer-events: none;
+    }
+}
+
+
+.success-area {
+    background-color: #65a30c;
+    padding: 10px;
+    width: auto;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+.pc_none {
+    @include mx.pc {
+        display: none;
+    }
+}
+
+.sp_none {
+    @include mx.sp {
+        display: none !important;
+    }
+}

@@ -1,0 +1,154 @@
+@charset "utf-8";
+@use "_variable" as v;
+
+.input-form {
+    margin: 0 0px 25px 0;
+
+    .label {
+        display: flex;
+        align-items: center;
+
+        .tips {
+            font-size: 16px;
+        }
+    }
+
+    &:hover {
+        .label {
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            box-shadow: 0 0 5px 1px #62a3ff;
+        }
+
+
+    }
+
+    input[type=checkbox] {
+        width: 20px;
+        height: 20px;
+    }
+
+    select {
+        height: 33px;
+    }
+
+    .file-img {
+        position: relative;
+
+        a {
+            text-decoration: underline;
+            color: v.$colorBlue;
+        }
+
+        .delete-file-icon {
+            position: absolute;
+            top: -23px;
+            right: -8px;
+            cursor: pointer;
+            cursor: pointer;
+            margin-left: 10px;
+            background-color: red;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+        }
+    }
+}
+
+.input-form-in-div {
+    margin-top: 20px;
+}
+
+.switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    border-radius: 39px;
+    overflow: hidden;
+    cursor: pointer;
+
+    .input[type=checkbox] {
+        display: none;
+    }
+
+    &:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #e9e9eb;
+        -webkit-transition: 0.2s ease-out;
+        transition: 0.2s ease-out;
+    }
+
+    &:after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 24px;
+        height: 24px;
+        display: block;
+        border-radius: 40px;
+        background: #fff;
+        box-shadow: 0 9px 28px -6px rgba(0, 0, 0, 0.3);
+        -webkit-transition: 0.2s ease-out;
+        transition: 0.2s ease-out;
+    }
+
+    &.checked:before {
+        background: v.$colorBlue;
+    }
+
+    &.checked:after {
+        left: 33px;
+        box-shadow: 0 9px 28px -6px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.toggle_switch {
+    display: table;
+    font-size: 34px;
+
+    >input {
+        display: none;
+    }
+
+    >label {
+        display: block;
+        position: relative;
+        width: 1.8em;
+        height: 1em;
+        background-color: v.$colorLightGray;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    >input:checked+label {
+        background-color: v.$colorSkyBlue;
+    }
+
+    >label::before {
+        position: absolute;
+        top: 0.1em;
+        left: 0.1em;
+        width: calc(1em - 0.2em);
+        height: calc(1em - 0.2em);
+        background-color: #fff;
+        transition: 0.5s;
+        content: "";
+        border-radius: 5px;
+    }
+
+    >input:checked+label::before {
+        left: calc(100% - 1em + 0.05em);
+    }
+
+}

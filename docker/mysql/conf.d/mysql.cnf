@@ -1,0 +1,11 @@
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-server = utf8mb4
+collation-server = utf8mb4_bin
+secure-file-priv = ""
+default-time-zone='+9:00'
+
+# caching_sha2_password to mysql_native_password
+default-authentication-plugin = mysql_native_password

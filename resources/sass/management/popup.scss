@@ -1,0 +1,172 @@
+@charset "utf-8";
+@use "_/_variable" as v;
+
+#popup-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.525);
+    z-index: 9;
+    display: none;
+
+    #popup-container-in {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        min-width: 70vw;
+
+        max-width: 80vw;
+        max-height: 80vh;
+        overflow: auto;
+
+        .basic_list {
+            display: flex;
+            padding: 10px 0;
+
+            .popup_side {
+                width: 200px;
+                border: 1px solid v.$colorLightGray;
+                padding: 5px;
+                max-height: calc(80vh - 100px);
+                overflow: auto;
+
+                ul {
+
+                    li {
+                        padding: 10px;
+                        border-bottom: 1px solid v.$colorLightGray;
+                        cursor: pointer;
+
+                        &:hover {
+                            background-color: v.$colorSkyBlue;
+                            color: white;
+                            transition: .3s;
+                        }
+
+                        &.active {
+                            background-color: v.$colorSkyBlue;
+                            color: white;
+                        }
+                    }
+                }
+            }
+
+            .popup_main {
+                margin-left: 10px;
+                flex: 1;
+                min-width: 400px;
+
+                .popup_main_inner {
+                    max-height: calc(80vh - 150px);
+                    overflow: auto;
+                    margin-bottom: 10px;
+                }
+            }
+        }
+
+        .popup_main_full_screen {
+            ul {
+                max-height: calc(80vh - 150px);
+                overflow: auto;
+                border: 1px solid v.$colorLightGray;
+                border-radius: 5px;
+                padding: 10px;
+                margin-bottom: 10px;
+
+                li {
+                    padding: 10px;
+                    border-bottom: 1px solid v.$colorLightGray;
+                    cursor: pointer;
+
+                    &:hover {
+                        background-color: v.$colorSkyBlue;
+                        color: white;
+                        transition: .3s;
+                    }
+
+                    &.active {
+                        background-color: v.$colorSkyBlue;
+                        color: white;
+                    }
+                }
+            }
+
+            .send_user_text {
+                margin-left: auto;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+
+            .send_user_edit_container {
+                display: flex;
+
+                .all_user_list {
+                    width: calc(100% - 320px);
+                    margin-right: 20px;
+
+                    .input-form-parent {
+                        display: flex;
+                    }
+
+                    .title {
+                        margin-bottom: 5px;
+                        font-weight: bold;
+                        text-align: right;
+                    }
+
+                    .input-form {
+                        margin-top: 10px;
+                    }
+
+                    .user-search {
+                        display: flex;
+                        align-items: center;
+
+
+                    }
+
+                    .search-detail {
+                        padding: 10px 10px 0 10px;
+                        background-color: v.$colorLightOrange;
+                        margin-bottom: 10px;
+
+                        button {
+                            margin-top: 20px;
+                        }
+                    }
+                }
+
+                .send_user_list_container {
+                    .title {
+                        margin-top: 10px;
+                        margin-bottom: 5px;
+                        font-weight: bold;
+                        display: flex;
+                        align-items: center;
+                    }
+
+                    .send_user_list {
+                        width: 300px;
+                        min-height: 200px;
+
+                        .mail {
+                            width: 150px;
+                            margin-left: auto;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            -webkit-box-orient: vertical;
+                            -webkit-line-clamp: 1;
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}
