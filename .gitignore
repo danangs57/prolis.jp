@@ -25,3 +25,4 @@ docker/mysql/data/*
 aflac-web-server-develop.pem
 _README.md
 /資料/*
+/_資料/*

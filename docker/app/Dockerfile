@@ -7,6 +7,7 @@ RUN apt-get update \
     zip \
     unzip \
     vim \
+    libzip-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libmcrypt-dev \
@@ -15,7 +16,7 @@ RUN apt-get update \
     libxrender1 \
 && docker-php-ext-configure gd --with-freetype --with-jpeg \
 && docker-php-ext-install -j$(nproc) gd \
-&& docker-php-ext-install pdo_mysql mysqli exif
+&& docker-php-ext-install pdo_mysql mysqli exif zip
 
 RUN apt-get install libicu-dev -y
 RUN docker-php-ext-install intl

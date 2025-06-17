@@ -30,9 +30,6 @@
 
 <body>
     <div class="admin-container">
-        @if (!request()->routeIs('*.auth.*'))
-            <x-managements.left-side />
-        @endif
         {{ $slot }}
         <div id="head-toast">toast-area</div>
         <div id="loading"

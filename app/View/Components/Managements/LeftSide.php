@@ -25,32 +25,7 @@ class LeftSide extends Component
         $me = request()->me;
         $sideList = [];
 
-        $sideList = [
-            [
-                'name' => 'ダッシュボード',
-                'icon' => 'dashboard', // ダッシュボード
-                'routeIs' => 'admin.dashboard',
-                'href' => route('admin.dashboard'),
-            ],
-            [
-                'name' => '代理店一覧',
-                'icon' => 'business', // ダッシュボード
-                'routeIs' => 'admin.agent.*',
-                'href' => route('admin.agent.index'),
-            ],
-            [
-                'name' => '商材一覧',
-                'icon' => 'inventory_2', // 商材
-                'routeIs' => 'admin.item.*',
-                'href' => route('admin.item.index'),
-            ],
-            [
-                'name' => 'カテゴリー一覧',
-                'icon' => 'category', // カテゴリー
-                'routeIs' => 'admin.category.*',
-                'href' => route('admin.category.index'),
-            ]
-        ];
+        $sideList = [];
         return view('components.managements.left-side', compact('sideList', 'me'));
     }
 }

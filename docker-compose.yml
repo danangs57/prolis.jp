@@ -1,7 +1,7 @@
 version: '3'
 services:
   app:
-    container_name: passukuru
+    container_name: sale_estate
     build:
       context: .
       dockerfile: docker/app/Dockerfile
@@ -20,7 +20,7 @@ services:
       - will_net
   mysql:
     platform: linux/amd64
-    container_name: passukuru_mysql
+    container_name: sale_estate_mysql
     image: mysql:8.3
     volumes:
       - ./docker/mysql/conf.d:/etc/mysql/conf.d
@@ -29,7 +29,7 @@ services:
       - "3306:3306"
     command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     environment:
-      - MYSQL_DATABASE=passukuru
+      - MYSQL_DATABASE=sale_estate
       - MYSQL_USERNAME=root
       - MYSQL_PASSWORD=root
       - MYSQL_ROOT_PASSWORD=root
@@ -37,7 +37,7 @@ services:
       - will_net
   phpmyadmin:
     platform: linux/amd64
-    container_name: passukuru_phpmyadmin
+    container_name: sale_estate_phpmyadmin
     image: phpmyadmin/phpmyadmin
     environment:
       - PMA_ARBITRARY=1
@@ -54,7 +54,7 @@ services:
     networks:
       - will_net
   mailhog:
-    container_name: passukuru__mailhog
+    container_name: sale_estate__mailhog
     image: mailhog/mailhog
     ports:
       - 8025:8025

@@ -9,7 +9,8 @@
         "aws/aws-sdk-php": "^3.340",
         "barryvdh/laravel-debugbar": "^3.14",
         "laravel/framework": "^11.9",
-        "laravel/tinker": "^2.9"
+        "laravel/tinker": "^2.9",
+        "phpoffice/phpspreadsheet": "^4.3"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.2",
