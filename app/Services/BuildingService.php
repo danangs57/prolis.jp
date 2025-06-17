@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Building;
+
+class BuildingService
+{
+    const TABLE_NAME = 'buildings';
+
+    public static function get_data($id, $where = null)
+    {
+        $building = new Building;
+
+        if ($id) $building = $building->where('id', $id);
+        if ($where) $building = $building->where($where);
+
+        return $building->first();
+    }
+
+    public static function get_all_data($where = null, bool $is_use_pagination = true)
+    {
+        $buildings = new Building;
+
+        if ($where) $buildings = \ModelHelper::dbSearchAndSort($buildings, $where);
+        $buildings = $is_use_pagination ? $buildings->paginate(config('const.util.PAGE_NATION_COUNT')) : $buildings->get();
+
+        return $buildings;
+    }
+
+    public static function create_data($create_data_row, $update_columns = [])
+    {
+        $building = new Building;
+        $create_data = \ModelHelper::dbColumFilter($create_data_row, self::TABLE_NAME);
+        $building = $building->create($create_data);
+        return $building;
+    }
+
+    public static function update_data($id, $update_data, $update_columns = [])
+    {
+        $building = new Building;
+        $update_data = \ModelHelper::dbColumFilter($update_data, self::TABLE_NAME);
+        $building = $building::where('id', $id)->update($update_data);
+
+        return $building;
+    }
+}

@@ -12,6 +12,6 @@ Route::prefix('admin')->as('admin.')->group(function () {
     Route::resource('building', App\Http\Controllers\Admin\BuildingController::class)->except(['show', 'delete']);
     Route::resource('building_room', App\Http\Controllers\Admin\BuildingRoomController::class)->except(['show', 'delete']);
     Route::prefix('building_room')->as('building_room.')->group(function () {
-        Route::post('/import', [App\Http\Controllers\Admin\BuildingRoomController::class, 'import'])->name('import');
+        Route::post('/import', [App\Http\Controllers\Admin\BuildingRoomImportController::class, 'import'])->name('import');
     });
 });

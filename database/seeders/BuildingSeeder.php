@@ -17,7 +17,7 @@ class BuildingSeeder extends Seeder
                 'address1' => '東京都新宿区',
                 'address2' => '西新宿1丁目',
                 'built_date' => '2005-04-01',
-                'structure_type_id' => 1,  // 構造 Enum ID 例: 1は鉄筋コンクリート
+                'structure' => "鉄筋コンクリート",  // 構造 Enum ID 例: 1は鉄筋コンクリート
                 'floor_count' => 10,
                 'unit_count' => 50,
                 'nearest_station' => '新宿駅',

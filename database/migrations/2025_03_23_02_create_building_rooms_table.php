@@ -22,6 +22,7 @@ return new class extends Migration {
             $table->string('owner_mobile_phone_number')->nullable()->comment('携帯番号');
             $table->string('owner_employer_name')->nullable()->comment('勤務先名・所属先');
             $table->string('owner_employer_phone_number')->nullable()->comment('勤務先番号');
+            $table->text('owner_employer_memo')->nullable()->comment('勤務先メモ');
             $table->decimal('contract_price', 10, 2)->nullable()->comment('成約価格');
             $table->integer('status_type_id')->nullable()->comment('荷電管理用のステータス（Enum）');
             $table->string('co_owner_name')->nullable()->comment('共有名義者（例：奥様）');

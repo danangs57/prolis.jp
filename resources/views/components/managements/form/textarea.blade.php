@@ -47,9 +47,7 @@
         <p class="form"
             @foreach ($formAttributes as $key => $value)
                 {{ $key }}="{{ $value }}" @endforeach>
-            <textarea name="{{ $name }}"
-                data-upload-url="{{ route('management.upload_image') }}"
-                csrf="{{ csrf_token() }}" rows="5"
+            <textarea name="{{ $name }}" csrf="{{ csrf_token() }}" rows="5"
                 @if ($errors->has($name)) style="background-color:pink" @endif
                 @if ($placeholder) placeholder="{{ $placeholder }}" @endif
                 @if ($required) required @endif
