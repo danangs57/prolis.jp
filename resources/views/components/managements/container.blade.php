@@ -26,6 +26,11 @@
     <script
         src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/lang/summernote-ja-JP.min.js"
         type="text/javascript"></script>
+
+    <!-- Google Maps API 読み込み（YOUR_API_KEY は自分のに置き換え）-->
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}">
+    </script>
 </head>
 
 <body>

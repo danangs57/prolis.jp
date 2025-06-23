@@ -6,4 +6,5 @@
             @include('admin.building.parts.room')
         </x-managements.edit-form>
     </x-managements.main>
+
 </x-managements.container>

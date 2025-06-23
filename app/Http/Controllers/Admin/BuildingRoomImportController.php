@@ -33,7 +33,7 @@ class BuildingRoomImportController extends Controller
 {
     function get_address_info($address)
     {
-        $apiKey = 'AIzaSyBeiEn6JLnH7nxm09JagZYoCDIf1VHwJD0'; // .envに設定
+        $apiKey = env('GOOGLE_MAPS_API_KEY'); // .envに設定
         $url = 'https://maps.googleapis.com/maps/api/geocode/json';
 
         $response = Http::get($url, [
