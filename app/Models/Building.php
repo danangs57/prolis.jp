@@ -13,4 +13,9 @@ class Building extends Authenticatable
     protected $table = 'buildings';
 
     protected $guarded = ['id'];
+
+    public function building_rooms()
+    {
+        return $this->hasMany(BuildingRoom::class, 'building_id');
+    }
 }

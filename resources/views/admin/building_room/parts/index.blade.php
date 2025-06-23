@@ -8,8 +8,9 @@
     </div>
     <div class="flex-4">
         <x-managements.form.input name="owner_postal_code"
-            label="所有者住所（郵便番号）" /> <x-managements.form.input
-            name="owner_prefecture_type_id" label="所有者住所（都道府県）" />
+            label="所有者住所（郵便番号）" />
+        <x-managements.form.select name="owner_prefecture_type_id"
+            selectType="enum" label="所有者住所（都道府県）" :choices="\App\Enums\PrefTypeEnum::cases()" />
         <x-managements.form.input name="owner_address1" label="所有者住所（住所1）" />
         <x-managements.form.input name="owner_address2" label="所有者住所（住所2）" />
     </div>

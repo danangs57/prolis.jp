@@ -1,5 +1,7 @@
 <div class="main-header">
     <p class="left">
+        <span
+            style="font-size: 18px;font-weight: bold;color: white;">Prolis</span>
         <span class="pc_none" style="margin:0 5px" onclick="leftToggle(true)">
             {{--  <img src="{{ asset('img/management/menu.svg') }}"
                 style="height: 25px;margin-top: 15px;">  --}}

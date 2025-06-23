@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Services\AgentService;
-use App\Http\Requests\Managements\Agent\UpsertRequest;
+use App\Services\BuildingService;
+use App\Http\Requests\Managements\Building\UpsertRequest;
 
 class BuildingController extends Controller
 {
@@ -16,8 +16,8 @@ class BuildingController extends Controller
     {
         $param = \CommonHelper::returnParam($request);
 
-        $agents = AgentService::get_all_data($param, true);
-        return view('admin.agent.list', compact('agents', 'param'));
+        $buildings = BuildingService::get_all_data($param, true);
+        return view('admin.building.list', compact('buildings', 'param'));
     }
 
     /**
@@ -25,7 +25,7 @@ class BuildingController extends Controller
      */
     public function create()
     {
-        return view('admin.agent.create');
+        return view('admin.building.create');
     }
 
     /**
@@ -35,34 +35,34 @@ class BuildingController extends Controller
     {
         return \ModelHelper::handle_action(null, function () use ($request) {
             $create_data = $request->validated();
-            $create_data = \ValidationHelper::save_files($create_data, 'agent');
-            $agent = AgentService::create_data($create_data);
-            return redirect()->route('admin.agent.edit', \Crypt::encrypt($agent['id']))->with('success', '登録しました');
+            $create_data = \ValidationHelper::save_files($create_data, 'building');
+            $building = BuildingService::create_data($create_data);
+            return redirect()->route('admin.building.edit', \Crypt::encrypt($building['id']))->with('success', '登録しました');
         });
     }
 
     /**
      * 代理店編集画面 (edit)
      */
-    public function edit($agent_encrypt_id, Request $request)
+    public function edit($building_encrypt_id, Request $request)
     {
-        return \ModelHelper::handle_action($agent_encrypt_id, function ($agent_id) {
-            $agent = AgentService::get_data($agent_id, null);
-            if (!$agent) return redirect()->route('admin.agent.index')->with('error', 'データが取得できませんでした');
-            return view('admin.agent.edit', compact('agent'));
+        return \ModelHelper::handle_action($building_encrypt_id, function ($building_id) {
+            $building = BuildingService::get_data($building_id, null);
+            if (!$building) return redirect()->route('admin.building.index')->with('error', 'データが取得できませんでした');
+            return view('admin.building.edit', compact('building'));
         }, 'データが取得できませんでした');
     }
 
     /**
      * 代理店更新処理 (update)
      */
-    public function update(UpsertRequest $request, $agent_encrypt_id)
+    public function update(UpsertRequest $request, $building_encrypt_id)
     {
-        return \ModelHelper::handle_action($agent_encrypt_id, function ($agent_id) use ($request) {
+        return \ModelHelper::handle_action($building_encrypt_id, function ($building_id) use ($request) {
             $update_data = $request->validated();
-            $update_data = \ValidationHelper::save_files($update_data, 'agent');
-            AgentService::update_data($agent_id, $update_data);
-            return redirect()->route('admin.agent.edit', \Crypt::encrypt($agent_id))->with('success', '更新しました');
+            $update_data = \ValidationHelper::save_files($update_data, 'building');
+            BuildingService::update_data($building_id, $update_data);
+            return redirect()->route('admin.building.edit', \Crypt::encrypt($building_id))->with('success', '更新しました');
         });
     }
 }

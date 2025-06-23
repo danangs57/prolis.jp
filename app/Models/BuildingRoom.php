@@ -13,4 +13,9 @@ class BuildingRoom extends Authenticatable
     protected $table = 'building_rooms';
 
     protected $guarded = ['id'];
+
+    public function building()
+    {
+        return $this->belongsTo(Building::class, 'building_id');
+    }
 }

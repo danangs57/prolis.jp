@@ -8,6 +8,8 @@ use App\Services\BuildingRoomService;
 use App\Http\Requests\Managements\BuildingRoom\UpsertRequest;
 use App\Services\BuildingService;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use Illuminate\Support\Facades\Http;
+use App\Enums\PrefTypeEnum;
 
 // 0 => "物件名"
 // 1 => "号室"
@@ -29,6 +31,48 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class BuildingRoomImportController extends Controller
 {
+    function get_address_info($address)
+    {
+        $apiKey = 'AIzaSyBeiEn6JLnH7nxm09JagZYoCDIf1VHwJD0'; // .envに設定
+        $url = 'https://maps.googleapis.com/maps/api/geocode/json';
+
+        $response = Http::get($url, [
+            'address' => $address,
+            'key'     => $apiKey,
+            'language' => 'ja',
+        ]);
+
+        $data = $response->json();
+
+        if (!empty($data['results'][0])) {
+            $components = $data['results'][0]['address_components'];
+
+            $postal = null;
+            $prefecture = null;
+            $city = null;
+
+            foreach ($components as $comp) {
+                if (in_array('postal_code', $comp['types'])) {
+                    $postal = $comp['long_name'];
+                }
+                if (in_array('administrative_area_level_1', $comp['types'])) {
+                    $prefecture = $comp['long_name'];
+                }
+                if (in_array('locality', $comp['types'])) {
+                    $city = $comp['long_name'];
+                }
+            }
+
+            return [
+                'postal' => $postal,
+                'prefecture' => $prefecture,
+                'city' => $city,
+            ];
+        }
+
+        return null;
+    }
+
 
     //importファイル読み込み
     private function read_import_file($file)
@@ -73,8 +117,12 @@ class BuildingRoomImportController extends Controller
                 if (!$is_loop) continue;
                 if (!$building_name) {
                     $building_name = $row[0];
+
+                    $postal_code_and_pref = $this->get_address_info($row[11]);
                     $building_create_data = [
                         'name' => $building_name,
+                        'postal_code' => $postal_code_and_pref['postal'],
+                        'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
                         'address1' => $row[11],
                         'nearest_station' => $row[12],
                         'built_date' => $row[13],
@@ -89,6 +137,7 @@ class BuildingRoomImportController extends Controller
                 if ($row[0] != $building_name) {
                     break;
                 }
+                $postal_code_and_pref = $this->get_address_info($row[10]);
                 $building_room_create_data = [
                     'building_id' => $building->id,
                     'room_number' => $row[1],
@@ -100,6 +149,8 @@ class BuildingRoomImportController extends Controller
                     'owner_employer_memo' => $row[7],
                     'free_note' => $row[8],
                     'owner_mobile_phone_number' => $row[9],
+                    'owner_postal_code' => $postal_code_and_pref['postal'],
+                    'owner_prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
                     'owner_address1' => $row[10],
                 ];
                 BuildingRoomService::create_data($building_room_create_data);
