@@ -29,7 +29,9 @@
     </div>
     <div class="second-container">
         <div class="title">所有者情報</div>
-        <x-managements.form.input name="owner[name]" label="所有者名" />
+        <x-managements.form.input name="owner[name]"
+            value="{{ $building_room->owner->name ?? '' }}" label="所有者名"
+            readonly />
         <div class="flex-4" style="margin-top: 20px">
             <x-managements.form.input name="owner[postal_code]"
                 value="{{ $building_room->owner->postal_code ?? '' }}" readonly
