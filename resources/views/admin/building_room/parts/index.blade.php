@@ -1,45 +1,62 @@
 <div class="management_contents contents" jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
-        <x-managements.form.select name="phone_support_human_type_id"
-            selectType="enum" label="電話対応者" :choices="\App\Enums\PhoneSupportHumanEnum::cases()" />
         <x-managements.form.select name="status_type_id" selectType="enum"
             label="ステータス" :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
         <button class="basic-btn active" type="button">
             ステータス反映
         </button>
     </div>
-    <div class="flex-4">
-        <x-managements.form.select name="building_id" label="物件"
-            :choices="\App\Services\BuildingService::get_all_data()" />
-        <x-managements.form.input name="room_number" label="号室" required />
-        <x-managements.form.input name="area" type="number"
-            label="㎡" />
-        <x-managements.form.input name="owner_name" label="所有者名" />
+    <div class="second-container">
+        <div class="title">部屋情報</div>
+        <div class="flex-4">
+            <x-managements.form.select name="building_id" label="物件"
+                :choices="\App\Services\BuildingService::get_all_data()" />
+            <x-managements.form.input name="room_number" label="号室"
+                required />
+            <x-managements.form.input name="area" type="number"
+                label="㎡" />
+        </div>
+        <div class="flex-4">
+            <x-managements.form.input name="co_owner_name" label="共有名義者" />
+            <x-managements.form.input name="contract_price" type="number"
+                label="成約価格" />
+        </div>
+        <x-managements.form.textarea name="free_note" label="フリーメモ欄" />
     </div>
-    <div class="flex-4">
-        <x-managements.form.input name="owner_postal_code"
-            label="所有者住所（郵便番号）" />
-        <x-managements.form.select name="owner_prefecture_type_id"
-            selectType="enum" label="所有者住所（都道府県）" :choices="\App\Enums\PrefTypeEnum::cases()" />
-        <x-managements.form.input name="owner_address1" label="所有者住所（住所1）" />
-        <x-managements.form.input name="owner_address2" label="所有者住所（住所2）" />
+    <div class="second-container">
+        <div class="title">所有者情報</div>
+        <x-managements.form.input name="owner[name]" label="所有者名" />
+        <div class="flex-4">
+            <x-managements.form.input name="owner[postal_code]"
+                value="{{ $building_room->owner->postal_code ?? '' }}" readonly
+                label="所有者住所（郵便番号）" />
+            <x-managements.form.select name="owner[prefecture_type_id]"
+                value="{{ $building_room->owner->prefecture_type_id ?? '' }}"
+                readonly selectType="enum" label="所有者住所（都道府県）"
+                :choices="\App\Enums\PrefTypeEnum::cases()" />
+            <x-managements.form.input name="owner[address1]"
+                value="{{ $building_room->owner->address1 ?? '' }}" readonly
+                label="所有者住所（住所1）" />
+            <x-managements.form.input name="owner[address2]"
+                value="{{ $building_room->owner->address2 ?? '' }}" readonly
+                label="所有者住所（住所2）" />
+        </div>
+        <div class="flex-4">
+            <x-managements.form.input name="owner[home_phone_number]"
+                value="{{ $building_room->owner->home_phone_number ?? '' }}"
+                readonly label="所有者自宅番号" />
+            <x-managements.form.input name="owner[mobile_phone_number]"
+                value="{{ $building_room->owner->mobile_phone_number ?? '' }}"
+                readonly label="所有者携帯番号" />
+            <x-managements.form.input name="owner[employer_name]"
+                value="{{ $building_room->owner->employer_name ?? '' }}"
+                readonly label="所有者勤務先名・所属先" />
+            <x-managements.form.input name="owner[employer_phone_number]"
+                value="{{ $building_room->owner->employer_phone_number ?? '' }}"
+                readonly label="所有者勤務先番号" />
+        </div>
+        <x-managements.form.textarea name="owner[employer_memo]"
+            value="{{ $building_room->owner->employer_memo ?? '' }}" readonly
+            label="勤務先メモ" />
     </div>
-    <div class="flex-4">
-        <x-managements.form.input name="owner_home_phone_number"
-            label="所有者自宅番号" />
-        <x-managements.form.input name="owner_mobile_phone_number"
-            label="所有者携帯番号" />
-        <x-managements.form.input name="owner_employer_name"
-            label="所有者勤務先名・所属先" />
-        <x-managements.form.input name="owner_employer_phone_number"
-            label="所有者勤務先番号" />
-    </div>
-    <x-managements.form.textarea name="owner_employer_memo" label="勤務先メモ" />
-
-    <div class="flex-4">
-        <x-managements.form.input name="co_owner_name" label="共有名義者" />
-        <x-managements.form.input name="contract_price" type="number"
-            label="成約価格" />
-    </div>
-    <x-managements.form.textarea name="free_note" label="フリーメモ欄" />
 </div>

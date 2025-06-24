@@ -27,10 +27,19 @@
                         </div>
                     </div>
                 </x-managements.search-form>
-                <div class="block-main data-grid agent-data-grid">
+                <div class="block-main data-grid building-data-grid">
                     <div class="head">
                         <p class="order-btn" jsOrderName="name">物件名</p>
-                        <p class="order-btn" jsOrderName="created_at">登録日</p>
+                        <p class="order-btn" jsOrderName="postal_code">郵便番号</p>
+                        <p class="order-btn" jsOrderName="prefecture_type_id">
+                            都道府県</p>
+                        <p class="order-btn" jsOrderName="address1">住所1</p>
+                        <p class="order-btn" jsOrderName="built_date">築年月日</p>
+                        <p class="order-btn" jsOrderName="structure">構造</p>
+                        <p class="order-btn" jsOrderName="floor_count">階層</p>
+                        <p class="order-btn" jsOrderName="unit_count">戸数</p>
+                        <p>最寄り駅
+                        </p>
                     </div>
                     <div class="contents">
                         @if ($buildings->count() > 0)
@@ -38,9 +47,32 @@
                                 <div class="line">
                                     <div
                                         onclick="location.href='{{ route('admin.building.edit', \Crypt::encrypt($building['id'])) }}'">
-                                        <p>{{ $building['name'] }}
+                                        <p class="order-btn">
+                                            {{ $building['name'] }}
                                         </p>
-                                        <p>{{ $building['created_at'] }}
+                                        <p class="order-btn">
+                                            {{ $building['postal_code'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building->prefecture_type_label }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['address1'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['built_date'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['structure'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['floor_count'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['unit_count'] }}
+                                        </p>
+                                        <p class="order-btn">
+                                            {{ $building['nearest_station'] }}
                                         </p>
                                     </div>
                                 </div>

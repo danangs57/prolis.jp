@@ -17,4 +17,8 @@ class Owner extends Authenticatable
     protected $hidden = [
         'password',
     ];
+    public function building_rooms()
+    {
+        return $this->hasMany(BuildingRoom::class);
+    }
 }

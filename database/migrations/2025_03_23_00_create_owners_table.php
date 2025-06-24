@@ -16,7 +16,9 @@ return new class extends Migration {
             $table->string('address2')->nullable()->comment('所有者住所（住所2）');
             $table->string('home_phone_number')->nullable()->comment('自宅番号');
             $table->string('mobile_phone_number')->nullable()->comment('携帯番号');
-
+            $table->string('employer_name')->nullable()->comment('勤務先名・所属先');
+            $table->string('employer_phone_number')->nullable()->comment('勤務先番号');
+            $table->text('employer_memo')->nullable()->comment('勤務先メモ');
             $table->timestamps();
             $table->softDeletes();
         });

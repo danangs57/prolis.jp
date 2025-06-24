@@ -23,6 +23,7 @@ class BuildingRoomService
         $building_rooms = new BuildingRoom;
 
         if ($where) $building_rooms = \ModelHelper::dbSearchAndSort($building_rooms, $where);
+        $building_rooms->with('building', 'owner.building_rooms');
         $building_rooms = $is_use_pagination ? $building_rooms->paginate(config('const.util.PAGE_NATION_COUNT')) : $building_rooms->get();
 
         return $building_rooms;

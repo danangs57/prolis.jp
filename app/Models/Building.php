@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Enums\PrefTypeEnum;
 
 class Building extends Authenticatable
 {
@@ -17,5 +18,13 @@ class Building extends Authenticatable
     public function building_rooms()
     {
         return $this->hasMany(BuildingRoom::class, 'building_id');
+    }
+
+    public function getPrefectureTypeLabelAttribute()
+    {
+        if ($this->prefecture_type_id) {
+            return PrefTypeEnum::from($this->prefecture_type_id)->label();
+        }
+        return '';
     }
 }

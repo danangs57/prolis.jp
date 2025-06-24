@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 use Illuminate\Support\Facades\Http;
 use App\Enums\PrefTypeEnum;
 use App\Services\OwnerService;
+
 // 0 => "物件名"
 // 1 => "号室"
 // 2 => "㎡数"
@@ -88,7 +89,6 @@ class BuildingRoomImportController extends Controller
             foreach ($row->getCellIterator() as $cell) {
                 $value = $cell->getValue();
 
-                // RichTextだったらプレーンテキストに変換
                 if ($value instanceof \PhpOffice\PhpSpreadsheet\RichText\RichText) {
                     $value = $value->getPlainText();
                 }
@@ -127,7 +127,7 @@ class BuildingRoomImportController extends Controller
                         'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
                         'address1' => $row[11],
                         'nearest_station' => $row[12],
-                        'built_date' => $row[13],
+                        'built_date' => $row[13] ? \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($row[13])->format('Y-m-d') : null,
                         'unit_count' => $row[14],
                         'floor_count' => $row[15],
                         'structure' => $row[15],
@@ -145,22 +145,28 @@ class BuildingRoomImportController extends Controller
                     'name' => $row[3],
                     'address1' => $row[10],
                 ]);
+                $upsert_data = [
+                    'name' => $row[3],
+                    'postal_code' => $postal_code_and_pref['postal'],
+                    'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
+                    'address1' => $row[10],
+                    'home_phone_number' => $row[4],
+                    'mobile_phone_number' => $row[9],
+                    'employer_name' => $row[5],
+                    'employer_phone_number' => $row[6],
+                    'employer_memo' => $row[7],
+                ];
                 if (!$owner) {
-                    $owner = OwnerService::create_data([
-                        'name' => $row[3],
-                        'postal_code' => $postal_code_and_pref['postal'],
-                        'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
-                        'address1' => $row[10],
-                    ]);
+                    $owner = OwnerService::create_data($upsert_data);
+                } else {
+                    OwnerService::update_data($owner->id, $upsert_data);
+                    $owner = OwnerService::get_data($owner->id);
                 }
                 $building_room_create_data = [
                     'building_id' => $building->id,
                     'room_number' => $row[1],
                     'area' => $row[2],
                     'owner_id' => $owner->id,
-                    'owner_employer_name' => $row[5],
-                    'owner_employer_phone_number' => $row[6],
-                    'owner_employer_memo' => $row[7],
                     'free_note' => $row[8],
                 ];
                 BuildingRoomService::create_data($building_room_create_data);
