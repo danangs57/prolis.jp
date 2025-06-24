@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             \Database\Seeders\AdminSeeder::class,
+            \Database\Seeders\OwnerSeeder::class,
             \Database\Seeders\BuildingSeeder::class,
             \Database\Seeders\BuildingRoomSeeder::class,
         ]);

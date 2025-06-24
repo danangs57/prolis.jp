@@ -1,9 +1,19 @@
 <div class="management_contents contents" jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
+        <x-managements.form.select name="phone_support_human_type_id"
+            selectType="enum" label="電話対応者" :choices="\App\Enums\PhoneSupportHumanEnum::cases()" />
+        <x-managements.form.select name="status_type_id" selectType="enum"
+            label="ステータス" :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
+        <button class="basic-btn active" type="button">
+            ステータス反映
+        </button>
+    </div>
+    <div class="flex-4">
         <x-managements.form.select name="building_id" label="物件"
             :choices="\App\Services\BuildingService::get_all_data()" />
         <x-managements.form.input name="room_number" label="号室" required />
-        <x-managements.form.input name="area" type="number" label="㎡" />
+        <x-managements.form.input name="area" type="number"
+            label="㎡" />
         <x-managements.form.input name="owner_name" label="所有者名" />
     </div>
     <div class="flex-4">

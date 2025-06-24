@@ -23,19 +23,37 @@
     @if (session('success'))
         <p class="success-area">{{ session('success') ?? '完了しました' }}</p>
     @endif
-    <p class="right">
-        @if (env('APP_ENV') == 'local')
-            <span class="js-insert-disable-none-value">非必須__</span>
-            <span class="js-insert-delete-value">削除__</span>
-            <span class="js-insert-all-value">全挿__</span>
-            <span class="js-insert-min-value">最小挿__</span>
-        @endif
-        <span class="material-icons sp_none">person</span>
-        <span>{{ \Auth::guard('admin')->user()->name ?? '' }}</span>
-        <span class="material-icons sp_none" style="margin-left: 10px;">
-            <a href="{{ route('admin.auth.logout') }}">logout</a>
-        </span>
-    </p>
+    <div class="flex" style="margin-left:auto">
+        <p style="margin-bottom: 0px;">
+            <a href="{{ route('admin.building.index') }}">建物</a>
+        </p>
+        <p style="margin-bottom: 0px;">
+            <a href="{{ route('admin.building_room.index') }}">部屋情報</a>
+        </p>
+        <p style="margin-bottom: 0px;">
+            <a href="{{ route('admin.owner.index') }}">所有者</a>
+        </p>
+        <p class="right" style="margin-bottom: 0px;">
+            @if (env('APP_ENV') == 'local')
+                <span class="js-insert-disable-none-value">非必須__</span>
+                <span class="js-insert-delete-value">削除__</span>
+                <span class="js-insert-all-value">全挿__</span>
+                <span class="js-insert-min-value">最小挿__</span>
+            @endif
+        </p>
+        <p class="flex" style="margin-bottom: 0px;">
+            <span class="material-icons sp_none"
+                style="margin-bottom: 0px;">person</span>
+        </p>
+        <p class="flex" style="margin-bottom: 0px;">
+            <span>{{ \Auth::guard('admin')->user()->name ?? '' }}</span>
+        </p>
+        <p class="flex" style="margin-bottom: 0px;">
+            <span class="material-icons sp_none" style="margin-left: 10px;">
+                <a href="{{ route('admin.auth.logout') }}">logout</a>
+            </span>
+        </p>
+    </div>
 </div>
 @if (env('APP_ENV') == 'local')
     @dump($errors)

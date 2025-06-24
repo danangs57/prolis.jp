@@ -10,7 +10,7 @@ use App\Services\BuildingService;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use Illuminate\Support\Facades\Http;
 use App\Enums\PrefTypeEnum;
-
+use App\Services\OwnerService;
 // 0 => "物件名"
 // 1 => "号室"
 // 2 => "㎡数"
@@ -36,9 +36,11 @@ class BuildingRoomImportController extends Controller
         $apiKey = env('GOOGLE_MAPS_API_KEY'); // .envに設定
         $url = 'https://maps.googleapis.com/maps/api/geocode/json';
 
-        $response = Http::get($url, [
-            'address' => $address,
-            'key'     => $apiKey,
+        $response = Http::withOptions([
+            'handler' => \GuzzleHttp\HandlerStack::create(new \GuzzleHttp\Handler\StreamHandler()),
+        ])->get('https://maps.googleapis.com/maps/api/geocode/json', [
+            'address'  => $address,
+            'key'      => $apiKey,
             'language' => 'ja',
         ]);
 
@@ -138,23 +140,32 @@ class BuildingRoomImportController extends Controller
                     break;
                 }
                 $postal_code_and_pref = $this->get_address_info($row[10]);
+
+                $owner =  OwnerService::get_data(null, [
+                    'name' => $row[3],
+                    'address1' => $row[10],
+                ]);
+                if (!$owner) {
+                    $owner = OwnerService::create_data([
+                        'name' => $row[3],
+                        'postal_code' => $postal_code_and_pref['postal'],
+                        'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
+                        'address1' => $row[10],
+                    ]);
+                }
                 $building_room_create_data = [
                     'building_id' => $building->id,
                     'room_number' => $row[1],
                     'area' => $row[2],
-                    'owner_name' => $row[3],
-                    'owner_home_phone_number' => $row[4],
+                    'owner_id' => $owner->id,
                     'owner_employer_name' => $row[5],
                     'owner_employer_phone_number' => $row[6],
                     'owner_employer_memo' => $row[7],
                     'free_note' => $row[8],
-                    'owner_mobile_phone_number' => $row[9],
-                    'owner_postal_code' => $postal_code_and_pref['postal'],
-                    'owner_prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
-                    'owner_address1' => $row[10],
                 ];
                 BuildingRoomService::create_data($building_room_create_data);
             }
+            return redirect()->route('admin.building_room.index')->with('success', '物件情報をインポートしました');
         });
     }
 }
