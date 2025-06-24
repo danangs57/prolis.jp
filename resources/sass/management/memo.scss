@@ -1,0 +1,43 @@
+@charset "utf-8";
+@use "_/_variable" as v;
+
+
+.right-container {
+    .title {
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+        border-bottom: 2px solid v.$colorBlue;
+        margin-bottom: 15px;
+        color: v.$colorBlue;
+    }
+
+    .memo-list {
+        .memo-item {
+            border-bottom: 1px solid v.$colorLightGray;
+            margin-bottom: 20px;
+
+            .memo_save_btn,
+            .memo_delete_btn {
+                cursor: pointer;
+                color: white;
+                background-color: v.$colorGreen;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+                border-radius: 5px;
+
+                span {
+                    font-size: 15px;
+                    padding: 0px;
+                    margin: 0px;
+                }
+            }
+
+            .memo_delete_btn {
+                background-color: v.$colorRed;
+            }
+        }
+    }
+}

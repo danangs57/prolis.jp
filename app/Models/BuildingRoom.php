@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Enums\BuildingRoomStatusEnum;
+use Illuminate\Support\Facades\Crypt;
 
 class BuildingRoom extends Authenticatable
 {
@@ -25,11 +26,21 @@ class BuildingRoom extends Authenticatable
         return $this->belongsTo(Owner::class);
     }
 
+    public function building_room_memos_order_by_id_desc()
+    {
+        return $this->hasMany(BuildingRoomMemo::class)->orderBy('id', 'desc');
+    }
+
     public function getStatusTypeLabelAttribute()
     {
         if ($this->status_type_id) {
             return BuildingRoomStatusEnum::from($this->status_type_id)->label();
         }
         return '';
+    }
+
+    public function getEncryptIdAttribute()
+    {
+        return Crypt::encrypt($this->id);
     }
 }

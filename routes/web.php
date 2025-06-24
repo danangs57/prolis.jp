@@ -13,6 +13,11 @@ Route::prefix('admin')->as('admin.')->group(function () {
     Route::resource('building_room', App\Http\Controllers\Admin\BuildingRoomController::class)->except(['show', 'delete']);
     Route::resource('owner', App\Http\Controllers\Admin\OwnerController::class)->except(['show', 'delete']);
     Route::prefix('building_room')->as('building_room.')->group(function () {
+        Route::post('/{building_room_encrypt_id}/status_change', [App\Http\Controllers\Admin\BuildingRoomController::class, 'status_change'])->name('status_change');
+        Route::post('/memo/{building_room_encrypt_id}/create', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_create'])->name('memo.create');
+        Route::post('/memo/{building_room_memo_encrypt_id}/save', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_save'])->name('memo.save');
+        Route::post('/memo/{building_room_memo_encrypt_id}/delete', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_delete'])->name('memo.delete');
+
         Route::post('/import', [App\Http\Controllers\Admin\BuildingRoomImportController::class, 'import'])->name('import');
     });
 });

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BuildingRoom;
+use App\Models\BuildingRoomMemo;
 
 class BuildingRoomService
 {
@@ -44,5 +45,23 @@ class BuildingRoomService
         $building_room = $building_room::where('id', $id)->update($update_data);
 
         return $building_room;
+    }
+
+    /**
+     * ステータスを変更し履歴を残す
+     */
+    public static function status_change($id, $status_type_id)
+    {
+        $building_room = new BuildingRoom;
+        $building_room = $building_room::where('id', $id)->update(['status_type_id' => $status_type_id]);
+
+        $building_room_memo = new BuildingRoomMemo;
+        $building_room_memo = $building_room_memo::create([
+            'admin_id' => 1,
+            'building_room_id' => $id,
+            'status_type_id' => $status_type_id,
+        ]);
+
+        return $building_room_memo;
     }
 }

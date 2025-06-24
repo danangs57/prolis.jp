@@ -1,8 +1,12 @@
 <div class="management_contents contents" jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
-        <x-managements.form.select name="status_type_id" selectType="enum"
-            label="ステータス" :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
-        <button class="basic-btn active" type="button">
+        <x-managements.form.select name="_status_type_id"
+            value="{{ $building_room->status_type_id ?? '' }}" selectType="enum"
+            label="ステータス（更新では反映されません）" :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
+        <button class="basic-btn active building_room_status_change"
+            type="button"
+            route="{{ route('admin.building_room.status_change', \Crypt::encrypt($building_room['id'])) }}"
+            csrf_token="{{ csrf_token() }}">
             ステータス反映
         </button>
     </div>

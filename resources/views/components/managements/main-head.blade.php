@@ -55,6 +55,3 @@
         </p>
     </div>
 </div>
-@if (env('APP_ENV') == 'local')
-    @dump($errors)
-@endif
