@@ -57,6 +57,11 @@
             font-size: 18px;
         }
     }
+
+    textarea {
+        field-sizing: content;
+        min-height: min-content;
+    }
 }
 
 .input-form-in-div {

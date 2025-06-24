@@ -47,31 +47,31 @@
                                 <div class="line">
                                     <div
                                         onclick="location.href='{{ route('admin.building.edit', \Crypt::encrypt($building['id'])) }}'">
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['name'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['postal_code'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building->prefecture_type_label }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['address1'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['built_date'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['structure'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['floor_count'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['unit_count'] }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building['nearest_station'] }}
                                         </p>
                                     </div>

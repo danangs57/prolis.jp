@@ -130,8 +130,9 @@ class BuildingRoomImportController extends Controller
                         'built_date' => $row[13] ? \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($row[13])->format('Y-m-d') : null,
                         'unit_count' => $row[14],
                         'floor_count' => $row[15],
-                        'structure' => $row[15],
+                        'structure' => $row[16],
                     ];
+
                     $building = BuildingService::create_data($building_create_data);
                 }
 

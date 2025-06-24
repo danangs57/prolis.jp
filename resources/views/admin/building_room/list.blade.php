@@ -70,7 +70,7 @@
                                         </p>
                                         <p>{{ $building_room->owner->building_rooms->count() ?? '' }}
                                         </p>
-                                        <p class="order-btn">
+                                        <p>
                                             {{ $building_room->free_note ?? '' }}
                                         </p>
                                     </div>
@@ -78,7 +78,7 @@
                             @endforeach
                         @else
                             <p class="no-data-text">
-                                代理店はまだありません
+                                物件はまだありません
                             </p>
                         @endif
                     </div>
