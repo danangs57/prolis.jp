@@ -2,8 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
-use App\Services\UserService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +19,7 @@ class AdminAuth
     {
         //ログインしていなかったらログイン画面へリダイレクト
         if (!Auth::guard('admin')->check()) {
-            return redirect()->route('admin.auth.login');
+            return redirect()->route('auth.login');
         }
         return $next($request);
     }

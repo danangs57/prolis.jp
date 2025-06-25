@@ -2,6 +2,9 @@ import "./bootstrap";
 import { postGetData, toast } from "./_/util";
 
 $(function () {
+    /**
+     * ステータス変更
+     */
     $(".building_room_status_change").on("click", async function () {
         const route = $(this).attr("route");
         const csrf_token = $(this).attr("csrf_token");
@@ -10,6 +13,21 @@ $(function () {
         if (res.status === "success") {
             toast(res.message);
             $(".memo-list").prepend(res.view);
+        } else {
+            toast(res.message);
+        }
+    });
+
+    /**
+     * 一覧でのステータス変更
+     */
+    $(".list_status_change").on("change", async function () {
+        const route = $(this).attr("route");
+        const csrf_token = $(this).attr("csrf_token");
+        const status_type_id = $(this).val();
+        const res = await postGetData(route, csrf_token, { status_type_id });
+        if (res.status === "success") {
+            toast(res.message);
         } else {
             toast(res.message);
         }

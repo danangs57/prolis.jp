@@ -3,8 +3,8 @@
     <div class="flex-4">
         <x-managements.form.input name="postal_code" label="郵便番号" />
         <x-managements.form.select name="owner[prefecture_type_id]"
-            value="{{ $building->prefecture_type_id ?? '' }}" readonly
-            selectType="enum" label="都道府県" :choices="\App\Enums\PrefTypeEnum::cases()" />
+            value="{{ $building->prefecture_type_id ?? '' }}" selectType="enum"
+            label="都道府県" :choices="\App\Enums\PrefTypeEnum::cases()" />
         <x-managements.form.input name="address1" label="住所1" />
         <x-managements.form.input name="address2" label="住所2" />
     </div>

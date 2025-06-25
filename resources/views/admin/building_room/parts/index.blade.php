@@ -28,41 +28,49 @@
         <x-managements.form.textarea name="free_note" label="フリーメモ欄" />
     </div>
     <div class="second-container">
-        <div class="title">所有者情報</div>
-        <x-managements.form.input name="owner[name]"
-            value="{{ $building_room->owner->name ?? '' }}" label="所有者名"
-            readonly />
+        <div class="title">所有者情報
+            @if ($building_room->owner_id)
+                <a class="dummy-link"
+                    href="{{ route('admin.owner.edit', \Crypt::encrypt($building_room->owner_id)) }}"
+                    target="_blank">
+                    (所有者情報を確認)
+                </a>
+            @endif
+        </div>
+        <x-managements.form.select name="owner_id"
+            value="{{ $building_room->owner_id ?? '' }}" label="所有者名"
+            :choices="\App\Services\OwnerService::get_all_data(null, false)" />
         <div class="flex-4" style="margin-top: 20px">
             <x-managements.form.input name="owner[postal_code]"
-                value="{{ $building_room->owner->postal_code ?? '' }}" readonly
+                value="{{ $building_room->owner->postal_code ?? '' }}" disabled
                 label="所有者住所（郵便番号）" />
             <x-managements.form.select name="owner[prefecture_type_id]"
                 value="{{ $building_room->owner->prefecture_type_id ?? '' }}"
-                readonly selectType="enum" label="所有者住所（都道府県）"
+                disabled readonly selectType="enum" label="所有者住所（都道府県）"
                 :choices="\App\Enums\PrefTypeEnum::cases()" />
             <x-managements.form.input name="owner[address1]"
                 value="{{ $building_room->owner->address1 ?? '' }}" readonly
-                label="所有者住所（住所1）" />
+                disabled label="所有者住所（住所1）" />
             <x-managements.form.input name="owner[address2]"
                 value="{{ $building_room->owner->address2 ?? '' }}" readonly
-                label="所有者住所（住所2）" />
+                disabled label="所有者住所（住所2）" />
         </div>
         <div class="flex-4">
             <x-managements.form.input name="owner[home_phone_number]"
                 value="{{ $building_room->owner->home_phone_number ?? '' }}"
-                readonly label="所有者自宅番号" />
+                disabled readonly label="所有者自宅番号" />
             <x-managements.form.input name="owner[mobile_phone_number]"
                 value="{{ $building_room->owner->mobile_phone_number ?? '' }}"
-                readonly label="所有者携帯番号" />
+                disabled readonly label="所有者携帯番号" />
             <x-managements.form.input name="owner[employer_name]"
                 value="{{ $building_room->owner->employer_name ?? '' }}"
-                readonly label="所有者勤務先名・所属先" />
+                disabled readonly label="所有者勤務先名・所属先" />
             <x-managements.form.input name="owner[employer_phone_number]"
                 value="{{ $building_room->owner->employer_phone_number ?? '' }}"
-                readonly label="所有者勤務先番号" />
+                disabled readonly label="所有者勤務先番号" />
         </div>
         <x-managements.form.textarea name="owner[employer_memo]"
-            value="{{ $building_room->owner->employer_memo ?? '' }}" readonly
-            label="勤務先メモ" />
+            value="{{ $building_room->owner->employer_memo ?? '' }}" disabled
+            readonly label="勤務先メモ" />
     </div>
 </div>

@@ -50,7 +50,7 @@
         </p>
         <p class="flex" style="margin-bottom: 0px;">
             <span class="material-icons sp_none" style="margin-left: 10px;">
-                <a href="{{ route('admin.auth.logout') }}">logout</a>
+                <a href="{{ route('auth.logout') }}">logout</a>
             </span>
         </p>
     </div>

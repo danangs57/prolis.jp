@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\BuildingService;
-use App\Http\Requests\Managements\Building\UpsertRequest;
 
 class BuildingController extends Controller
 {
@@ -31,10 +30,10 @@ class BuildingController extends Controller
     /**
      * 代理店保存処理 (store)
      */
-    public function store(UpsertRequest $request)
+    public function store(Request $request)
     {
         return \ModelHelper::handle_action(null, function () use ($request) {
-            $create_data = $request->validated();
+            $create_data = $request->all();
             $create_data = \ValidationHelper::save_files($create_data, 'building');
             $building = BuildingService::create_data($create_data);
             return redirect()->route('admin.building.edit', \Crypt::encrypt($building['id']))->with('success', '登録しました');
@@ -56,10 +55,10 @@ class BuildingController extends Controller
     /**
      * 代理店更新処理 (update)
      */
-    public function update(UpsertRequest $request, $building_encrypt_id)
+    public function update(Request $request, $building_encrypt_id)
     {
         return \ModelHelper::handle_action($building_encrypt_id, function ($building_id) use ($request) {
-            $update_data = $request->validated();
+            $update_data = $request->all();
             $update_data = \ValidationHelper::save_files($update_data, 'building');
             BuildingService::update_data($building_id, $update_data);
             return redirect()->route('admin.building.edit', \Crypt::encrypt($building_id))->with('success', '更新しました');

@@ -48,11 +48,31 @@
                         @if ($building_rooms->count() > 0)
                             @foreach ($building_rooms as $building_room)
                                 <div class="line">
-                                    <div
-                                        onclick="location.href='{{ route('admin.building_room.edit', \Crypt::encrypt($building_room['id'])) }}'">
-                                        <p>{{ $building_room->status_type_label }}
+                                    <div>
+                                        <p>
+                                            <select class="list_status_change"
+                                                name="status_type_id"
+                                                style="height: 25px;"
+                                                csrf_token="{{ csrf_token() }}"
+                                                route="{{ route('admin.building_room.status_change', $building_room->encrypt_id) }}">
+                                                <option value="">
+                                                    ステータス選択
+                                                </option>
+                                                @foreach (\App\Enums\BuildingRoomStatusEnum::cases() as $status)
+                                                    <option
+                                                        value="{{ $status->value }}"
+                                                        {{ $building_room->status_type_id == $status->value ? 'selected' : '' }}>
+                                                        {{ $status->label() }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                         </p>
-                                        <p>{{ $building_room->building->name ?? '' }}
+                                        <p>
+                                            <a class="dummy-link"
+                                                href="{{ route('admin.building_room.edit', \Crypt::encrypt($building_room['id'])) }}"
+                                                style="font-weight: bold">
+                                                {{ $building_room->building->name ?? '' }}
+                                            </a>
                                         </p>
                                         <p>{{ $building_room['room_number'] }}
                                         </p>
@@ -68,7 +88,12 @@
                                         </p>
                                         <p>{{ $building_room->owner->address1 ?? '' }}
                                         </p>
-                                        <p>{{ $building_room->owner->building_rooms->count() ?? '' }}
+                                        <p>
+                                            <a class="dummy-link"
+                                                href="{{ route('admin.building_room.edit', \Crypt::encrypt($building_room['id'])) }}"
+                                                style="font-weight: bold;display: block;width: 100%">
+                                                {{ $building_room->owner->building_rooms->count() ?? '' }}
+                                            </a>
                                         </p>
                                         <p>
                                             {{ $building_room->free_note ?? '' }}
