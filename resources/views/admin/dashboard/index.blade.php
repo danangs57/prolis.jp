@@ -4,33 +4,39 @@
             <div style="flex: 1">
                 <div class="container" style="width:100%;margin-bottom: 20px;">
                     <p class="title">物件検索</p>
-                    <div class="flex-2">
-                        <x-managements.form.input name="searches[name/%LIKE%]"
-                            label="物件名" placeholder="物件名を入力" />
-                        <x-managements.form.input
-                            name="searches[owner_name/%LIKE%]" label="所有者名"
-                            placeholder="所有者名を入力" />
-                    </div>
-                    <div class="flex-4">
-                        <x-managements.form.input
-                            name="searches[owner_phone_number/%LIKE%]"
-                            label="所有者電話番号" placeholder="電話番号を入力" />
-                        <x-managements.form.input
-                            name="searches[owner_postal_code/%LIKE%]"
-                            label="所有者郵便番号" placeholder="郵便番号を入力" />
-                        <x-managements.form.select
-                            name="searches[owner_prefecture_type_id]"
-                            selectType="enum" label="所有者都道府県"
-                            :choices="\App\Enums\PrefTypeEnum::cases()" />
-                        <x-managements.form.input
-                            name="searches[owner_address1/%LIKE%]"
-                            label="所有者住所" placeholder="所有者住所を入力" />
-                    </div>
-                    <div class="flex"
-                        style="justify-content: center;margin-bottom: 10px;">
-                        <button class="basic-btn active"
-                            style="width: 300px;">検索</button>
-                    </div>
+                    <form action="{{ route('admin.building_room.index') }}"
+                        method="get">
+                        <div class="flex-2">
+                            <x-managements.form.input
+                                name="etc_searches[building_name]" label="物件名"
+                                placeholder="物件名を入力" />
+                            <x-managements.form.input
+                                name="etc_searches[owner_name]" label="所有者名"
+                                placeholder="所有者名を入力" />
+                        </div>
+                        <div class="flex-4">
+                            <x-managements.form.input
+                                name="etc_searches[owner_phone_number]"
+                                label="所有者電話番号" placeholder="電話番号を入力" />
+                            <x-managements.form.input
+                                name="etc_searches[owner_postal_code]"
+                                label="所有者郵便番号" placeholder="郵便番号を入力" />
+                            <x-managements.form.select
+                                name="etc_searches[owner_prefecture_type_id]"
+                                selectType="enum" label="所有者都道府県"
+                                :choices="\App\Enums\PrefTypeEnum::cases()" />
+                            <x-managements.form.input
+                                name="etc_searches[owner_address1]"
+                                label="所有者住所" placeholder="所有者住所を入力" />
+                        </div>
+                        <x-managements.input-form name="etc_searches[free_word]"
+                            label="フリーワード（半角スペース入力で複数ワード検索可能）" />
+                        <div class="flex"
+                            style="justify-content: center;margin-bottom: 10px;">
+                            <button class="basic-btn active"
+                                style="width: 300px;">検索</button>
+                        </div>
+                    </form>
                 </div>
                 <div>
                     <p class="title">全メンバーの状況</p>

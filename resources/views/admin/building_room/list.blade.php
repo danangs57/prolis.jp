@@ -6,9 +6,10 @@
                     <div class="data-grid-header">
                         <div class="search">
                             <p class="search-input">
-                                <input name="searches[name/%LIKE%]" type="text"
-                                    value="{{ $param['searches']['name/%LIKE%'] ?? '' }}"
-                                    placeholder="代理店名を入力">
+                                <input name="etc_searches[building_name]"
+                                    type="text"
+                                    value="{{ $param['etc_searches']['building_name'] ?? '' }}"
+                                    placeholder="物件名を入力">
                             </p>
                             <button class="basic-btn active">検索</button>
                             <p class="search-detail-open js-slide-toggle"
@@ -26,6 +27,48 @@
                             {{ $building_rooms->appends(request()->query())->links() }}
                         </div>
                     </div>
+
+                    <div class="search-detail"
+                        style="display: {{ $param['etc_searches'] ? 'block' : 'none' }};">
+                        <div class="flex">
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.input-form
+                                    name="etc_searches[owner_name]"
+                                    label="所有者名" />
+                            </div>
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.input-form
+                                    name="etc_searches[owner_phone_number]"
+                                    label="所有者電話番号" />
+                            </div>
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.input-form
+                                    name="etc_searches[owner_postal_code]"
+                                    label="所有者郵便番号" />
+                            </div>
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.form.select
+                                    name="etc_searches[owner_prefecture_type_id]"
+                                    label="所有者都道府県" selectType="enum"
+                                    :choices="\App\Enums\PrefTypeEnum::cases()" />
+                            </div>
+                            <div style="width: 20%;padding-right: 0px;">
+                                <x-managements.input-form
+                                    name="etc_searches[owner_address1]"
+                                    label="所有者住所" />
+                            </div>
+                        </div>
+                        <div style="padding-bottom:5px;">
+                            <x-managements.input-form
+                                name="etc_searches[free_word]" label="フリーワード" />
+                        </div>
+                        <div
+                            style="display: flex;justify-content: center;padding:0px;margin:0px;padding: 15px;margin-top: -25px;  ">
+                            <button class="basic-btn active"
+                                style="margin:0px;padding:0px;width: 300px;">検索</button>
+                        </div>
+                    </div>
+
                 </x-managements.search-form>
                 <div class="block-main data-grid building-room-data-grid">
                     <div class="head">

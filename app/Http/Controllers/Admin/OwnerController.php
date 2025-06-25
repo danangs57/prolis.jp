@@ -31,10 +31,10 @@ class OwnerController extends Controller
     /**
      * 所有者保存処理 (store)
      */
-    public function store(UpsertRequest $request)
+    public function store(Request $request)
     {
         return \ModelHelper::handle_action(null, function () use ($request) {
-            $create_data = $request->validated();
+            $create_data = $request->all();
             $create_data = \ValidationHelper::save_files($create_data, 'owner');
             $owner = OwnerService::create_data($create_data);
             return redirect()->route('admin.owner.edit', \Crypt::encrypt($owner['id']))->with('success', '登録しました');
@@ -56,10 +56,10 @@ class OwnerController extends Controller
     /**
      * 代理店更新処理 (update)
      */
-    public function update(UpsertRequest $request, $owner_encrypt_id)
+    public function update(Request $request, $owner_encrypt_id)
     {
         return \ModelHelper::handle_action($owner_encrypt_id, function ($owner_id) use ($request) {
-            $update_data = $request->validated();
+            $update_data = $request->all();
             $update_data = \ValidationHelper::save_files($update_data, 'owner');
             OwnerService::update_data($owner_id, $update_data);
             return redirect()->route('admin.owner.edit', \Crypt::encrypt($owner_id))->with('success', '更新しました');

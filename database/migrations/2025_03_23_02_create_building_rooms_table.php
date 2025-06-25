@@ -22,6 +22,8 @@ return new class extends Migration {
             $table->string('co_owner_name')->nullable()->comment('共有名義者（例：奥様）');
             $table->text('free_note')->nullable()->comment('フリーメモ欄（所有者用）');
 
+            $table->text('search_note')->nullable()->comment('検索用メモ欄');
+
             $table->timestamps();
             $table->softDeletes();
         });

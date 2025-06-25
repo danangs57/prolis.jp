@@ -16,8 +16,7 @@ class BuildingRoomController extends Controller
     public function index(Request $request)
     {
         $param = \CommonHelper::returnParam($request);
-
-        $building_rooms = BuildingRoomService::get_all_data($param, true);
+        $building_rooms = BuildingRoomService::get_all_data_by_search($param);
         return view('admin.building_room.list', compact('building_rooms', 'param'));
     }
 
