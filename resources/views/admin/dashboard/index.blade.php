@@ -6,13 +6,17 @@
                     <p class="title">物件検索</p>
                     <form action="{{ route('admin.building_room.index') }}"
                         method="get">
-                        <div class="flex-2">
+                        <div class="flex-4">
                             <x-managements.form.input
                                 name="etc_searches[building_name]" label="物件名"
                                 placeholder="物件名を入力" />
                             <x-managements.form.input
                                 name="etc_searches[owner_name]" label="所有者名"
                                 placeholder="所有者名を入力" />
+                            <x-managements.form.select
+                                name="searches[status_type_id]"
+                                selectType="enum" label="ステータス"
+                                :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
                         </div>
                         <div class="flex-4">
                             <x-managements.form.input
@@ -29,6 +33,7 @@
                                 name="etc_searches[owner_address1]"
                                 label="所有者住所" placeholder="所有者住所を入力" />
                         </div>
+
                         <x-managements.input-form name="etc_searches[free_word]"
                             label="フリーワード（半角スペース入力で複数ワード検索可能）" />
                         <div class="flex"
@@ -113,7 +118,10 @@
                                 <p>
                                     @if ($count > 0)
                                         <a class="dummy-link"
-                                            href="{{ route('admin.building_room.index', ['status_type_id' => $status->value]) }}">
+                                            href="{{ route('admin.building_room.index', [
+                                                'searches[status_type_id]' => $status->value,
+                                                'searches[charge_admin_id]' => $admin->id,
+                                            ]) }}">
                                             {{ $count }}件
                                         </a>
                                     @else

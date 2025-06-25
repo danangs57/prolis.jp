@@ -27,9 +27,8 @@
                             {{ $building_rooms->appends(request()->query())->links() }}
                         </div>
                     </div>
-
                     <div class="search-detail"
-                        style="display: {{ $param['etc_searches'] ? 'block' : 'none' }};">
+                        style="display: {{ $param['etc_searches'] || $param['searches'] ? 'block' : 'none' }};">
                         <div class="flex">
                             <div style="width: 20%;padding-right: 10px;">
                                 <x-managements.input-form
@@ -58,9 +57,25 @@
                                     label="所有者住所" />
                             </div>
                         </div>
-                        <div style="padding-bottom:5px;">
-                            <x-managements.input-form
-                                name="etc_searches[free_word]" label="フリーワード" />
+                        <div class="flex" style="padding-bottom:5px;">
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.form.select
+                                    name="searches[status_type_id]"
+                                    value="{{ $param['searches']['status_type_id'] ?? '' }}"
+                                    selectType="enum" label="ステータス"
+                                    :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
+                            </div>
+                            <div style="width: 20%;padding-right: 10px;">
+                                <x-managements.form.select
+                                    name="searches[charge_admin_id]"
+                                    value="{{ $param['searches']['charge_admin_id'] ?? '' }}"
+                                    label="担当者" :choices="\App\Models\Admin::all()" />
+                            </div>
+                            <div style="width: 60%;padding-right: 0px;">
+                                <x-managements.input-form
+                                    name="etc_searches[free_word]"
+                                    label="フリーワード" />
+                            </div>
                         </div>
                         <div
                             style="display: flex;justify-content: center;padding:0px;margin:0px;padding: 15px;margin-top: -25px;  ">
@@ -163,8 +178,10 @@
                                     </p>
                                     <div
                                         style="display: flex;align-items: center;">
-                                        <input name="import_file" type="file"
-                                            style="line-height: 40px;" required>
+                                        <input name="import_file"
+                                            type="file"
+                                            style="line-height: 40px;"
+                                            required>
                                     </div>
                                 </div>
                                 <button
