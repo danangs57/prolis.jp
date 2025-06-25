@@ -3,41 +3,73 @@
 
 
 .right-container {
-    .title {
-        width: 100%;
-        font-size: 14px;
-        font-weight: bold;
-        border-bottom: 2px solid v.$colorBlue;
-        margin-bottom: 15px;
-        color: v.$colorBlue;
-    }
+    .memo-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
 
-    .memo-list {
-        .memo-item {
-            border-bottom: 1px solid v.$colorLightGray;
-            margin-bottom: 20px;
+        .memo-header {
+            height: 90px;
+            flex: none;
+        }
 
-            .memo_save_btn,
-            .memo_delete_btn {
-                cursor: pointer;
-                color: white;
-                background-color: v.$colorGreen;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 4px;
-                border-radius: 5px;
+        .title {
+            width: 100%;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 2px solid v.$colorBlue;
+            margin-bottom: 15px;
+            color: v.$colorBlue;
+        }
 
-                span {
-                    font-size: 15px;
-                    padding: 0px;
-                    margin: 0px;
+        .memo-list {
+            flex: 1;
+            overflow: auto;
+
+            .memo-item {
+                border-bottom: 1px solid v.$colorLightGray;
+                margin-bottom: 20px;
+
+                .memo-item-in {
+                    border-left: 3px solid rgb(192, 192, 192);
+                    padding-left: 10px;
+                    margin-left: 5px;
+                }
+
+                .memo_save_btn,
+                .memo_delete_btn {
+                    cursor: pointer;
+                    color: white;
+                    background-color: v.$colorGreen;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 4px;
+                    border-radius: 5px;
+
+                    span {
+                        font-size: 15px;
+                        padding: 0px;
+                        margin: 0px;
+                    }
+                }
+
+                .memo_delete_btn {
+                    background-color: v.$colorRed;
                 }
             }
+        }
 
-            .memo_delete_btn {
-                background-color: v.$colorRed;
-            }
+        select {
+            border: none;
+            height: 23px;
+        }
+
+        textarea {
+            border: none;
+            field-sizing: content;
+            min-height: min-content;
+            resize: vertical;
         }
     }
 }

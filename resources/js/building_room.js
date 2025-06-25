@@ -83,17 +83,7 @@ $(function () {
         const memo_dom = $(this).closest(".memo-item");
         const create_route = memo_dom.attr("create_route");
         const csrf_token = memo_dom.attr("csrf_token");
-
-        const status_type_id = memo_dom.find("[name='_status_type_id']").val();
-        const phone_support_human_type_id = memo_dom
-            .find("[name='_phone_support_human_type_id']")
-            .val();
-        const memo_content = memo_dom.find("[name='_memo_content']").val();
-        const res = await postGetData(create_route, csrf_token, {
-            status_type_id,
-            phone_support_human_type_id,
-            memo_content,
-        });
+        const res = await postGetData(create_route, csrf_token);
         if (res.status === "success") {
             $(".memo-list").prepend(res.view);
             memo_dom.find("select").val("");

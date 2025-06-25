@@ -576,7 +576,7 @@
     position: fixed;
     top: 70px;
     z-index: 9999999;
-    background-color: #00000085;
+    background-color: v.$colorBlueDark;
     color: white;
     padding: 4px 15px;
     border-radius: 10px;
@@ -663,4 +663,5 @@
     flex: none;
     width: 300px;
     height: calc(100% - 25px);
+    position: relative;
 }

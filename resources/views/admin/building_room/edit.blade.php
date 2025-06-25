@@ -9,7 +9,7 @@
                     @include('admin.building_room.parts.index')
                 </x-managements.edit-form>
             </div>
-            <div class="right-container" style="">
+            <div class="right-container">
                 @include('admin.building_room.parts.memo')
             </div>
         </div>

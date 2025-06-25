@@ -4,7 +4,7 @@
             style="align-items: stretch;height: auto;overflow: auto;">
             <div style="flex:1">
                 <x-managements.edit-form :data="$owner" route="admin.owner"
-                    :head="['基本情報', '物件情報']">
+                    :head="['基本情報', '部屋情報']">
                     @include('admin.owner.parts.index')
                     @include('admin.owner.parts.building_room')
                 </x-managements.edit-form>

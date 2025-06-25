@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\BuildingRoomService;
 use App\Services\BuildingRoomMemoService;
+use Illuminate\Support\Facades\Auth;
 
 class BuildingRoomController extends Controller
 {
@@ -80,7 +81,7 @@ class BuildingRoomController extends Controller
     {
         return \ModelHelper::handle_action_api($building_room_encrypt_id, function ($building_room_id) use ($request) {
             $create_data = $request->post();
-            $create_data['admin_id'] = 1;
+            $create_data['admin_id'] = Auth::guard('admin')->user()->id;
             $create_data['building_room_id'] = $building_room_id;
             $building_room_memo = BuildingRoomMemoService::create_data($create_data);
             $view = view('admin.building_room.parts.memo_item', [

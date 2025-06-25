@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BuildingRoom;
 use App\Models\BuildingRoomMemo;
+use Illuminate\Support\Facades\Auth;
 
 class BuildingRoomService
 {
@@ -57,7 +58,7 @@ class BuildingRoomService
 
         $building_room_memo = new BuildingRoomMemo;
         $building_room_memo = $building_room_memo::create([
-            'admin_id' => 1,
+            'admin_id' => Auth::guard('admin')->user()->id,
             'building_room_id' => $id,
             'status_type_id' => $status_type_id,
         ]);

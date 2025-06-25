@@ -22,7 +22,7 @@
     'multiple' => false,
     'isNullOptionAdd' => true,
     'addOption' => false,
-    'nullOptionText' => '選択してください',
+    'nullOptionText' => '選択ください',
     'labelTips' => null,
     'formTips' => null,
 ])
