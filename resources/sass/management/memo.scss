@@ -13,15 +13,6 @@
             flex: none;
         }
 
-        .title {
-            width: 100%;
-            font-size: 14px;
-            font-weight: bold;
-            border-bottom: 2px solid v.$colorBlue;
-            margin-bottom: 15px;
-            color: v.$colorBlue;
-        }
-
         .memo-list {
             flex: 1;
             overflow: auto;

@@ -664,4 +664,42 @@
     width: 300px;
     height: calc(100% - 25px);
     position: relative;
+
+    .title {
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+        border-bottom: 2px solid v.$colorBlue;
+        margin-bottom: 15px;
+        color: v.$colorBlue;
+    }
+}
+
+.left-container {
+    border-radius: 10px;
+    box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: auto;
+    background-color: white;
+    flex: none;
+    width: 300px;
+    height: calc(100% - 25px);
+    position: relative;
+
+    .title {
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+        border-bottom: 2px solid v.$colorBlue;
+        margin-bottom: 15px;
+        color: v.$colorBlue;
+    }
+
+    .building-info {
+        p {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+    }
 }
