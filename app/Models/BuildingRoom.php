@@ -43,4 +43,9 @@ class BuildingRoom extends Authenticatable
     {
         return Crypt::encrypt($this->id);
     }
+
+    public function admin()
+    {
+        return $this->belongsTo(Admin::class, 'charge_admin_id');
+    }
 }

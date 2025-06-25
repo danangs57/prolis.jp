@@ -15,12 +15,17 @@
         <div class="flex-4">
             <x-managements.form.select name="building_id" label="物件"
                 :choices="\App\Services\BuildingService::get_all_data()" />
+            <x-managements.form.select name="charge_admin_id" label="担当者"
+                :choices="\App\Services\AdminService::get_all_data(
+                    null,
+                    false,
+                )" />
+        </div>
+        <div class="flex-4">
             <x-managements.form.input name="room_number" label="号室"
                 required />
             <x-managements.form.input name="area" type="number"
                 label="㎡" />
-        </div>
-        <div class="flex-4">
             <x-managements.form.input name="co_owner_name" label="共有名義者" />
             <x-managements.form.input name="contract_price" type="number"
                 label="成約価格" />

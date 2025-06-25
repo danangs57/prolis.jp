@@ -28,7 +28,7 @@ class AuthController extends Controller
             return redirect()->route('auth.login')->with('error', 'メールアドレスまたはパスワードが間違っています');
         }
         Auth::guard('admin')->login($admin);
-        return redirect()->route('admin.building.index');
+        return redirect()->route('admin.dashboard');
     }
     public function logout(Request $request)
     {

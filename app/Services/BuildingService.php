@@ -44,4 +44,13 @@ class BuildingService
 
         return $building;
     }
+
+    /**
+     * 総数カウント
+     */
+    public static function get_total_count()
+    {
+        $buildings = new Building;
+        return $buildings->count();
+    }
 }

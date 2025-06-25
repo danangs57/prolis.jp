@@ -9,6 +9,7 @@ Route::prefix('auth')->as('auth.')->group(function () {
 });
 Route::prefix('admin')->as('admin.')->group(function () {
     Route::group(['middleware' => "admin_auth"], function () {
+        Route::get('/', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
         Route::resource('building', App\Http\Controllers\Admin\BuildingController::class)->except(['show', 'delete']);
         Route::resource('building_room', App\Http\Controllers\Admin\BuildingRoomController::class)->except(['show', 'delete']);
         Route::resource('owner', App\Http\Controllers\Admin\OwnerController::class)->except(['show', 'delete']);

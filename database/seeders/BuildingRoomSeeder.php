@@ -13,6 +13,7 @@ class BuildingRoomSeeder extends Seeder
             // 既存のデータ
             [
                 'building_id' => 1,  // グリーンハイツのID
+                'charge_admin_id' => 1,
                 'room_number' => '101',
                 'area' => 45.5,
                 'owner_id' => 1,
@@ -25,6 +26,7 @@ class BuildingRoomSeeder extends Seeder
             ],
             [
                 'building_id' => 2,  // レジデンス赤坂のID
+                'charge_admin_id' => 1,
                 'room_number' => '203',
                 'area' => 55.0,
                 'owner_id' => 1,
@@ -39,6 +41,7 @@ class BuildingRoomSeeder extends Seeder
             // 新規追加データ
             [
                 'building_id' => 1,  // グリーンハイツのID
+                'charge_admin_id' => 1,
                 'room_number' => '102',
                 'area' => 50.0,
                 'owner_id' => 1,

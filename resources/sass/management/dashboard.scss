@@ -1,0 +1,81 @@
+@charset "utf-8";
+@use "_/_variable" as v;
+
+.dashboard-container {
+    display: flex;
+
+    .container {
+        border-radius: 10px;
+        box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        box-sizing: border-box;
+        overflow: auto;
+        background-color: white;
+        flex: none;
+        position: relative;
+    }
+
+    .title {
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+        border-bottom: 2px solid v.$colorBlue;
+        margin-bottom: 15px;
+        color: v.$colorBlue;
+    }
+
+    .sub-title {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .main_content {
+        font-size: 20px;
+        font-weight: bold;
+
+        &.blue {
+            color: v.$colorBlue;
+        }
+    }
+
+    p {
+        margin: 0;
+    }
+
+    .ranking-list {
+        li {
+            padding: 5px 0;
+            border-bottom: 1px solid gray;
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+    }
+
+    .charge {
+        .charge-status {
+            font-size: 14px;
+            font-weight: bold;
+            background-color: v.$colorBlueDark;
+            color: white;
+            padding: 3px 5px;
+            margin-bottom: 10px;
+        }
+
+        .status-list {
+            li {
+                display: flex;
+                margin-bottom: 5px;
+
+                >p {
+                    flex: 1;
+
+                    &:last-child {
+                        text-align: right;
+                    }
+                }
+            }
+        }
+    }
+}

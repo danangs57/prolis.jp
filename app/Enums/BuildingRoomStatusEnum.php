@@ -39,4 +39,26 @@ enum BuildingRoomStatusEnum: int
             self::REGISTER_COPY_OBTAINED => '謄本取得済み',
         };
     }
+
+    /**
+     * type
+     */
+    public function type(): string
+    {
+        return match ($this) {
+            self::NO_CONNECTION => 'continuation',
+            self::COMPLAINT => 'completed',
+            self::LONG_TALK => 'continuation',
+            self::RE_APPOINTMENT => 'continuation',
+            self::PROSPECT => 'continuation',
+            self::AGENCY_CONTRACT => 'completed',
+            self::CONTRACT => 'completed',
+            self::SOLD => 'completed',
+            self::TEL_FORBIDDEN => 'completed',
+            self::BUYER => 'completed',
+            self::PAYMENT_WAITING => 'continuation',
+            self::SELF_MANAGEMENT => 'completed',
+            self::REGISTER_COPY_OBTAINED => 'completed',
+        };
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\BuildingRoom;
 use App\Models\BuildingRoomMemo;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class BuildingRoomService
 {
@@ -64,5 +65,33 @@ class BuildingRoomService
         ]);
 
         return $building_room_memo;
+    }
+
+    /**
+     * 総数カウント
+     */
+    public static function get_total_count()
+    {
+        $building_rooms = new BuildingRoom;
+        return $building_rooms->count();
+    }
+
+    /**
+     * 今期の制約数
+     */
+    public static function get_this_year_contract_count()
+    {
+        $now = now();
+        $start_month = 4;
+        $start_year = $now->month >= $start_month ? $now->year : $now->year - 1;
+
+        $start_date = Carbon::create($start_year, $start_month, 1)->startOfDay();
+        $end_date   = Carbon::create($start_year + 1, 3, 31)->endOfDay();
+
+        $building_rooms = BuildingRoom::whereIn('status_type_id', [
+            \App\Enums\BuildingRoomStatusEnum::AGENCY_CONTRACT->value,
+            \App\Enums\BuildingRoomStatusEnum::CONTRACT->value,
+        ])->whereBetween('updated_at', [$start_date, $end_date]);
+        return $building_rooms->count();
     }
 }

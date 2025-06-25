@@ -1,0 +1,149 @@
+<x-managements.container>
+    <x-managements.main sideName="ダッシュボード">
+        <div class="dashboard-container">
+            <div style="flex: 1">
+                <div class="container" style="width:100%;margin-bottom: 20px;">
+                    <p class="title">物件検索</p>
+                    <div class="flex-2">
+                        <x-managements.form.input name="searches[name/%LIKE%]"
+                            label="物件名" placeholder="物件名を入力" />
+                        <x-managements.form.input
+                            name="searches[owner_name/%LIKE%]" label="所有者名"
+                            placeholder="所有者名を入力" />
+                    </div>
+                    <div class="flex-4">
+                        <x-managements.form.input
+                            name="searches[owner_phone_number/%LIKE%]"
+                            label="所有者電話番号" placeholder="電話番号を入力" />
+                        <x-managements.form.input
+                            name="searches[owner_postal_code/%LIKE%]"
+                            label="所有者郵便番号" placeholder="郵便番号を入力" />
+                        <x-managements.form.select
+                            name="searches[owner_prefecture_type_id]"
+                            selectType="enum" label="所有者都道府県"
+                            :choices="\App\Enums\PrefTypeEnum::cases()" />
+                        <x-managements.form.input
+                            name="searches[owner_address1/%LIKE%]"
+                            label="所有者住所" placeholder="所有者住所を入力" />
+                    </div>
+                    <div class="flex"
+                        style="justify-content: center;margin-bottom: 10px;">
+                        <button class="basic-btn active"
+                            style="width: 300px;">検索</button>
+                    </div>
+                </div>
+                <div>
+                    <p class="title">全メンバーの状況</p>
+                    <div class="flex" style="align-items: start;">
+                        <div class="container"
+                            style="margin-right: 20px;flex:1">
+                            <p class="sub-title">総契約数（直近1年間）</p>
+                            <div class="flex" style="align-items: end;">
+                                <p class="main_content blue"
+                                    style="font-size: 30px;">
+                                    {{ number_format(\App\Services\BuildingRoomService::get_this_year_contract_count()) }}
+                                </p>
+                                <p style="font-weight: bold;">件</p>
+                            </div>
+                        </div>
+                        <div style="margin-right: 20px;flex:1">
+                            <div class="container" style="margin-bottom: 20px;">
+                                <p class="sub-title">総物件数</p>
+                                <div class="flex" style="align-items: end;">
+                                    <p class="main_content blue">
+                                        {{ number_format(\App\Services\BuildingService::get_total_count()) }}
+                                    </p>
+                                    <p style="font-weight: bold;">件</p>
+                                </div>
+                            </div>
+                            <div class="container">
+                                <p class="sub-title">総戸数</p>
+                                <div class="flex" style="align-items: end;">
+                                    <p class="main_content blue">
+                                        {{ number_format(\App\Services\BuildingRoomService::get_total_count()) }}
+                                    </p>
+                                    <p style="font-weight: bold;">件</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="container" style="flex:1">
+                            <p class="sub-title">今月の成約数ランキング</p>
+                            <ul class="ranking-list">
+                                @foreach (\App\Services\AdminService::get_contract_ranking() as $ranking)
+                                    <li>{{ $loop->iteration }}位
+                                        <span
+                                            style="width: 40px;display: inline-block;text-align: right;">
+                                            {{ number_format($ranking->contract_count) }}件
+                                        </span>
+                                        <span
+                                            style="width: 100px;display: inline-block;">
+                                            {{ $ranking->admin->name }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @php
+                $admin = Auth::guard('admin')->user();
+            @endphp
+            <div class="charge container"
+                style="margin-left: 20px;width: 250px;">
+                <p class="title">担当案件商談状況</p>
+                <p class="charge-status" style="background-color: #97875a;">▼継続
+                </p>
+                <ul class="status-list">
+                    @foreach (\App\Enums\BuildingRoomStatusEnum::cases() as $status)
+                        @if ($status->type() === 'continuation')
+                            @php
+                                $count = $admin->building_rooms_count(
+                                    $status->value,
+                                );
+                            @endphp
+                            <li>
+                                <p>{{ $status->label() }}</p>
+                                <p>
+                                    @if ($count > 0)
+                                        <a class="dummy-link"
+                                            href="{{ route('admin.building_room.index', ['status_type_id' => $status->value]) }}">
+                                            {{ $count }}件
+                                        </a>
+                                    @else
+                                        0件
+                                    @endif
+                                </p>
+                            </li>
+                        @endif
+                    @endforeach
+                </ul>
+                <p class="charge-status">▼完了済</p>
+                <ul class="status-list">
+                    @foreach (\App\Enums\BuildingRoomStatusEnum::cases() as $status)
+                        @if ($status->type() === 'completed')
+                            @php
+                                $count = $admin->building_rooms_count(
+                                    $status->value,
+                                );
+                            @endphp
+                            <li>
+                                <p>{{ $status->label() }}</p>
+                                <p>
+                                    @if ($count > 0)
+                                        <a class="dummy-link"
+                                            href="{{ route('admin.building_room.index', ['status_type_id' => $status->value]) }}">
+                                            {{ $count }}件
+                                        </a>
+                                    @else
+                                        0件
+                                    @endif
+                                </p>
+                            </li>
+                        @endif
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </x-managements.main>
+</x-managements.container>

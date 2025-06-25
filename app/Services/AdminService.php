@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
+use App\Models\BuildingRoom;
 
 class AdminService
 {
@@ -103,5 +105,23 @@ class AdminService
                 Mail::to($admin->personal_email)->send(clone $mail);
             }
         }
+    }
+
+    public static function get_contract_ranking()
+    {
+        $one_month_ago = now()->subMonth();
+
+        return BuildingRoom::select('charge_admin_id', DB::raw('COUNT(*) as contract_count'))
+            ->whereIn('status_type_id', [
+                \App\Enums\BuildingRoomStatusEnum::AGENCY_CONTRACT->value,
+                \App\Enums\BuildingRoomStatusEnum::CONTRACT->value,
+            ])
+            ->where('updated_at', '>=', $one_month_ago)
+            ->whereNotNull('charge_admin_id')
+            ->groupBy('charge_admin_id')
+            ->orderByDesc('contract_count')
+            ->with('admin') // admin名なども取得したい場合
+            ->limit(3)
+            ->get();
     }
 }

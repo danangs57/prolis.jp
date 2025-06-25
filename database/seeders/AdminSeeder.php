@@ -14,7 +14,7 @@ class AdminSeeder extends Seeder
             Admin::create([
                 'email' => 'test' . $i . '@test.com',
                 'password' => Hash::make('test' . $i . '@test.com'),
-                'name' => '管理 太郎',
+                'name' => '管理 太郎_' . $i,
             ]);
         }
     }

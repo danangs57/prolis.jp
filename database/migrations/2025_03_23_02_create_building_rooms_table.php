@@ -10,6 +10,7 @@ return new class extends Migration {
         Schema::create('building_rooms', function (Blueprint $table) {
             $table->id(); // 主キー
             $table->foreignId('building_id')->constrained('buildings')->onDelete('cascade')->comment('物件ID');
+            $table->foreignId('charge_admin_id')->nullable()->constrained('admins')->onDelete('cascade')->comment('担当者ID');
 
             $table->string('room_number')->comment('号室');
             $table->float('area')->nullable()->comment('㎡');
