@@ -54,7 +54,7 @@ $all_width: (
 
             &.link {
                 margin: 0 5px;
-                border-radius: 5px;
+
 
                 &.disabled {
                     pointer-events: none;
@@ -81,7 +81,7 @@ $all_width: (
                     color: v.$fontBlack;
                     text-decoration: none;
                     transition: background-color 0.3s;
-                    border-radius: 5px;
+
                     color: v.$colorSkyBlue;
                     border: 1px solid v.$colorSkyBlue;
 

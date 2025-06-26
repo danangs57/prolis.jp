@@ -18,7 +18,7 @@
         transform: translate(-50%, -50%);
         background-color: white;
         padding: 20px;
-        border-radius: 10px;
+
         min-width: 70vw;
 
         max-width: 80vw;
@@ -75,7 +75,7 @@
                 max-height: calc(80vh - 150px);
                 overflow: auto;
                 border: 1px solid v.$colorLightGray;
-                border-radius: 5px;
+
                 padding: 10px;
                 margin-bottom: 10px;
 

@@ -7,7 +7,7 @@
     background-color: white;
     padding: 5px 10px;
     font-size: 13px;
-    border-radius: 5px;
+
     border: 1px solid;
     color: v.$colorBlueDark;
     transition: .3s;
@@ -126,7 +126,7 @@
     background-color: v.$colorSkyBlue;
     font-size: 12px;
     font-weight: bold;
-    border-radius: 5px;
+
     color: white;
     display: flex;
     align-items: center;
@@ -379,7 +379,7 @@
     margin: 10px auto;
     max-width: 400px;
     text-align: center;
-    border-radius: 10px;
+
     color: white;
 }
 
@@ -391,7 +391,7 @@
 .list-basic-style {
     list-style: none;
     border: 1px solid #ccc;
-    border-radius: 5px;
+
     padding: 5px 10px 10px 10px;
 
     .list-basic-style-item {

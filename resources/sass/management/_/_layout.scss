@@ -80,7 +80,7 @@
                     color: white;
                     background-color: v.$colorSkyBlue;
                     box-shadow: 2px 2px 2px lightgrey;
-                    border-radius: 5px;
+
 
                     &:hover {
                         color: white;
@@ -175,7 +175,7 @@
                     margin: 5px;
                     color: white;
                     font-weight: bold;
-                    border-radius: 5px;
+
                 }
 
                 .success-area {
@@ -186,7 +186,7 @@
                     padding: 5px 15px;
                     margin: 5px;
                     color: white;
-                    border-radius: 5px;
+
                 }
             }
 
@@ -235,7 +235,6 @@
 
 
         .management_contents {
-            border-radius: 0 0 10px 10px;
             box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
 
             .management_contents_in {
@@ -251,7 +250,7 @@
             box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.03);
             margin-top: 15px;
             background-color: white;
-            border-radius: 10px;
+
 
             // 汎用レイアウト
             .block-main {
@@ -259,7 +258,6 @@
 
                 &.data-grid {
                     height: calc(100vh - 140px);
-                    border-radius: 10px 10px 0 0;
                     display: flex;
                     flex-direction: column;
 
@@ -391,7 +389,6 @@
                 font-weight: bold;
                 flex-basis: auto;
                 cursor: pointer;
-                border-radius: 10px 10px 0 0;
                 margin-right: 7px;
                 background-color: v.$headerBasic;
                 box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.05);
@@ -515,7 +512,7 @@
             -ms-transform: translate(-50%, -50%);
             width: calc(90vw - 150px);
             height: 90vh;
-            border-radius: 10px;
+
             background-color: white;
             overflow: auto;
         }
@@ -529,7 +526,7 @@
             margin: 10px 0 10px 10px;
             padding: 10px;
             border: 1px solid lightgray;
-            border-radius: 10px;
+
             overflow: hidden;
             height: calc(10vw + 43px);
             box-shadow: 2px 2px 2px lightgray;
@@ -559,7 +556,7 @@
             overflow-y: hidden;
             box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.03);
             background-color: white;
-            border-radius: 10px;
+
             padding: 15px;
             box-sizing: border-box;
             margin-bottom: 20px;
@@ -619,7 +616,7 @@
     width: 500px;
     max-width: 80%;
 
-    border-radius: 5px;
+
 
     .login-title {
         background-color: v.$colorBlue;
@@ -648,7 +645,7 @@
     background-color: v.$colorBlueDark;
     color: white;
     padding: 4px 15px;
-    border-radius: 10px;
+
     position: fixed;
     left: calc(50% - 50px/2);
     display: none;
@@ -722,7 +719,7 @@
 }
 
 .right-container {
-    border-radius: 10px;
+
     box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
     padding: 10px;
     box-sizing: border-box;
@@ -744,7 +741,7 @@
 }
 
 .left-container {
-    border-radius: 10px;
+
     box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
     padding: 10px;
     box-sizing: border-box;

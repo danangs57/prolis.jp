@@ -133,7 +133,7 @@
         height: 1em;
         background-color: v.$colorLightGray;
         cursor: pointer;
-        border-radius: 5px;
+
     }
 
     >input:checked+label {
@@ -149,7 +149,7 @@
         background-color: #fff;
         transition: 0.5s;
         content: "";
-        border-radius: 5px;
+
     }
 
     >input:checked+label::before {
