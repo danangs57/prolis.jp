@@ -8,15 +8,9 @@
                             <p class="search-input">
                                 <input name="searches[name/%LIKE%]" type="text"
                                     value="{{ $param['searches']['name/%LIKE%'] ?? '' }}"
-                                    placeholder="代理店名を入力">
+                                    placeholder="物件名を入力">
                             </p>
                             <button class="basic-btn active">検索</button>
-                            <p class="search-detail-open js-slide-toggle"
-                                target=".search-detail">
-                                <span class="material-icons"
-                                    style="margin-top:-2px">add</span>
-                                検索条件を表示/非表示
-                            </p>
                         </div>
                         <div class="create">
                             <a class="basic-btn active green"

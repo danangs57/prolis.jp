@@ -34,7 +34,21 @@
 </head>
 
 <body>
-    <div class="admin-container">
+    @php
+        $bg_image = 'https://prolis.jp/images/common/bg_0.webp';
+        $bg_image =
+            request()->routeIs('admin.dashboard') ||
+            request()->routeIs('auth.*')
+                ? 'https://prolis.jp/images/common/bg_1.webp'
+                : $bg_image;
+        $bg_image =
+            request()->routeIs('admin.building_room.create') ||
+            request()->routeIs('admin.building_room.edit')
+                ? 'https://prolis.jp/images/common/bg_2.webp'
+                : $bg_image;
+    @endphp
+    <div class="admin-container"
+        style="background-image: url('{{ $bg_image }}');">
         {{ $slot }}
         <div id="head-toast">toast-area</div>
         <div id="loading"

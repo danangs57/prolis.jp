@@ -2,8 +2,9 @@
     <div class="login_container">
         <div class="login_container_in">
             <div class="login_container_back_white management">
-                <p class="logo">
-                    Prolis
+                <p class="logo flex" style="justify-content: center;">
+                    <img src="{{ asset('images/common/logo.png') }}"
+                        alt="Prolis" style="width: 100px;">
                 </p>
                 <form action="{{ route('auth.login_process') }}" method="POST">
                     @csrf

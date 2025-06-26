@@ -3,7 +3,7 @@
         sideName="{{ $building_room->building->name . '_' . $building_room->room_number }}">
         <div class="flex"
             style="align-items: stretch;height: auto;overflow: auto;">
-            <div class="left-container">
+            <div class="left-container" style="margin-right: 10px;">
                 @include('admin.building_room.parts.building')
             </div>
             <div style="flex:1">

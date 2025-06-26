@@ -1,5 +1,5 @@
 <x-managements.container>
-    <x-managements.main sideName="物件">
+    <x-managements.main sideName="所有者">
         <div class="data-grid-container management_contents">
             <div class="management_contents_in">
                 <x-managements.search-form :data="$param">
@@ -8,7 +8,7 @@
                             <p class="search-input">
                                 <input name="searches[name/%LIKE%]" type="text"
                                     value="{{ $param['searches']['name/%LIKE%'] ?? '' }}"
-                                    placeholder="代理店名を入力">
+                                    placeholder="所有者名を入力">
                             </p>
                             <button class="basic-btn active">検索</button>
                             <p class="search-detail-open js-slide-toggle"
