@@ -3,7 +3,7 @@
         <p class="flex">
             <a class="flex" href="{{ route('admin.dashboard') }}"
                 style="margin-right: 10px;">
-                <img src="{{ asset('images/common/logo.png') }}" alt="Prolis"
+                <img src="{{ asset('images/common/logo.svg') }}" alt="Prolis"
                     style="width: 100px;">
             </a>
             {{ @$sideName }}
@@ -61,7 +61,12 @@
     <div class="head-menu">
         <ul>
             <li><span class="material-icons">phone</span>TEL履歴</li>
-
+            <li><span class="material-icons">phone</span>物件一覧</li>
+            <li><span class="material-icons">phone</span>所有者一覧</li>
+            <li><span class="material-icons">phone</span>物件取り込み</li>
+            <li><a href="{{ route('admin.loan_system') }}">
+                    <span class="material-icons">phone</span>ローンシミュレーション</a>
+            </li>
         </ul>
     </div>
 </div>

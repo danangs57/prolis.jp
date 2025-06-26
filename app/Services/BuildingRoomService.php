@@ -128,7 +128,7 @@ class BuildingRoomService
             $search_notes = explode(' ', $where['etc_searches']['free_word']);
             $building_rooms = $building_rooms->where(function ($query) use ($search_notes) {
                 foreach ($search_notes as $search_note) {
-                    $query->orWhere('search_note', 'like', '%' . $search_note . '%');
+                    $query->where('search_note', 'like', '%' . $search_note . '%');
                 }
             });
         }

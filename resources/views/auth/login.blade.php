@@ -3,7 +3,7 @@
         <div class="login_container_in">
             <div class="login_container_back_white management">
                 <p class="logo flex" style="justify-content: center;">
-                    <img src="{{ asset('images/common/logo.png') }}"
+                    <img src="{{ asset('images/common/logo.svg') }}"
                         alt="Prolis" style="width: 100px;">
                 </p>
                 <form action="{{ route('auth.login_process') }}" method="POST">

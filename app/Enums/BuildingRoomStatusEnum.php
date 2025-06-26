@@ -61,4 +61,26 @@ enum BuildingRoomStatusEnum: int
             self::REGISTER_COPY_OBTAINED => 'completed',
         };
     }
+
+    /**
+     * 日本語のラベルを取得
+     */
+    public function bg_class(): string | null
+    {
+        return match ($this) {
+            self::NO_CONNECTION => null,
+            self::COMPLAINT => 'warning',
+            self::LONG_TALK => null,
+            self::RE_APPOINTMENT => null,
+            self::PROSPECT => null,
+            self::AGENCY_CONTRACT => null,
+            self::CONTRACT => null,
+            self::SOLD => null,
+            self::TEL_FORBIDDEN => null,
+            self::BUYER => null,
+            self::PAYMENT_WAITING => null,
+            self::SELF_MANAGEMENT => null,
+            self::REGISTER_COPY_OBTAINED => null,
+        };
+    }
 }

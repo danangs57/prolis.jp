@@ -1,5 +1,5 @@
 <x-managements.container>
-    <x-managements.main sideName="ダッシュボード">
+    <x-managements.main sideName="HOME">
         <div class="dashboard-container">
             <div style="flex: 1">
                 <div class="container" style="width:100%;margin-bottom: 20px;">
@@ -146,7 +146,10 @@
                                 <p>
                                     @if ($count > 0)
                                         <a class="dummy-link"
-                                            href="{{ route('admin.building_room.index', ['status_type_id' => $status->value]) }}">
+                                            href="{{ route('admin.building_room.index', [
+                                                'searches[status_type_id]' => $status->value,
+                                                'searches[charge_admin_id]' => $admin->id,
+                                            ]) }}">
                                             {{ $count }}件
                                         </a>
                                     @else

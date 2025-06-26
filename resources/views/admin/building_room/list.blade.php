@@ -96,16 +96,18 @@
                         <p class="order-btn" jsOrderName="contract_price">成約金額
                         </p>
                         <p class="order-btn" jsOrderName="owner_id">所有者名</p>
-                        <p class="order-btn">自宅番号</p>
-                        <p class="order-btn">携帯番号</p>
-                        <p class="order-btn">住所</p>
                         <p>バルク</p>
-                        <p class="order-btn">フリーメモ</p>
+                        <p>自宅番号</p>
+                        <p>携帯番号</p>
+                        <p>住所</p>
+                        <p>担当者</p>
+                        <p>フリーメモ</p>
                     </div>
                     <div class="contents">
                         @if ($building_rooms->count() > 0)
                             @foreach ($building_rooms as $building_room)
-                                <div class="line">
+                                <div
+                                    class="line {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }}">
                                     <div>
                                         <p>
                                             <select class="list_status_change"
@@ -140,19 +142,21 @@
                                         </p>
                                         <p>{{ $building_room->owner->name ?? '' }}
                                         </p>
+                                        <p>
+                                            <a class="dummy-link"
+                                                href="{{ route('admin.owner.edit', \Crypt::encrypt($building_room->owner_id)) }}"
+                                                style="font-weight: bold;display: block;width: 100%"
+                                                target="_blank">
+                                                {{ $building_room->owner->building_rooms->count() ?? '' }}
+                                            </a>
+                                        </p>
                                         <p>{{ $building_room->owner->home_phone_number ?? '' }}
                                         </p>
                                         <p>{{ $building_room->owner->mobile_phone_number ?? '' }}
                                         </p>
                                         <p>{{ $building_room->owner->address1 ?? '' }}
                                         </p>
-                                        <p>
-                                            <a class="dummy-link"
-                                                href="{{ route('admin.building_room.edit', \Crypt::encrypt($building_room['id'])) }}"
-                                                style="font-weight: bold;display: block;width: 100%">
-                                                {{ $building_room->owner->building_rooms->count() ?? '' }}
-                                            </a>
-                                        </p>
+                                        <p>{{ $building_room->charge_admin->name ?? '' }}
                                         <p>
                                             {{ $building_room->free_note ?? '' }}
                                         </p>
@@ -178,10 +182,8 @@
                                     </p>
                                     <div
                                         style="display: flex;align-items: center;">
-                                        <input name="import_file"
-                                            type="file"
-                                            style="line-height: 40px;"
-                                            required>
+                                        <input name="import_file" type="file"
+                                            style="line-height: 40px;" required>
                                     </div>
                                 </div>
                                 <button

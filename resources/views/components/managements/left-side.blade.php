@@ -1,6 +1,6 @@
 <div class="left-side">
     <p class="left-title">
-        <img src="{{ asset('/images/logo.png') }}">
+        <img src="{{ asset('/images/logo.svg') }}">
     </p>
     <ul>
         @foreach ($sideList as $value)

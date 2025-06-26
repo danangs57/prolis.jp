@@ -1,4 +1,5 @@
-<div class="management_contents contents" jsToggleName="edit" jsToggleValue="0">
+<div class="management_contents {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }} contents"
+    jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
         <x-managements.form.select name="_status_type_id"
             value="{{ $building_room->status_type_id ?? '' }}" selectType="enum"
