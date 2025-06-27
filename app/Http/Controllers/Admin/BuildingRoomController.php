@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Services\BuildingRoomService;
 use App\Services\BuildingRoomMemoService;
 use Illuminate\Support\Facades\Auth;
+use App\Enums\BuildingRoomStatusEnum;
 
 class BuildingRoomController extends Controller
 {
@@ -72,7 +73,8 @@ class BuildingRoomController extends Controller
             $view = view('admin.building_room.parts.memo_item', [
                 'building_room_memo' => $building_room_memo,
             ])->render();
-            return response()->json(['status' => 'success', 'message' => 'ステータスを更新しました', 'view' => $view]);
+            $status_type = BuildingRoomStatusEnum::from($status_type_id);
+            return response()->json(['status' => 'success', 'message' => 'ステータスを更新しました', 'view' => $view, 'bg_class' => $status_type->bg_class()]);
         });
     }
 
@@ -103,6 +105,17 @@ class BuildingRoomController extends Controller
         return \ModelHelper::handle_action_api($building_room_memo_encrypt_id, function ($building_room_memo_id) use ($request) {
             BuildingRoomMemoService::delete_data($building_room_memo_id);
             return response()->json(['status' => 'success', 'message' => 'メモを削除しました']);
+        });
+    }
+
+    public function reminder_toggle($building_room_encrypt_id, Request $request)
+    {
+        return \ModelHelper::handle_action_api($building_room_encrypt_id, function ($building_room_id) use ($request) {
+            $building_room = BuildingRoomService::get_data($building_room_id, null);
+            $building_room->is_reminder = !$building_room->is_reminder;
+            $building_room->save();
+            $view = "<span class='material-icons' style='color: " . ($building_room->is_reminder ? '#c4ac2e' : 'gray') . "'>" . ($building_room->is_reminder ? 'notifications' : 'notifications_off') . "</span>";
+            return response()->json(['status' => 'success', 'message' => 'リマインドを更新しました', 'view' => $view]);
         });
     }
 }

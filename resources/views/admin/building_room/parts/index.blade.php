@@ -1,5 +1,5 @@
 <div class="management_contents {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }} contents"
-    jsToggleName="edit" jsToggleValue="0">
+    style="position: relative;" jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
         <x-managements.form.select name="_status_type_id"
             value="{{ $building_room->status_type_id ?? '' }}" selectType="enum"
@@ -79,4 +79,13 @@
             value="{{ $building_room->owner->employer_memo ?? '' }}" disabled
             readonly label="勤務先メモ" />
     </div>
+    <p class="reminder_check flex"
+        style="position: absolute;top: 20px;right: 10px;"
+        csrf_token="{{ csrf_token() }}"
+        route="{{ route('admin.building_room.reminder_toggle', $building_room->encrypt_id) }}">
+        <span class="material-icons"
+            style="color: {{ $building_room->is_reminder ? '#c4ac2e' : 'gray' }}">
+            {{ $building_room->is_reminder ? 'notifications' : 'notifications_off' }}
+        </span>
+    </p>
 </div>

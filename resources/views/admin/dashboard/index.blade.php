@@ -33,9 +33,17 @@
                                 name="etc_searches[owner_address1]"
                                 label="所有者住所" placeholder="所有者住所を入力" />
                         </div>
-
                         <x-managements.input-form name="etc_searches[free_word]"
                             label="フリーワード（半角スペース入力で複数ワード検索可能）" />
+                        <div class="flex"
+                            style="padding-bottom: 20px;margin-top: -15px;">
+                            <input id="is_reminder" name="searches[is_reminder]"
+                                type="checkbox" value="1"
+                                style="margin:0px"
+                                {{ $param['searches']['is_reminder'] ?? false ? 'checked' : '' }}>
+                            <label for="is_reminder"
+                                style="font-size: 13px;padding-left: 5px;padding-top:2px">リマインドのみ表示</label>
+                        </div>
                         <div class="flex"
                             style="justify-content: center;margin-bottom: 10px;">
                             <button class="basic-btn active"
@@ -73,7 +81,7 @@
                                     <p class="main_content blue">
                                         {{ number_format(\App\Services\BuildingRoomService::get_total_count()) }}
                                     </p>
-                                    <p style="font-weight: bold;">件</p>
+                                    <p style="font-weight: bold;">戸</p>
                                 </div>
                             </div>
                         </div>

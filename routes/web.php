@@ -19,6 +19,7 @@ Route::prefix('admin')->as('admin.')->group(function () {
             Route::post('/memo/{building_room_memo_encrypt_id}/save', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_save'])->name('memo.save');
             Route::post('/memo/{building_room_memo_encrypt_id}/delete', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_delete'])->name('memo.delete');
 
+            Route::post('/{building_room_encrypt_id}/reminder_toggle', [App\Http\Controllers\Admin\BuildingRoomController::class, 'reminder_toggle'])->name('reminder_toggle');
             Route::post('/import', [App\Http\Controllers\Admin\BuildingRoomImportController::class, 'import'])->name('import');
         });
 

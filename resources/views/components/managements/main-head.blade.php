@@ -4,7 +4,7 @@
             <a class="flex" href="{{ route('admin.dashboard') }}"
                 style="margin-right: 10px;">
                 <img src="{{ asset('images/common/logo.svg') }}" alt="Prolis"
-                    style="width: 100px;">
+                    style="width: 110px;">
             </a>
             {{ @$sideName }}
             @if (@$sideSubName)
@@ -73,6 +73,13 @@
             <li>
                 <span class="material-icons">upload_file</span>物件取り込み
             </li>
+            <li>
+                <a
+                    href="{{ route('admin.building_room.index', ['searches[is_reminder]' => 1, 'searches[charge_admin_id]' => \Auth::guard('admin')->user()->id]) }}">
+                    <span class="material-icons">notifications</span>リマインドリスト
+                </a>
+            </li>
+
             <li>
                 <a href="{{ route('admin.loan_system') }}"
                     onclick="return open_loan_sim_window(this.href);">

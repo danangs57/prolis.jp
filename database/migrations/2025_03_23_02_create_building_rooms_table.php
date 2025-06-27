@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->text('free_note')->nullable()->comment('フリーメモ欄（所有者用）');
 
             $table->text('search_note')->nullable()->comment('検索用メモ欄');
+            $table->boolean('is_reminder')->default(false)->comment('リマインドフラグ');
 
             $table->timestamps();
             $table->softDeletes();

@@ -28,6 +28,24 @@ $(function () {
         const res = await postGetData(route, csrf_token, { status_type_id });
         if (res.status === "success") {
             toast(res.message);
+            $(this).closest(".line").removeClass("reminder");
+            $(this).closest(".line").addClass(res.bg_class);
+        } else {
+            toast(res.message);
+        }
+    });
+
+    /**
+     * リマインドボタン
+     */
+    $(".reminder_check").on("click", async function () {
+        const route = $(this).attr("route");
+        const csrf_token = $(this).attr("csrf_token");
+        const res = await postGetData(route, csrf_token);
+        if (res.status === "success") {
+            toast(res.message);
+            $(this).html(res.view);
+            $(this).closest(".line").toggleClass("reminder");
         } else {
             toast(res.message);
         }

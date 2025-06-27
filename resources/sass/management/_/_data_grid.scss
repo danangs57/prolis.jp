@@ -7,7 +7,7 @@ $all_width: (
     ('agent-data-grid', "", ('auto', 170px)),
     ('category-data-grid', "", ('auto', 100px, 170px)),
     ('building-data-grid', "", ('auto', 100px, 100px, 'auto', 100px, 100px, 70px, 70px, 150px, )),
-    ('building-room-data-grid', "", (150px, 150px, 70px, 70px, 120px, 150px, 70px, 130px, 130px, 'auto', 80px, 150px)),
+    ('building-room-data-grid', "", (150px, 150px, 70px, 70px, 120px, 150px, 70px, 130px, 130px, 'auto', 80px, 150px, 50px)),
 );
 
 .admin-container .main .data-grid-container {

@@ -29,7 +29,7 @@
                     </div>
                     <div class="search-detail"
                         style="display: {{ $param['etc_searches'] || $param['searches'] ? 'block' : 'none' }};">
-                        <div class="flex">
+                        <div class="flex" style="margin-bottom: -15px;">
                             <div style="width: 20%;padding-right: 10px;">
                                 <x-managements.input-form
                                     name="etc_searches[owner_name]"
@@ -57,7 +57,7 @@
                                     label="所有者住所" />
                             </div>
                         </div>
-                        <div class="flex" style="padding-bottom:5px;">
+                        <div class="flex" style="margin-bottom: -10px;">
                             <div style="width: 20%;padding-right: 10px;">
                                 <x-managements.form.select
                                     name="searches[status_type_id]"
@@ -76,6 +76,13 @@
                                     name="etc_searches[free_word]"
                                     label="フリーワード" />
                             </div>
+                        </div>
+                        <div style="padding-bottom: 20px;">
+                            <input id="is_reminder" name="searches[is_reminder]"
+                                type="checkbox" value="1"
+                                style="margin:0px"
+                                {{ $param['searches']['is_reminder'] ?? false ? 'checked' : '' }}>
+                            <label for="is_reminder">リマインドのみ表示</label>
                         </div>
                         <div
                             style="display: flex;justify-content: center;padding:0px;margin:0px;padding: 15px;margin-top: -25px;  ">
@@ -102,12 +109,13 @@
                         <p>住所</p>
                         <p>担当者</p>
                         <p>フリーメモ</p>
+                        <p></p>
                     </div>
                     <div class="contents">
                         @if ($building_rooms->count() > 0)
                             @foreach ($building_rooms as $building_room)
                                 <div
-                                    class="line {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }}">
+                                    class="line {{ $building_room->is_reminder ? 'reminder' : '' }} {{ $building_room->status_type_id ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }}">
                                     <div>
                                         <p>
                                             <select class="list_status_change"
@@ -160,6 +168,14 @@
                                         <p>
                                             {{ $building_room->free_note ?? '' }}
                                         </p>
+                                        <p class="reminder_check flex"
+                                            csrf_token="{{ csrf_token() }}"
+                                            route="{{ route('admin.building_room.reminder_toggle', $building_room->encrypt_id) }}">
+                                            <span class="material-icons"
+                                                style="color: {{ $building_room->is_reminder ? '#c4ac2e' : 'gray' }}">
+                                                {{ $building_room->is_reminder ? 'notifications' : 'notifications_off' }}
+                                            </span>
+                                        </p>
                                     </div>
                                 </div>
                             @endforeach
@@ -182,8 +198,10 @@
                                     </p>
                                     <div
                                         style="display: flex;align-items: center;">
-                                        <input name="import_file" type="file"
-                                            style="line-height: 40px;" required>
+                                        <input name="import_file"
+                                            type="file"
+                                            style="line-height: 40px;"
+                                            required>
                                     </div>
                                 </div>
                                 <button
