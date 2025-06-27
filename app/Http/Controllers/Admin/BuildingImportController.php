@@ -30,7 +30,7 @@ use App\Services\OwnerService;
 // 15 => "規模"
 // 16 => "構造"
 
-class BuildingRoomImportController extends Controller
+class BuildingImportController extends Controller
 {
     function get_address_info($address)
     {
@@ -98,6 +98,11 @@ class BuildingRoomImportController extends Controller
             $rows[] = $cells;
         }
         return $rows;
+    }
+
+    public function index()
+    {
+        return view('admin.building_import.index');
     }
 
     public function import(Request $request)

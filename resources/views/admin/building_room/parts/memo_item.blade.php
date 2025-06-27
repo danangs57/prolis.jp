@@ -14,8 +14,8 @@
                     selectType="enum" label="電話対応者" :choices="\App\Enums\PhoneSupportHumanEnum::cases()" />
             </div>
         </div>
-        <textarea name="_memo_content" style="" label="メモ"
-            placeholder="メモを入力">{{ $building_room_memo->memo_content ?? '' }}</textarea>
+        <textarea class="memo_textarea" name="_memo_content" style=""
+            label="メモ" placeholder="メモを入力">{{ $building_room_memo->memo_content ?? '' }}</textarea>
     </div>
     <div class="flex">
         <p class="flex">

@@ -49,7 +49,7 @@ $(function () {
         window.open(
             url,
             "LoanSimulation",
-            "width=800,height=500,scrollbars=yes,resizable=yes"
+            "width=800,height=490,scrollbars=yes,resizable=yes"
         );
         return false; // リンクの通常遷移を止める
     };

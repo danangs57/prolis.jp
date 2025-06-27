@@ -20,7 +20,11 @@ Route::prefix('admin')->as('admin.')->group(function () {
             Route::post('/memo/{building_room_memo_encrypt_id}/delete', [App\Http\Controllers\Admin\BuildingRoomController::class, 'memo_delete'])->name('memo.delete');
 
             Route::post('/{building_room_encrypt_id}/reminder_toggle', [App\Http\Controllers\Admin\BuildingRoomController::class, 'reminder_toggle'])->name('reminder_toggle');
-            Route::post('/import', [App\Http\Controllers\Admin\BuildingRoomImportController::class, 'import'])->name('import');
+        });
+
+        Route::prefix('building_import')->as('building_import.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\BuildingImportController::class, 'index'])->name('index');
+            Route::post('/import', [App\Http\Controllers\Admin\BuildingImportController::class, 'import'])->name('import');
         });
 
         Route::get('/loan_system', [App\Http\Controllers\Admin\LoanSystemController::class, 'index'])->name('loan_system');

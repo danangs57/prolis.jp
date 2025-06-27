@@ -13,6 +13,9 @@
                             <x-managements.form.input
                                 name="etc_searches[owner_name]" label="所有者名"
                                 placeholder="所有者名を入力" />
+                            <x-managements.form.input
+                                name="etc_searches[owner_phone_number]"
+                                label="所有者電話番号" placeholder="電話番号を入力" />
                             <x-managements.form.select
                                 name="searches[status_type_id]"
                                 selectType="enum" label="ステータス"
@@ -20,18 +23,35 @@
                         </div>
                         <div class="flex-4">
                             <x-managements.form.input
-                                name="etc_searches[owner_phone_number]"
-                                label="所有者電話番号" placeholder="電話番号を入力" />
+                                name="etc_searches[building_year]"
+                                type="date" label="築年数"
+                                placeholder="築年数を入力" />
+                        </div>
+                        <div class="flex-4" style="margin-left: -4px">
+                            <input id="address_type_1"
+                                name="etc_searches[address_type]" type="radio"
+                                value="1" style="width:20px;margin:0px"
+                                checked>
+                            <label for="address_type_1"
+                                style="font-size: 13px;">物件住所</label>
+                            <input id="address_type_2"
+                                name="etc_searches[address_type]" type="radio"
+                                value="2"
+                                style="width:20px;margin:0px;margin-left: 10px;">
+                            <label for="address_type_2"
+                                style="font-size: 13px;">所有者住所</label>
+                        </div>
+                        <div class="flex-4">
                             <x-managements.form.input
                                 name="etc_searches[owner_postal_code]"
-                                label="所有者郵便番号" placeholder="郵便番号を入力" />
+                                label="郵便番号" placeholder="郵便番号を入力" />
                             <x-managements.form.select
                                 name="etc_searches[owner_prefecture_type_id]"
-                                selectType="enum" label="所有者都道府県"
+                                selectType="enum" label="都道府県"
                                 :choices="\App\Enums\PrefTypeEnum::cases()" />
                             <x-managements.form.input
                                 name="etc_searches[owner_address1]"
-                                label="所有者住所" placeholder="所有者住所を入力" />
+                                label="住所" placeholder="住所を入力" />
                         </div>
                         <x-managements.input-form name="etc_searches[free_word]"
                             label="フリーワード（半角スペース入力で複数ワード検索可能）" />
@@ -42,7 +62,7 @@
                                 style="margin:0px"
                                 {{ $param['searches']['is_reminder'] ?? false ? 'checked' : '' }}>
                             <label for="is_reminder"
-                                style="font-size: 13px;padding-left: 5px;padding-top:2px">リマインドのみ表示</label>
+                                style="font-size: 13px;padding-left: 5px;padding-top:3px">リマインドのみ表示</label>
                         </div>
                         <div class="flex"
                             style="justify-content: center;margin-bottom: 10px;">
@@ -111,7 +131,8 @@
             <div class="charge container"
                 style="margin-left: 20px;width: 250px;">
                 <p class="title">担当案件商談状況</p>
-                <p class="charge-status" style="background-color: #97875a;">▼継続
+                <p class="charge-status" style="background-color: #97875a;">
+                    ▼継続
                 </p>
                 <ul class="status-list">
                     @foreach (\App\Enums\BuildingRoomStatusEnum::cases() as $status)

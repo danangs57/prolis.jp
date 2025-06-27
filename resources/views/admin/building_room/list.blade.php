@@ -187,35 +187,6 @@
                     </div>
                     <div class="data-grid-header"
                         style="padding: 5px 15px 20px 0;display: flex;justify-content:end;">
-                        <div class="building-room-import">
-                            <form
-                                style="display: flex;align-items: end;margin-left: 30px;"
-                                action="{{ route('admin.building_room.import') }}"
-                                method="post" enctype="multipart/form-data">
-                                @csrf
-                                <div class="input-form" style="margin: 0">
-                                    <p class="label">物件データアップロード
-                                    </p>
-                                    <div
-                                        style="display: flex;align-items: center;">
-                                        <input name="import_file"
-                                            type="file"
-                                            style="line-height: 40px;"
-                                            required>
-                                    </div>
-                                </div>
-                                <button
-                                    class="export-btn basic-btn orange active"
-                                    style="height: 42px;margin-left: 10px">
-                                    <p class="material-icons"
-                                        style="color: white;">
-                                        file_upload</p>
-                                    <p style="color: white;">
-                                        アップロード
-                                    </p>
-                                </button>
-                            </form>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -62,7 +62,8 @@
         <ul>
             <li>
                 <a href="{{ route('admin.building.index') }}">
-                    <span class="material-icons">home_work</span>物件一覧
+                    <span class="material-icons"
+                        style="margin-right: 7px;">home_work</span>物件一覧
                 </a>
             </li>
             <li>
@@ -71,19 +72,20 @@
                 </a>
             </li>
             <li>
-                <span class="material-icons">upload_file</span>物件取り込み
-            </li>
-            <li>
                 <a
                     href="{{ route('admin.building_room.index', ['searches[is_reminder]' => 1, 'searches[charge_admin_id]' => \Auth::guard('admin')->user()->id]) }}">
                     <span class="material-icons">notifications</span>リマインドリスト
                 </a>
             </li>
-
             <li>
                 <a href="{{ route('admin.loan_system') }}"
                     onclick="return open_loan_sim_window(this.href);">
                     <span class="material-icons">calculate</span>ローンシミュレーション
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.building_import.index') }}">
+                    <span class="material-icons">upload_file</span>物件取り込み
                 </a>
             </li>
         </ul>

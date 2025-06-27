@@ -14,7 +14,12 @@
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済年数</p>
                             <p class="input_area_item_input">
-                                <input name="loan_year" type="number">
+                                <select name="loan_year" type="number">
+                                    @for ($i = 1; $i <= 35; $i++)
+                                        <option value="{{ $i }}">
+                                            {{ $i }}年</option>
+                                    @endfor
+                                </select>
                             </p>
                         </div>
                         <div class="input_area_item">
@@ -26,8 +31,10 @@
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済方式</p>
                             <p class="input_area_item_input">
-                                <input name="repayment_type" type="text"
-                                    value="月払い（元利均等）">
+                                <select name="repayment_type">
+                                    <option value="月払い（元利均等）">
+                                        月払い（元利均等）</option>
+                                </select>
                             </p>
                         </div>
                         <div class="input_area_item">
