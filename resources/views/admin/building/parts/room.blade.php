@@ -13,10 +13,11 @@
                     <p jsOrderName="contract_price">成約金額
                     </p>
                     <p jsOrderName="owner_id">所有者名</p>
+                    <p>バルク</p>
                     <p>自宅番号</p>
                     <p>携帯番号</p>
                     <p>住所</p>
-                    <p>バルク</p>
+                    <p>担当者</p>
                     <p>フリーメモ</p>
                 </div>
                 <div class="contents">
@@ -31,11 +32,13 @@
                                     </p>
                                     <p>{{ $building_room['room_number'] }}
                                     </p>
-                                    <p>{{ $building_room['area'] }}
+                                    <p>{{ $building_room['area'] }}㎡
                                     </p>
-                                    <p>{{ $building_room['contract_price'] }}
+                                    <p>{{ $building_room->contract_price_text() }}
                                     </p>
                                     <p>{{ $building_room->owner->name ?? '' }}
+                                    </p>
+                                    <p>{{ $building_room->owner->building_rooms->count() ?? '' }}
                                     </p>
                                     <p>{{ $building_room->owner->home_phone_number ?? '' }}
                                     </p>
@@ -43,7 +46,7 @@
                                     </p>
                                     <p>{{ $building_room->owner->address1 ?? '' }}
                                     </p>
-                                    <p>{{ $building_room->owner->building_rooms->count() ?? '' }}
+                                    <p>{{ $building_room->charge_admin->name ?? '' }}
                                     </p>
                                     <p>
                                         {{ $building_room->free_note ?? '' }}

@@ -12,10 +12,6 @@
                             </p>
                             <button class="basic-btn active">検索</button>
                         </div>
-                        <div class="create">
-                            <a class="basic-btn active green"
-                                href="{{ route('admin.building.create') }}">新規作成</a>
-                        </div>
                         <div class="pagination">
                             {{ $buildings->appends(request()->query())->links() }}
                         </div>

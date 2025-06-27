@@ -31,9 +31,9 @@
                                     </p>
                                     <p>{{ $building_room['room_number'] }}
                                     </p>
-                                    <p>{{ $building_room['area'] }}
+                                    <p>{{ $building_room['area'] }}㎡
                                     </p>
-                                    <p>{{ $building_room['contract_price'] }}
+                                    <p>{{ $building_room->contract_price_text() }}
                                     </p>
                                     <p>{{ $building_room->owner->name ?? '' }}
                                     </p>

@@ -53,4 +53,11 @@ class BuildingRoom extends Authenticatable
     {
         return $this->belongsTo(Admin::class, 'charge_admin_id');
     }
+
+    public function contract_price_text()
+    {
+        return $this->contract_price
+            ? number_format($this->contract_price) . '円'
+            : '';
+    }
 }

@@ -19,10 +19,10 @@
                                 検索条件を表示/非表示
                             </p>
                         </div>
-                        <div class="create">
+                        {{--  <div class="create">
                             <a class="basic-btn active green"
                                 href="{{ route('admin.building_room.create') }}">新規作成</a>
-                        </div>
+                        </div>  --}}
                         <div class="pagination">
                             {{ $building_rooms->appends(request()->query())->links() }}
                         </div>
@@ -136,9 +136,9 @@
                                         </p>
                                         <p>{{ $building_room['room_number'] }}
                                         </p>
-                                        <p>{{ $building_room['area'] }}
+                                        <p>{{ $building_room['area'] }}㎡
                                         </p>
-                                        <p>{{ $building_room['contract_price'] }}
+                                        <p>{{ $building_room->contract_price_text() }}
                                         </p>
                                         <p>{{ $building_room->owner->name ?? '' }}
                                         </p>

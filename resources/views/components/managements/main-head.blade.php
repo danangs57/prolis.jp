@@ -60,12 +60,24 @@
     </div>
     <div class="head-menu">
         <ul>
-            <li><span class="material-icons">phone</span>TEL履歴</li>
-            <li><span class="material-icons">phone</span>物件一覧</li>
-            <li><span class="material-icons">phone</span>所有者一覧</li>
-            <li><span class="material-icons">phone</span>物件取り込み</li>
-            <li><a href="{{ route('admin.loan_system') }}">
-                    <span class="material-icons">phone</span>ローンシミュレーション</a>
+            <li>
+                <a href="{{ route('admin.building.index') }}">
+                    <span class="material-icons">home_work</span>物件一覧
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.owner.index') }}">
+                    <span class="material-icons">person</span>所有者一覧
+                </a>
+            </li>
+            <li>
+                <span class="material-icons">upload_file</span>物件取り込み
+            </li>
+            <li>
+                <a href="{{ route('admin.loan_system') }}"
+                    onclick="return open_loan_sim_window(this.href);">
+                    <span class="material-icons">calculate</span>ローンシミュレーション
+                </a>
             </li>
         </ul>
     </div>
