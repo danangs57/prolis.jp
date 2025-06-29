@@ -67,7 +67,7 @@
                         <div class="flex"
                             style="justify-content: center;margin-bottom: 10px;">
                             <button class="basic-btn active"
-                                style="width: 300px;">検索</button>
+                                style="width: 300px;">条件検索</button>
                         </div>
                     </form>
                 </div>

@@ -87,7 +87,7 @@
                         <div
                             style="display: flex;justify-content: center;padding:0px;margin:0px;padding: 15px;margin-top: -25px;  ">
                             <button class="basic-btn active"
-                                style="margin:0px;padding:0px;width: 300px;">検索</button>
+                                style="margin:0px;padding:0px;width: 300px;">条件検索</button>
                         </div>
                     </div>
 

@@ -88,7 +88,7 @@ class BuildingRoomController extends Controller
             $view = view('admin.building_room.parts.memo_item', [
                 'building_room_memo' => $building_room_memo,
             ])->render();
-            return response()->json(['status' => 'success', 'message' => 'メモを作成しました', 'view' => $view]);
+            return response()->json(['status' => 'success', 'message' => '対応記録を作成しました', 'view' => $view]);
         });
     }
     public function memo_save($building_room_memo_encrypt_id, Request $request)
@@ -96,7 +96,7 @@ class BuildingRoomController extends Controller
         return \ModelHelper::handle_action_api($building_room_memo_encrypt_id, function ($building_room_memo_id) use ($request) {
             $update_data = $request->post();
             BuildingRoomMemoService::update_data($building_room_memo_id, $update_data);
-            return response()->json(['status' => 'success', 'message' => 'メモを保存しました']);
+            return response()->json(['status' => 'success', 'message' => '対応記録に保存しました']);
         });
     }
 

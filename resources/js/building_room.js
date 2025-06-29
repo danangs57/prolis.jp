@@ -51,6 +51,43 @@ $(function () {
         }
     });
 
+    let typing_timer;
+
+    $(document).on("input", ".memo-item-in textarea", function () {
+        clearTimeout(typing_timer);
+        const $this = $(this);
+        typing_timer = setTimeout(() => {
+            save_memo($this);
+        }, 500); // 500ms止まったら発火
+    });
+
+    $(document).on("change", ".memo-item-in select", function () {
+        const $this = $(this);
+        save_memo($this);
+    });
+
+    async function save_memo($target) {
+        const $memo_dom = $target.closest(".memo-item");
+        const save_route = $memo_dom.attr("save_route");
+        const csrf_token = $memo_dom.attr("csrf_token");
+        const status_type_id = $memo_dom.find("[name='_status_type_id']").val();
+        const phone_support_human_type_id = $memo_dom
+            .find("[name='_phone_support_human_type_id']")
+            .val();
+        const memo_content = $memo_dom.find("[name='_memo_content']").val();
+
+        const res = await postGetData(save_route, csrf_token, {
+            status_type_id,
+            phone_support_human_type_id,
+            memo_content,
+        });
+
+        if (res.status === "success") {
+            toast(res.message);
+        } else {
+            toast(res.message);
+        }
+    }
     /**
      * メモ保存ボタン
      */

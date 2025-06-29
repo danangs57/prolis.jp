@@ -6,7 +6,6 @@ enum BuildingRoomStatusEnum: int
 {
     case NO_CONNECTION = 1;      // 不通
     case COMPLAINT = 2;          // クレーム
-    case LONG_TALK = 3;          // 話込
     case RE_APPOINTMENT = 4;     // 再アポ
     case PROSPECT = 5;           // 見込
     case AGENCY_CONTRACT = 6;    // 媒介契約
@@ -26,7 +25,6 @@ enum BuildingRoomStatusEnum: int
         return match ($this) {
             self::NO_CONNECTION => '不通',
             self::COMPLAINT => 'クレーム',
-            self::LONG_TALK => '話込',
             self::RE_APPOINTMENT => '再アポ',
             self::PROSPECT => '見込',
             self::AGENCY_CONTRACT => '媒介契約',
@@ -48,7 +46,6 @@ enum BuildingRoomStatusEnum: int
         return match ($this) {
             self::NO_CONNECTION => 'continuation',
             self::COMPLAINT => 'completed',
-            self::LONG_TALK => 'continuation',
             self::RE_APPOINTMENT => 'continuation',
             self::PROSPECT => 'continuation',
             self::AGENCY_CONTRACT => 'completed',
@@ -70,13 +67,12 @@ enum BuildingRoomStatusEnum: int
         return match ($this) {
             self::NO_CONNECTION => null,
             self::COMPLAINT => 'warning',
-            self::LONG_TALK => null,
             self::RE_APPOINTMENT => null,
             self::PROSPECT => null,
             self::AGENCY_CONTRACT => null,
-            self::CONTRACT => null,
+            self::CONTRACT => 'constraint',
             self::SOLD => null,
-            self::TEL_FORBIDDEN => null,
+            self::TEL_FORBIDDEN => 'warning',
             self::BUYER => null,
             self::PAYMENT_WAITING => null,
             self::SELF_MANAGEMENT => null,

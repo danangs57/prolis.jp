@@ -10,7 +10,7 @@
             <button class="basic-btn" type="submit"
                 style=" display:none;
                 @if (!$isHead) width: 100%; @else margin-top:20px ; @endif
-                margin-bottom:20px">検索</button>
+                margin-bottom:20px">条件検索</button>
         </div>
     </form>
 </div>

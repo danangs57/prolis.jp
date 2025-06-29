@@ -3,4 +3,6 @@
 
 use App\Models\User;
 
-return [];
+return [
+    'PAGE_NATION_COUNT' => 100,
+];

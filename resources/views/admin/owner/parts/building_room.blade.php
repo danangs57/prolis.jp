@@ -1,5 +1,5 @@
-<div class="management_contents contents" style="overflow:hidden;display:none"
-    jsToggleName="edit" jsToggleValue="1">
+<div class="management_contents contents" style="overflow:hidden"
+    jsToggleName="edit" jsToggleValue="0">
     <div class="data-grid-container management_contents" style="box-shadow:none">
         <div class="management_contents_in">
             <div class="block-main data-grid building-room-data-grid">

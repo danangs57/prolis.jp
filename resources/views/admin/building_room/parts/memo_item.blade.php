@@ -28,9 +28,6 @@
         <p style="margin-left: auto">
             {{ $building_room_memo->admin->name }}
         </p>
-        <p class="memo_save_btn">
-            <span class="material-icons" style="margin-bottom: 0px;">save</span>
-        </p>
         @if ($building_room_memo->admin_id == Auth::guard('admin')->user()->id)
             <p class="memo_delete_btn" style="margin-left: 5px">
                 <span class="material-icons"

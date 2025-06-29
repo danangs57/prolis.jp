@@ -10,7 +10,7 @@
                                     value="{{ $param['searches']['name/%LIKE%'] ?? '' }}"
                                     placeholder="物件名を入力">
                             </p>
-                            <button class="basic-btn active">検索</button>
+                            <button class="basic-btn active">条件検索</button>
                         </div>
                         <div class="pagination">
                             {{ $buildings->appends(request()->query())->links() }}

@@ -125,6 +125,7 @@ class BuildingRoomService
 
         // フリーワード
         if ($where['etc_searches']['free_word'] ?? false) {
+            $where['etc_searches']['free_word'] = str_replace('　', ' ', $where['etc_searches']['free_word']);
             $search_notes = explode(' ', $where['etc_searches']['free_word']);
             $building_rooms = $building_rooms->where(function ($query) use ($search_notes) {
                 foreach ($search_notes as $search_note) {

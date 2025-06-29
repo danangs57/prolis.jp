@@ -1,4 +1,5 @@
-<div class="management_contents contents" jsToggleName="edit" jsToggleValue="0">
+<div class="management_contents contents" style="display: none;"
+    jsToggleName="edit" jsToggleValue="1">
     <x-managements.form.input name="name" label="物件名" required />
     <div class="flex-4">
         <x-managements.form.input name="postal_code" label="郵便番号" />
