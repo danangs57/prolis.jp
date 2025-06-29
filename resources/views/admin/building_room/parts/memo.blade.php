@@ -1,4 +1,4 @@
-<div class="memo-container">
+<div class="memo-container" style="padding-bottom: 20px;box-sizing: border-box;">
     <div class="memo-header">
         <p class="title">対応記録</p>
         @include('admin.building_room.parts.memo_create_item')

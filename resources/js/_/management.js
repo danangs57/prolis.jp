@@ -8,6 +8,9 @@ export const container_resize = () => {
     if ($(".management_contents").length > 0) {
         $(".management_contents").each(function () {
             const $this = $(this);
+            if ($this.hasClass("not_auto_resize")) {
+                return;
+            }
             const management_height = $this.offset().top + 25;
             $this.css("max-height", `calc(100vh - ${management_height}px)`);
         });

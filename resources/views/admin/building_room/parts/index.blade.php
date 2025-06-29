@@ -1,4 +1,4 @@
-<div class="management_contents {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }} contents"
+<div class="management_contents not_auto_resize {{ $building_room->status_type_id ?? false ? \App\Enums\BuildingRoomStatusEnum::from($building_room->status_type_id)->bg_class() : '' }} contents"
     style="position: relative;" jsToggleName="edit" jsToggleValue="0">
     <div class="flex-4">
         <x-managements.form.select name="_status_type_id"
