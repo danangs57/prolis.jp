@@ -66,14 +66,18 @@
                 </div>
                 <div class="right">
                     <p class="right_item_title">月々時点の残債</p>
-                    <ul class="right_item_list">
-                        @for ($i = 0; $i < 10; $i++)
-                            <li>
-                                <p>001</p>
-                                <p>2025/05/23</p>
-                                <p>￥59,627</p>
-                                <p>￥6,674,777</p>
-                            </li>
+                    <ul class="right_item_list header_list"
+                        style="height: 30px;flex:none;padding:5px 8px;margin:0px;margin:5px 0px 0 0px">
+                        <li class="header">
+                            <p class="count">回数</p>
+                            <p class="date">返済日</p>
+                            <p class="payment">返済額</p>
+                            <p class="debt">残債</p>
+                            <p style="width:20px"></p>
+                        </li>
+                    </ul>
+                    <ul class="right_item_list loan_simulation_list">
+                        @for ($i = 0; $i < 30; $i++)
                         @endfor
                     </ul>
                 </div>

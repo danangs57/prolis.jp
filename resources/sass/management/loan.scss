@@ -11,11 +11,13 @@
     .loan_container_in {
         width: 800px;
         margin: 10px;
+        height: calc(100% - 20px);
 
         .loan_container_back_white {
             background-color: white;
             padding: 20px;
             display: flex;
+            height: calc(100% - 40px);
 
             .left {
                 width: 50%;
@@ -82,6 +84,8 @@
             .right {
                 width: 50%;
                 border: 1px solid v.$colorBlueGray;
+                display: flex;
+                flex-direction: column;
 
                 .right_item_title {
                     background-color: v.$colorBlueGray;
@@ -93,17 +97,88 @@
                 }
 
                 .right_item_list {
-                    padding: 10px;
+                    padding: 0 10px 10px 10px;
+                    position: relative;
+                    overflow: auto;
+                    flex: 1;
+
+                    .header {
+                        background-color: v.$colorSkyBlue;
+                        color: white;
+                        font-size: 14px;
+                        font-weight: bold;
+                        margin: 0 -5px;
+                        padding: 3px 15px 3px 5px;
+                        margin-bottom: 5px;
+                        position: sticky;
+                        top: 0;
+                        z-index: 1;
+
+                        p {
+                            color: white;
+                            font-size: 12px;
+                            font-weight: bold;
+                        }
+                    }
+
+                    .item {
+                        margin-bottom: 5px;
+                        padding-bottom: 5px;
+                        border-bottom: 1px solid v.$colorBlueGray;
+                    }
 
                     li {
                         display: flex;
 
+                        .item_in {
+                            display: flex;
+                        }
+
                         p {
                             padding-right: 5px;
-                            font-size: 14px;
+                            font-size: 12px;
                             font-weight: bold;
                         }
+
+
+                        .count {
+                            width: 40px;
+                        }
+
+                        .date {
+                            width: 90px;
+                        }
+
+                        .payment {
+                            width: 80px;
+                        }
+
+                        .debt {
+                            flex: 1;
+                        }
+
+                        .toggle {
+                            &::after {
+                                content: "▼";
+                                display: inline-block;
+                                width: 10px;
+                                cursor: pointer;
+                                text-align: center;
+                                font-size: 14px;
+                                font-weight: bold;
+                                color: v.$colorSkyBlue;
+                            }
+
+                            &.open::after {
+                                content: "▲";
+                            }
+                        }
                     }
+                }
+
+                .item_in_detail {
+                    color: v.$colorBlueDark;
+                    font-weight: bold;
                 }
             }
         }

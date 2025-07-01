@@ -2,7 +2,7 @@ import "./bootstrap";
 import { postGetData, toast } from "./_/util";
 
 $(function () {
-    $(".loan_container_in").on("change", "input", function () {
+    $(".loan_container_in").on("change", "input,select", function () {
         const purchase_price = $(
             '.loan_container [name="purchase_price"]'
         ).val();
@@ -22,7 +22,7 @@ $(function () {
         ) {
             $(".loan_container_in .monthly_payment").text("-");
             $(".loan_container_in .total_payment").text("-");
-            return; // 未入力があれば何もしない
+            return;
         }
 
         const principal = Number(purchase_price.replace(/,/g, ""));
@@ -43,6 +43,60 @@ $(function () {
         $(".loan_container_in .total_payment").text(
             Math.floor(total_payment).toLocaleString()
         );
+
+        // 返済シミュレーション計算後
+        let remaining_balance = principal;
+        let repayment_date = new Date(start_date);
+        let cumulative_interest = 0; // 累計利息
+        $(".loan_simulation_list").empty();
+
+        for (let i = 1; i <= months; i++) {
+            const interest_payment = remaining_balance * monthly_interest;
+            const principal_payment = monthly_payment - interest_payment;
+            remaining_balance -= principal_payment;
+            cumulative_interest += interest_payment;
+
+            // 日付を文字列に
+            const y = repayment_date.getFullYear();
+            const m = String(repayment_date.getMonth() + 1).padStart(2, "0");
+            const d = String(repayment_date.getDate()).padStart(2, "0");
+            const dateStr = `${y}/${m}/${d}`;
+
+            // HTML生成
+            const li = `
+        <li class="item" style="display:block">
+            <div class="item_in item_in_detail_toggle">
+                <p class="count">${String(i).padStart(3, "0")}</p>
+                <p class="date">${dateStr}</p>
+                <p class="payment">￥${Math.floor(
+                    monthly_payment
+                ).toLocaleString()}</p>
+                <p class="debt">￥${Math.max(
+                    0,
+                    Math.floor(remaining_balance)
+                ).toLocaleString()}</p>
+                <p class="toggle"></p>
+            </div>
+            <div class="item_in_detail" style="display:none">
+                元金￥${Math.floor(principal_payment).toLocaleString()}
+                利息￥${Math.floor(interest_payment).toLocaleString()}<br/>
+                これまで支払った利息 ￥${Math.floor(
+                    cumulative_interest
+                ).toLocaleString()}</p>
+            </div>
+        </li>
+    `;
+
+            $(".loan_simulation_list").append(li);
+
+            // 次月に進める
+            repayment_date.setMonth(repayment_date.getMonth() + 1);
+        }
+    });
+
+    $(document).on("click", ".item_in_detail_toggle", function () {
+        $(this).find(".toggle").toggleClass("open");
+        $(this).next().slideToggle(200);
     });
 
     window.open_loan_sim_window = function (url) {
