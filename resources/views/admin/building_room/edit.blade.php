@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="right-container"
-                style="height: calc(100% - 10px);margin-bottom:10px">
+                style="height: calc(100% - 30px);margin-bottom:30px">
                 @include('admin.building_room.parts.memo')
             </div>
         </div>
