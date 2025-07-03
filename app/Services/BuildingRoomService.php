@@ -134,6 +134,19 @@ class BuildingRoomService
             });
         }
 
+        // 築年数
+        if ($where['etc_searches']['building_start_year'] ?? false) {
+            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
+                $query->where('built_date', '>=', $where['etc_searches']['building_start_year']);
+            });
+        }
+
+        if ($where['etc_searches']['building_end_year'] ?? false) {
+            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
+                $query->where('built_date', '<=', $where['etc_searches']['building_end_year']);
+            });
+        }
+
         $building_rooms = $building_rooms->paginate(config('const.util.PAGE_NATION_COUNT'));
 
         return $building_rooms;

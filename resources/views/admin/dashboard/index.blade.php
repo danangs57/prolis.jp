@@ -23,8 +23,15 @@
                         </div>
                         <div class="flex-4">
                             <x-managements.form.input
-                                name="etc_searches[building_year]"
-                                type="date" label="築年数"
+                                name="etc_searches[building_start_year]"
+                                type="month" label="築年数（開始）"
+                                placeholder="築年数を入力" />
+                            <div
+                                style="width:20px;font-size: 20px;text-align: center;margin-top: 13px;">
+                                ~</div>
+                            <x-managements.form.input
+                                name="etc_searches[building_end_year]"
+                                type="month" label="築年数（終了）"
                                 placeholder="築年数を入力" />
                         </div>
                         <div class="flex-4" style="margin-left: -4px">
