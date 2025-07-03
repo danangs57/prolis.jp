@@ -134,4 +134,11 @@ $(function () {
             }
         }
     });
+
+    $(document).on("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
 });
