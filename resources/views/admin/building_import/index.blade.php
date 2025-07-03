@@ -27,7 +27,10 @@
                             <div class="drop_area">
                                 <p>こちらにPDF or CSVのデータをドラッグ＆ドロップしてください。</p>
                             </div>
-                            <p style="margin-top: 10px;">
+                            <p class="file_name"
+                                style="display: none;text-align: center;margin: 5px 0px;font-size: 16px;font-weight: bold;">
+                            </p>
+                            <p style="display: none;">
                                 <input name="import_file" type="file"
                                     style="border:none" accept=".pdf,.csv">
                             </p>

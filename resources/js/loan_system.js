@@ -100,11 +100,38 @@ $(function () {
     });
 
     window.open_loan_sim_window = function (url) {
-        window.open(
+        const unique_name = "LoanSimulation_" + Date.now();
+
+        const opened_window = window.open(
             url,
-            "LoanSimulation",
+            unique_name,
             "width=800,height=490,scrollbars=yes,resizable=yes"
         );
-        return false; // リンクの通常遷移を止める
+
+        if (opened_window) {
+            opened_window.focus();
+        }
+
+        return false;
     };
+    $(document).on("keydown", ".enter_next_focus", function (e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+
+            const $all_focus_targets = $(".enter_next_focus").filter(
+                ":visible:not([disabled])"
+            );
+            const $current_parent = $(this).closest(".enter_next_focus");
+
+            const index = $all_focus_targets.index($current_parent);
+
+            if (index > -1) {
+                let next_index = index + 1;
+                if (next_index >= $all_focus_targets.length) {
+                    next_index = 0; // 最後なら先頭に戻る
+                }
+                $all_focus_targets.eq(next_index).focus();
+            }
+        }
+    });
 });

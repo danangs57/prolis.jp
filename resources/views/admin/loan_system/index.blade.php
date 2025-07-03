@@ -8,13 +8,15 @@
                         <div class="input_area_item">
                             <p class="input_area_item_title">購入価格</p>
                             <p class="input_area_item_input">
-                                <input name="purchase_price" type="number">
+                                <input class="enter_next_focus"
+                                    name="purchase_price" type="number">
                             </p>
                         </div>
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済年数</p>
                             <p class="input_area_item_input">
-                                <select name="loan_year" type="number">
+                                <select class="enter_next_focus"
+                                    name="loan_year" type="number">
                                     @for ($i = 1; $i <= 35; $i++)
                                         <option value="{{ $i }}">
                                             {{ $i }}年</option>
@@ -25,13 +27,15 @@
                         <div class="input_area_item">
                             <p class="input_area_item_title">金利(%)</p>
                             <p class="input_area_item_input">
-                                <input name="interest_rate" type="number">
+                                <input class="enter_next_focus"
+                                    name="interest_rate" type="number">
                             </p>
                         </div>
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済方式</p>
                             <p class="input_area_item_input">
-                                <select name="repayment_type">
+                                <select class="enter_next_focus"
+                                    name="repayment_type">
                                     <option value="月払い（元利均等）">
                                         月払い（元利均等）</option>
                                 </select>
@@ -40,7 +44,9 @@
                         <div class="input_area_item">
                             <p class="input_area_item_title">開始日</p>
                             <p class="input_area_item_input">
-                                <input name="start_date" type="date">
+                                <input class="enter_next_focus"
+                                    name="start_date" type="date"
+                                    value="{{ date('Y-m-d') }}">
                             </p>
                         </div>
                     </div>

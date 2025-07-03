@@ -7,4 +7,5 @@ import "./_/tippy";
 import "./google_map";
 import "./building_room";
 import "./loan_system";
+import "./import";
 import "material-icons/iconfont/material-icons.css";
