@@ -33,6 +33,10 @@
                                 name="etc_searches[building_end_year]"
                                 type="month" label="築年数（終了）"
                                 placeholder="築年数を入力" />
+                            <p class="building-year-warning"
+                                style="font-size: 14px;color: red;margin-top: 0px;width:auto;display: none;none">
+                                ※築年数は、物件の築年数を入力してください。
+                            </p>
                         </div>
                         <div class="flex-4" style="margin-left: -4px">
                             <input id="address_type_1"

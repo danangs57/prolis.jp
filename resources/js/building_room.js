@@ -148,4 +148,33 @@ $(function () {
             toast(res.message);
         }
     });
+
+    $(document).on(
+        "change",
+        "[name*='building_start_year'],[name*='building_end_year']",
+        function () {
+            const building_start_year = $(
+                "[name*='building_start_year']"
+            ).val();
+            const building_end_year = $("[name*='building_end_year']").val();
+            if (building_end_year && building_start_year > building_end_year) {
+                $(".building-year-warning").show();
+                $(".building-year-warning").text(
+                    "築年数（開始）は築年数（終了）より小さい値にしてください。"
+                );
+                $(this).closest("form").find("button").prop("disabled", true);
+                $(this)
+                    .closest("form")
+                    .find("button")
+                    .css("background-color", "#ccc");
+            } else {
+                $(".building-year-warning").hide();
+                $(this).closest("form").find("button").prop("disabled", false);
+                $(this)
+                    .closest("form")
+                    .find("button")
+                    .css("background-color", "");
+            }
+        }
+    );
 });
