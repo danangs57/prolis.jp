@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->id(); // 主キー
 
             $table->string('email')->unique()->comment('メールアドレス（ログイン用）');
+            $table->string('employee_number')->unique()->comment('社員No');
             $table->string('password')->comment('パスワード（ハッシュ化）');
 
             $table->string('name')->comment('名前');

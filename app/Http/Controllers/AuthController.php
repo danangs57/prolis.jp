@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -20,12 +21,15 @@ class AuthController extends Controller
     public function login_process(Request $request)
     {
         $res = $request->validate([
-            'email' => 'required',
+            'employee_number' => 'required',
             'password' => 'required',
         ]);
-        $admin = Admin::where('email', $res['email'])->first();
+        $admin = Admin::where('employee_number', $res['employee_number'])->first();
+        if (!$admin || !Hash::check($res['password'], $admin->password)) {
+            return redirect()->route('auth.login')->with('error', '社員番号またはパスワードが間違っています');
+        }
         if (!$admin) {
-            return redirect()->route('auth.login')->with('error', 'メールアドレスまたはパスワードが間違っています');
+            return redirect()->route('auth.login')->with('error', '社員番号またはパスワードが間違っています');
         }
         Auth::guard('admin')->login($admin);
         return redirect()->route('admin.dashboard');

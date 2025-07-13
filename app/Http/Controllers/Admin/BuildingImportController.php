@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 use Illuminate\Support\Facades\Http;
 use App\Enums\PrefTypeEnum;
 use App\Services\OwnerService;
+use PHPUnit\TextUI\Configuration\Php;
 
 // 0 => "物件名"
 // 1 => "号室"
@@ -121,13 +122,25 @@ class BuildingImportController extends Controller
                     $is_loop = true;
                     continue;
                 }
+
                 if (!$is_loop) continue;
+
+                //データが何ひとつなかったらスルー
+                $is_data = false;
+                foreach ($row as $value) {
+                    if ($value) $is_data = true;
+                }
+                if (!$is_data) continue;
+                $ng_words = ['売却済み', '当社成約'];
+                //物件名に売却済み、当社成約が含まれていたらスルー
+                if (in_array($row[0], $ng_words)) continue;
+
                 if (!$building_name) {
                     $building_name = $row[0];
 
                     $postal_code_and_pref = $this->get_address_info($row[11]);
-                    $building_create_data = [
-                        'name' => $building_name,
+                    $create_data['building'] = [
+                        'name' => $row[0],
                         'postal_code' => $postal_code_and_pref['postal'],
                         'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
                         'address1' => $row[11],
@@ -137,24 +150,12 @@ class BuildingImportController extends Controller
                         'floor_count' => $row[15],
                         'structure' => $row[16],
                     ];
-
-                    $building = BuildingService::create_data($building_create_data);
-                }
-
-                //物件名が違うかったらその時点でBreak
-                if ($row[0] != $building_name) {
-                    break;
                 }
                 $postal_code_and_pref = $this->get_address_info($row[10]);
-
-                $owner =  OwnerService::get_data(null, [
+                $create_data['building_room'][$index]['owner'] = [
                     'name' => $row[3],
-                    'address1' => $row[10],
-                ]);
-                $upsert_data = [
-                    'name' => $row[3],
-                    'postal_code' => $postal_code_and_pref['postal'],
-                    'prefecture_type_id' => $postal_code_and_pref['prefecture'] ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
+                    'postal_code' => $postal_code_and_pref['postal'] ?? null,
+                    'prefecture_type_id' => ($postal_code_and_pref['prefecture'] ?? null) ? PrefTypeEnum::search_label($postal_code_and_pref['prefecture']) : null,
                     'address1' => $row[10],
                     'home_phone_number' => $row[4],
                     'mobile_phone_number' => $row[9],
@@ -162,22 +163,41 @@ class BuildingImportController extends Controller
                     'employer_phone_number' => $row[6],
                     'employer_memo' => $row[7],
                 ];
-                if (!$owner) {
-                    $owner = OwnerService::create_data($upsert_data);
-                } else {
-                    OwnerService::update_data($owner->id, $upsert_data);
-                    $owner = OwnerService::get_data($owner->id);
-                }
-                $building_room_create_data = [
-                    'building_id' => $building->id,
+
+                $create_data['building_room'][$index]['data'] = [
+                    'building_name' => $row[0],
                     'room_number' => $row[1],
                     'area' => $row[2],
-                    'owner_id' => $owner->id,
                     'free_note' => $row[8],
                 ];
-                BuildingRoomService::create_data($building_room_create_data);
             }
-            return redirect()->route('admin.building_room.index')->with('success', '物件情報をインポートしました');
+            return view('admin.building_import.result', compact('create_data'));
+        });
+    }
+    public function store(Request $request)
+    {
+        return \ModelHelper::handle_action(null, function () use ($request) {
+            $post_data = $request->all();
+
+            $building = BuildingService::create_data($post_data['building']);
+            foreach ($post_data['building_room'] as $building_room_post_data) {
+                if (!($building_room_post_data['is_register'] ?? false)) continue;
+                $owner_post_data = $building_room_post_data['owner'];
+                $owner = OwnerService::get_data(null, [
+                    'name' => $owner_post_data['name'],
+                    'address1' => $owner_post_data['address1'],
+                ]);
+                if (!$owner) {
+                    $owner = OwnerService::create_data($owner_post_data);
+                } else {
+                    OwnerService::update_data($owner->id, $owner_post_data);
+                    $owner = OwnerService::get_data($owner->id);
+                }
+                $building_room_post_data['data']['owner_id'] = $owner->id;
+                $building_room_post_data['data']['building_id'] = $building->id;
+                $building_room = BuildingRoomService::create_data($building_room_post_data['data']);
+            }
+            return redirect()->route('admin.building_room.index')->with('success', '物件・部屋情報を登録しました');
         });
     }
 }

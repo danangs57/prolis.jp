@@ -13,6 +13,7 @@ class AdminSeeder extends Seeder
         for ($i = 1; $i <= 3; $i++) {
             Admin::create([
                 'email' => 'test' . $i . '@test.com',
+                'employee_number' => $i,
                 'password' => Hash::make('test' . $i . '@test.com'),
                 'name' => '管理 太郎_' . $i,
             ]);

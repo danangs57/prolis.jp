@@ -134,7 +134,7 @@ class ModelHelper
         DB::beginTransaction();
         try {
             if (!request()->isMethod('get')) {
-                Session::regenerateToken();
+                // Session::regenerateToken();
             }
             $id = $encrypt_id ? \Crypt::decrypt($encrypt_id) : null;
             if (!$id && $encrypt_id) return redirect()->back()->with('error', 'データが取得できませんでした');

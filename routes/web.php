@@ -26,6 +26,7 @@ Route::prefix('admin')->as('admin.')->group(function () {
         Route::prefix('building_import')->as('building_import.')->group(function () {
             Route::get('/', [App\Http\Controllers\Admin\BuildingImportController::class, 'index'])->name('index');
             Route::post('/import', [App\Http\Controllers\Admin\BuildingImportController::class, 'import'])->name('import');
+            Route::post('/store', [App\Http\Controllers\Admin\BuildingImportController::class, 'store'])->name('store');
         });
 
         Route::get('/loan_system', [App\Http\Controllers\Admin\LoanSystemController::class, 'index'])->name('loan_system');

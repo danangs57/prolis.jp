@@ -24,7 +24,7 @@
             <p class="success-area">{{ session('success') ?? '完了しました' }}</p>
         @endif
         <div class="flex" style="margin-left:auto">
-            <p style="margin-bottom: 0px;">
+            {{--  <p style="margin-bottom: 0px;">
                 <a href="{{ route('admin.building.index') }}">建物</a>
             </p>
             <p style="margin-bottom: 0px;">
@@ -32,7 +32,7 @@
             </p>
             <p style="margin-bottom: 0px;">
                 <a href="{{ route('admin.owner.index') }}">所有者</a>
-            </p>
+            </p>  --}}
             <p class="right" style="margin-bottom: 0px;">
                 @if (env('APP_ENV') == 'local')
                     <span class="js-insert-disable-none-value">非必須__</span>
