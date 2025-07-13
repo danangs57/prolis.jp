@@ -8,4 +8,5 @@ import "./google_map";
 import "./building_room";
 import "./loan_system";
 import "./import";
+import "./dashboard";
 import "material-icons/iconfont/material-icons.css";

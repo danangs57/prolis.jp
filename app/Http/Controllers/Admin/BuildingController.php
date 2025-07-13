@@ -14,7 +14,6 @@ class BuildingController extends Controller
     public function index(Request $request)
     {
         $param = \CommonHelper::returnParam($request);
-
         $buildings = BuildingService::get_all_data($param, true);
         return view('admin.building.list', compact('buildings', 'param'));
     }

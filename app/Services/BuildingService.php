@@ -23,6 +23,24 @@ class BuildingService
         $buildings = new Building;
 
         if ($where) $buildings = \ModelHelper::dbSearchAndSort($buildings, $where);
+
+        //　築年数
+        if ($where['etc_searches']['building_start_year'] ?? false) {
+            $buildings = $buildings->where('built_date', '>=', $where['etc_searches']['building_start_year']);
+        }
+        //　築年数
+        if ($where['etc_searches']['building_end_year'] ?? false) {
+            $buildings = $buildings->where('built_date', '<=', $where['etc_searches']['building_end_year']);
+        }
+
+        //　物件名
+        if ($where['etc_searches']['free_word'] ?? false) {
+            $buildings = $buildings->where(function ($query) use ($where) {
+                $query->where('search_note', 'like', '%' . $where['etc_searches']['free_word'] . '%');
+            });
+        }
+
+
         $buildings = $is_use_pagination ? $buildings->paginate(config('const.util.PAGE_NATION_COUNT')) : $buildings->get();
 
         return $buildings;

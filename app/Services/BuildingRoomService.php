@@ -77,14 +77,6 @@ class BuildingRoomService
 
         if ($where) $building_rooms = \ModelHelper::dbSearchAndSort($building_rooms, $where);
 
-
-        //　物件名
-        if ($where['etc_searches']['building_name'] ?? false) {
-            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
-                $query->where('name', 'like', '%' . $where['etc_searches']['building_name'] . '%');
-            });
-        }
-
         // 所有者名
         if ($where['etc_searches']['owner_name'] ?? false) {
             $building_rooms = $building_rooms->whereHas('owner', function ($query) use ($where) {
@@ -131,19 +123,6 @@ class BuildingRoomService
                 foreach ($search_notes as $search_note) {
                     $query->where('search_note', 'like', '%' . $search_note . '%');
                 }
-            });
-        }
-
-        // 築年数
-        if ($where['etc_searches']['building_start_year'] ?? false) {
-            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
-                $query->where('built_date', '>=', $where['etc_searches']['building_start_year']);
-            });
-        }
-
-        if ($where['etc_searches']['building_end_year'] ?? false) {
-            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
-                $query->where('built_date', '<=', $where['etc_searches']['building_end_year']);
             });
         }
 
