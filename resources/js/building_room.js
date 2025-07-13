@@ -177,4 +177,25 @@ $(function () {
             }
         }
     );
+    $(document).on("click", ".list_memo_create_btn", async function () {
+        const memo_content = $(this).closest(".line").find("input").val();
+        if (!memo_content) {
+            toast(
+                "対応記録を作成するためには、対応記録の内容を入力してください。"
+            );
+            return;
+        }
+        const route = $(this).attr("route");
+        const csrf_token = $(this).attr("csrf_token");
+        const param = {
+            memo_content,
+        };
+        const res = await postGetData(route, csrf_token, param);
+        if (res.status === "success") {
+            toast(res.message);
+            $(this).closest(".line").find("input").val("");
+        } else {
+            toast(res.message);
+        }
+    });
 });

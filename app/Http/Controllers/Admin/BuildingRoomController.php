@@ -18,7 +18,7 @@ class BuildingRoomController extends Controller
     {
         $param = \CommonHelper::returnParam($request);
         $building_rooms = BuildingRoomService::get_all_data_by_search($param);
-        return view('admin.building_room.list', compact('building_rooms', 'param'));
+        return view('admin.building_room.list.index', compact('building_rooms', 'param'));
     }
 
     /**
@@ -116,6 +116,28 @@ class BuildingRoomController extends Controller
             $building_room->save();
             $view = "<span class='material-icons' style='color: " . ($building_room->is_reminder ? '#c4ac2e' : 'gray') . "'>" . ($building_room->is_reminder ? 'notifications' : 'notifications_off') . "</span>";
             return response()->json(['status' => 'success', 'message' => 'リマインドを更新しました', 'view' => $view]);
+        });
+    }
+
+    /**
+     * 一覧での対応記録作成
+     *
+     * @param [type] $building_room_encrypt_id
+     * @param Request $request
+     * @return void
+     */
+    public function list_memo_create($building_room_encrypt_id, Request $request)
+    {
+        return \ModelHelper::handle_action_api($building_room_encrypt_id, function ($building_room_id) use ($request) {
+            $building_room = BuildingRoomService::get_data($building_room_id, null);
+            if (!$building_room) return response()->json(['status' => 'error', 'message' => 'データが取得できませんでした']);
+            $create_data = $request->post();
+            $create_data['admin_id'] = Auth::guard('admin')->user()->id;
+            $create_data['building_room_id'] = $building_room_id;
+            $create_data['status_type_id'] = $building_room->status_type_id;
+            $create_data['memo_content'] = $request->post('memo_content');
+            $building_room_memo = BuildingRoomMemoService::create_data($create_data);
+            return response()->json(['status' => 'success', 'message' => 'メモを作成しました']);
         });
     }
 }
