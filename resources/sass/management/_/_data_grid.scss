@@ -6,8 +6,10 @@
 $all_width: (
     ('agent-data-grid', "", ('auto', 170px)),
     ('category-data-grid', "", ('auto', 100px, 170px)),
-    ('building-data-grid', "", ('auto', 100px, 100px, 'auto', 100px, 100px, 70px, 70px, 150px, )),
-    ('building-import-result', "1850px", (50px, 200px, 70px, 70px, 150px, 100px, 100px, 100px, 300px, 120px, 120px, 150px, 120px, 150px, ))
+    ('building-data-grid', "1200px", (2, 100px, 100px, 1, 200px, 100px, 70px, 70px, 500px, )),
+    ('building-import-result', "1900px", (70px, 200px, 70px, 70px, 100px, 100px, 100px, 300px, 120px, 120px, 200px, 150px, 120px, 150px,
+            120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, 120px, 120px, 120px, 300px, 120px, )),
+    ('admin-data-grid', "", ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', )),
 );
 
 .admin-container .main .data-grid-container {
@@ -25,11 +27,21 @@ $all_width: (
                     $index: $index + 1; // 各イテレーションでカウンタをインクリメント
 
                     @if $value !='auto' {
+                        @if $value >=1 and $value <=10 {
 
-                        .head p:nth-child(#{$index}),
-                        .line p:nth-child(#{$index}) {
-                            width: $value; // 対応する横幅を設定
-                            flex: none !important;
+                            .head p:nth-child(#{$index}),
+                            .line p:nth-child(#{$index}) {
+                                flex: $value !important;
+                            }
+                        }
+
+                        @else {
+
+                            .head p:nth-child(#{$index}),
+                            .line p:nth-child(#{$index}) {
+                                width: $value; // 対応する横幅を設定
+                                flex: none !important;
+                            }
                         }
                     }
                 }
@@ -48,6 +60,7 @@ $all_width: (
         padding: 0;
         margin: 5px 5px;
         margin-left: auto;
+        align-items: center;
 
         .page-item {
             color: v.$colorSkyBlue;
@@ -87,7 +100,7 @@ $all_width: (
 
                     &:hover {
                         background-color: v.$colorSkyBlue;
-                        color: white
+                        color: white;
                     }
                 }
             }
@@ -105,11 +118,29 @@ $all_width: (
         display: flex;
         align-items: center;
 
-
+        @include mx.sp {
+            flex-wrap: wrap;
+        }
 
         .create {
+            padding-left: 10px;
+        }
+
+        .visibility-toggle {
             margin: 10px 0px;
             padding-left: 10px;
+            display: flex;
+            gap: 10px;
+
+            @include mx.sp {
+                width: 100%;
+                padding-left: 0;
+                margin: 10px 0 0 0;
+            }
+        }
+
+        .visibility-toggle__btn {
+            min-width: 140px;
         }
 
         .search {
@@ -118,6 +149,10 @@ $all_width: (
             display: flex;
             align-items: center;
             padding-right: 20px;
+
+            @include mx.sp {
+                flex-wrap: wrap;
+            }
 
             .search-input {
                 margin-right: 10px;
@@ -142,9 +177,122 @@ $all_width: (
 }
 
 .search-detail-open {
-    font-weight: bold;
     display: flex;
     align-items: center;
-    color: v.$colorBlueDark;
+    gap: 6px;
     cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid v.$colorLightGray;
+    border-radius: 5px;
+    padding: 6px 14px 4px 8px;
+    line-height: 1;
+    font-weight: normal;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+
+    .material-icons {
+        font-size: 20px;
+    }
+
+    &__label {
+        font-weight: bold;
+    }
+
+    &:hover,
+    &:focus {
+        background-color: #333333;
+        color: #ffffff;
+        border: none;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    @include mx.sp {
+        width: 50%;
+        margin: 10px 0 0px 0px !important;
+        justify-content: center;
+        padding: 8px 16px;
+
+        &:hover {
+            background-color: #ffffff;
+            color: #333333;
+            border: 1px solid v.$colorLightGray;
+        }
+    }
 }
+
+div {
+    scrollbar-width: auto;
+    scrollbar-color: transparent transparent;
+
+    &::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    &:hover {
+        scrollbar-color: rgba(102, 126, 234, 0.7) rgba(241, 245, 249, 0.5);
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(102, 126, 234, 0.7);
+        }
+
+        &::-webkit-scrollbar-track {
+            background-color: rgba(241, 245, 249, 0.5);
+        }
+    }
+}
+
+.building-room-data-grid {
+    min-width: 1800px;
+}
+
+// .admin-data-grid {
+//     @include mx.sp {
+//         .head {
+//             display: none;
+//         }
+
+//         .line {
+//             display: block;
+//             border: 1px solid #ddd;
+//             margin-bottom: 10px;
+//             padding: 10px;
+//             border-radius: 5px;
+
+//             > div {
+//                 display: block !important;
+//                 cursor: pointer;
+
+//                 p {
+//                     display: block !important;
+//                     width: auto !important;
+//                     margin: 5px 0;
+//                     flex: none !important;
+
+//                     &:first-child {
+//                         display: flex !important;
+//                         align-items: center;
+//                         margin-bottom: 10px;
+
+//                         img, .material-icons {
+//                             margin-right: 10px;
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// }

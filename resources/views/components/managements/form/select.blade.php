@@ -21,8 +21,9 @@
     'optionKeyValues' => [],
     'multiple' => false,
     'isNullOptionAdd' => true,
+    'isPatternString' => false,
     'addOption' => false,
-    'nullOptionText' => '選択ください',
+    'nullOptionText' => '',
     'labelTips' => null,
     'formTips' => null,
 ])
@@ -36,11 +37,11 @@
     $value = old($name) ?? ($value ?? ($data[$name] ?? null));
 @endphp
 <div class="{{ $parent_class }}" style="{{ $parent_style }}"
-    @foreach ($parentAttributes as $key => $value)
-        {{ $key }}="{{ $value }}" @endforeach>
+    @foreach ($parentAttributes as $parentAttributeKey => $parentAttributeValue)
+        {{ $parentAttributeKey }}="{{ $parentAttributeValue }}" @endforeach>
     <div class="input-form"
-        @foreach ($inputFormAttributes as $key => $value)
-            {{ $key }}="{{ $value }}" @endforeach>
+        @foreach ($inputFormAttributes as $inputFormAttributeKey => $inputFormAttributeValue)
+            {{ $inputFormAttributeKey }}="{{ $inputFormAttributeValue }}" @endforeach>
         @if ($label)
             <p class="label">{!! $label !!}
                 @if ($labelTips)
@@ -55,8 +56,8 @@
             </p>
         @endif
         <p class="form"
-            @foreach ($formAttributes as $key => $value)
-                {{ $key }}="{{ $value }}" @endforeach>
+            @foreach ($formAttributes as $formAttributeKey => $formAttributeValue)
+                {{ $formAttributeKey }}="{{ $formAttributeValue }}" @endforeach>
             <select
                 style="
                     @if ($readonly) pointer-events: none; @endif
@@ -66,8 +67,8 @@
                 @if ($multiple) name="{{ $name }}[]" multiple @else name="{{ $name }}" @endif
                 @if ($required) required @endif
                 @if ($disabled) disabled @endif
-                @foreach ($selectAttributes as $key => $value)
-                    {{ $key }}="{{ $value }}" @endforeach>
+                @foreach ($selectAttributes as $selectAttributeKey => $selectAttributeValue)
+                    {{ $selectAttributeKey }}="{{ $selectAttributeValue }}" @endforeach>
                 @if (!$multiple && $isNullOptionAdd)
                     <option value="">{{ $nullOptionText }}</option>
                 @endif
@@ -102,7 +103,7 @@
                         <option value="{{ $id }}"
                             @foreach ($optionKeyValues as $optionKeyValue)
                         {{ $optionKeyValue }}="{{ @$choice[$optionKeyValue] }}" @endforeach
-                            @if (intval($value) === intval($id)) selected @endif>
+                            @if ($isPatternString ? $value == $id : intval($value) === intval($id)) selected @endif>
                             {{ $option_name }}</option>
                     @endif
                 @endforeach

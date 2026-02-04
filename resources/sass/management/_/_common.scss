@@ -165,6 +165,25 @@
 .flex {
     display: flex;
     flex-wrap: wrap;
+
+    @include mx.sp {
+        &.pc_flex {
+            display: block;
+
+            >div {
+                margin-right: 0px !important;
+                padding-right: 0px !important;
+            }
+        }
+
+        &.pc_div_flex {
+            display: block;
+
+            >div {
+                margin-right: 0px !important;
+            }
+        }
+    }
 }
 
 .flex-2 {
@@ -178,7 +197,7 @@
 
         box-sizing: border-box;
 
-        margin-bottom: 20px;
+        margin-bottom: 5px;
         box-sizing: border-box;
         width: calc((100% / 2) - 5px);
     }
@@ -198,7 +217,7 @@
             padding-right: 10px;
         }
 
-        margin-bottom: 20px;
+        margin-bottom: 5px;
         box-sizing: border-box;
         width: calc(100% / 3);
     }
@@ -216,7 +235,7 @@
 
     &>div,
     &>p {
-        margin-bottom: 20px;
+        margin-bottom: 5px;
         box-sizing: border-box;
         padding-right: 10px;
     }
@@ -237,12 +256,20 @@
             padding-right: 10px;
         }
 
-        margin-bottom: 20px;
+        margin-bottom: 5px;
         box-sizing: border-box;
         width: calc(100% / 4);
 
         @include mx.sp {
             width: calc(100% / 2);
+
+            &:not(:nth-of-type(4n)) {
+                padding-right: 0px;
+            }
+
+            &:not(:nth-of-type(2n)) {
+                padding-right: 10px;
+            }
         }
     }
 
@@ -261,7 +288,7 @@
             padding-right: 10px;
         }
 
-        margin-bottom: 20px;
+        margin-bottom: 5px;
         box-sizing: border-box;
         width: calc(100% / 6);
     }
@@ -271,7 +298,12 @@
     }
 }
 
-
+.sp_flex_3 {
+    >div {
+        width: calc((100% / 2) - 10px);
+        padding-right: 0px !important;
+    }
+}
 
 .index-1 {
     margin-left: -10px;
@@ -376,7 +408,7 @@
 .no-data-text {
     padding: 10px;
     background-color: lightgray;
-    margin: 10px auto;
+    margin:80px auto;
     max-width: 400px;
     text-align: center;
 
@@ -431,7 +463,6 @@
 
 .dummy-link {
     color: v.$colorBlueDark;
-    text-decoration: underline;
     cursor: pointer;
 }
 
@@ -456,4 +487,27 @@
 
 .d-none {
     display: none;
+}
+
+.history-back {
+    margin-left: auto;
+    width: 220px;
+    display: flex;
+    align-items: center;
+
+    @include mx.sp {
+        display: none;
+    }
+}
+
+.sp_m_b_20 {
+    @include mx.sp {
+        margin-bottom: 20px !important;
+    }
+}
+
+.sp_m_b_5 {
+    @include mx.sp {
+        margin-bottom: 5px !important;
+    }
 }

@@ -20,7 +20,7 @@ export const container_resize = () => {
     if ($(".data-grid").length > 0) {
         $(".data-grid").each(function () {
             const $this = $(this);
-            const data_grid_height = $this.offset().top + 30;
+            const data_grid_height = $this.offset().top + 40;
             $this.css("height", `calc(100vh - ${data_grid_height}px)`);
         });
     }
@@ -73,6 +73,10 @@ export const addDom = (element_raw, is_after_change) => {
 
 $(function () {
     container_resize();
+    setTimeout(function () {
+        container_resize();
+    }, 100);
+
     $(window).on("resize", function () {
         container_resize();
     });
@@ -118,19 +122,42 @@ $(function () {
     $(document).on("click", ".order-btn", function () {
         const name = $(this).attr("jsOrderName");
         const orderName = $(this).hasClass("ASC") ? "DESC" : "ASC";
-        $("[name='sort[name]']").val(name);
-        $("[name='sort[order]']").val(orderName);
+        const sortNameTargets = $(
+            "input[name='sort[name]'], input[name='staff[sort][name]']"
+        );
+        const sortOrderTargets = $(
+            "input[name='sort[order]'], input[name='staff[sort][order]']"
+        );
+
+        if (sortNameTargets.length === 0 || sortOrderTargets.length === 0) {
+            return;
+        }
+
+        sortNameTargets.val(name);
+        sortOrderTargets.val(orderName);
         $("#search-and-order").trigger("submit");
     });
 
     //最初に並び替え設定
     const firstOrderIn = () => {
-        const name = $("[name='sort[name]']").val();
-        if (name) {
-            const orderName = $("[name='sort[order]']").val();
-
-            $(`[jsOrderName='${name}']`).addClass(orderName);
+        const sortNameInput =
+            $("input[name='staff[sort][name]']").length > 0
+                ? $("input[name='staff[sort][name]']")
+                : $("input[name='sort[name]']");
+        if (!sortNameInput.length) {
+            return;
         }
+        const name = sortNameInput.val();
+        if (!name) {
+            return;
+        }
+        const sortOrderInput =
+            $("input[name='staff[sort][order]']").length > 0
+                ? $("input[name='staff[sort][order]']")
+                : $("input[name='sort[order]']");
+        const orderName = sortOrderInput.val();
+
+        $(`[jsOrderName='${name}']`).addClass(orderName);
     };
 
     /**

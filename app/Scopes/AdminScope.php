@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Scope;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * admin以外は、admin_idを持つため、管理者がそのデータを取得するには
+ * admin以外は、admin_idを持つため、スタッフがそのデータを取得するには
  * このスコープを適用する必要がある
  */
 class AdminScope implements Scope

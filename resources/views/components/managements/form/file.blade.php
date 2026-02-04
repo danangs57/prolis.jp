@@ -39,7 +39,7 @@
         <div style="display: flex;align-items: center;">
             <input name="{{ $name }}_file" type="file"
                 @if ($formTips) tips="{{ $formTips }}" @endif
-                @if ($isImgView) style="width: calc(100% - 150px);" @endif
+                @if ($isImgView) style="width: calc(100% - 100px);" @endif
                 @if ($required) required @endif
                 @if ($accept) accept="{{ $accept }}" @endif
                 onChange="if(this.files[0].size > {{ $maxSize }} * 1024 * 1024) { alert('ファイルサイズは{{ $maxSize }}MB以下にしてください。'); this.value = ''; }">

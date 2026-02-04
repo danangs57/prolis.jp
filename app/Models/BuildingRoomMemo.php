@@ -16,6 +16,10 @@ class BuildingRoomMemo extends Authenticatable
 
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'is_pinned' => 'boolean',
+    ];
+
     public function building_room()
     {
         return $this->belongsTo(BuildingRoom::class, 'building_room_id');

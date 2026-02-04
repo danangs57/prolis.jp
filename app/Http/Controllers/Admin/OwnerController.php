@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Managements\Building\UpsertRequest;
 use App\Services\OwnerService;
+use App\Services\BuildingOwnerExportService;
+use Illuminate\Support\Facades\Auth;
 
 class OwnerController extends Controller
 {
@@ -17,7 +19,71 @@ class OwnerController extends Controller
         $param = \CommonHelper::returnParam($request);
 
         $owners = OwnerService::get_all_data($param, true);
-        return view('admin.owner.list', compact('owners', 'param'));
+        $building_rooms = collect();
+        foreach ($owners as $owner) {
+            foreach ($owner['building_rooms'] as $building_room) {
+                $is_push = true;
+                if ($param['etc_searches']['status_type_id'] ?? false) {
+                    if ($building_room['status_type_id'] != $param['etc_searches']['status_type_id']) {
+                        $is_push = false;
+                    }
+                }
+                if ($param['etc_searches']['charge_admin_id'] ?? false) {
+                    if ($building_room['charge_admin_id'] != $param['etc_searches']['charge_admin_id']) {
+                        $is_push = false;
+                    }
+                }
+                if ($is_push) {
+                    $building_rooms->push($building_room);
+                }
+            }
+        }
+        return view('admin.owner.list', compact('owners', 'param', 'building_rooms'));
+    }
+
+    /**
+     * 所有者情報DL (export)
+     */
+    public function export(Request $request)
+    {
+        /** @var \App\Models\Admin|null $adminUser */
+        $adminUser = Auth::guard('admin')->user();
+        if (!$adminUser || (!$adminUser->isManager() && !$adminUser->isSubManager())) {
+            return redirect()->back()->with('error', '権限がありません');
+        }
+
+        $param = \CommonHelper::returnParam($request);
+        $owners = OwnerService::get_all_data($param, false);
+
+        $buildingRooms = collect();
+        foreach ($owners as $owner) {
+            foreach ($owner->building_rooms as $building_room) {
+                $is_push = true;
+                if ($param['etc_searches']['status_type_id'] ?? false) {
+                    if ($building_room['status_type_id'] != $param['etc_searches']['status_type_id']) {
+                        $is_push = false;
+                    }
+                }
+                if ($param['etc_searches']['charge_admin_id'] ?? false) {
+                    if ($building_room['charge_admin_id'] != $param['etc_searches']['charge_admin_id']) {
+                        $is_push = false;
+                    }
+                }
+                if ($is_push) {
+                    $buildingRooms->push($building_room);
+                }
+            }
+        }
+
+        $prepared = BuildingOwnerExportService::prepareFromBuildingRooms($buildingRooms);
+
+        if (empty($prepared['rows'])) {
+            return redirect()->back()->with('error', '出力対象のデータがありません');
+        }
+
+        $fileName = '所有者情報_' . now()->format('Ymd_His') . '.xlsx';
+
+        return BuildingOwnerExportService::stream($prepared, $fileName);
     }
 
     /**

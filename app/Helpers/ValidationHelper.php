@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\Admin;
 use App\Services\UserService;
 use Illuminate\Support\Str;
+use Illuminate\Http\UploadedFile;
 use App\Models\UserPasswordHistory;
 use Illuminate\Support\Arr;
 
@@ -33,8 +34,12 @@ class ValidationHelper
     {
         foreach ($request as $key => $file) {
             if (str_ends_with($key, '_file')) {
-                $key = substr($key, 0, -5);
-                $request[$key] = self::save_file($file, $folder_name);
+                $originalKey = $key;
+                if ($file instanceof UploadedFile) {
+                    $key = substr($key, 0, -5);
+                    $request[$key] = self::save_file($file, $folder_name);
+                }
+                unset($request[$originalKey]);
             }
         }
         return $request;

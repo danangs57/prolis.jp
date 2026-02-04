@@ -3,6 +3,13 @@
 namespace App\Services;
 
 use App\Models\Building;
+use App\Models\BuildingRoom;
+use App\Models\BuildingRoomMemo;
+use App\Models\BuildingRoomOwner;
+use App\Models\BuildingRoomReminder;
+use App\Models\BuildingImportFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class BuildingService
 {
@@ -18,24 +25,36 @@ class BuildingService
         return $building->first();
     }
 
+    public static function get_detail_with_relations($id)
+    {
+        if (!$id) {
+            return null;
+        }
+
+        return Building::with([
+            'building_rooms.owner',
+            'building_rooms.charge_admin',
+            'building_rooms.owners.owner',
+            'import_files',
+        ])->find($id);
+    }
+
     public static function get_all_data($where = null, bool $is_use_pagination = true)
     {
         $buildings = new Building;
-
         if ($where) $buildings = \ModelHelper::dbSearchAndSort($buildings, $where);
-
         //　築年数
         if ($where['etc_searches']['building_start_year'] ?? false) {
-            $buildings = $buildings->where('built_date', '>=', $where['etc_searches']['building_start_year']);
+            $buildings = $buildings->whereYear('built_date', '>=', $where['etc_searches']['building_start_year']);
         }
         //　築年数
         if ($where['etc_searches']['building_end_year'] ?? false) {
-            $buildings = $buildings->where('built_date', '<=', $where['etc_searches']['building_end_year']);
+            $buildings = $buildings->whereYear('built_date', '<=', $where['etc_searches']['building_end_year']);
         }
 
         //　物件名
         if ($where['etc_searches']['free_word'] ?? false) {
-            $buildings = $buildings->where(function ($query) use ($where) {
+            $buildings = $buildings->whereHas('building_rooms', function ($query) use ($where) {
                 $query->where('search_note', 'like', '%' . $where['etc_searches']['free_word'] . '%');
             });
         }
@@ -61,6 +80,44 @@ class BuildingService
         $building = $building::where('id', $id)->update($update_data);
 
         return $building;
+    }
+
+    public static function delete_data($id): bool
+    {
+        if (!$id) {
+            return false;
+        }
+
+        /** @var \App\Models\Building|null $building */
+        $building = Building::find($id);
+
+        if (!$building) {
+            return false;
+        }
+
+        return (bool) DB::transaction(function () use ($building) {
+            $roomIds = BuildingRoom::where('building_id', $building->id)->pluck('id');
+
+            if ($roomIds->isNotEmpty()) {
+                BuildingRoomMemo::whereIn('building_room_id', $roomIds)->delete();
+                BuildingRoomReminder::whereIn('building_room_id', $roomIds)->delete();
+                BuildingRoomOwner::whereIn('building_room_id', $roomIds)->delete();
+                BuildingRoom::whereIn('id', $roomIds)->delete();
+            }
+
+            $importFiles = BuildingImportFile::where('building_id', $building->id)->get();
+            if ($importFiles->isNotEmpty()) {
+                $disk = Storage::disk('public');
+                foreach ($importFiles as $importFile) {
+                    if ($importFile->stored_file_path && $disk->exists($importFile->stored_file_path)) {
+                        $disk->delete($importFile->stored_file_path);
+                    }
+                    $importFile->delete();
+                }
+            }
+
+            return $building->delete();
+        });
     }
 
     /**

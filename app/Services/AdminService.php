@@ -34,6 +34,19 @@ class AdminService
     {
         $admin = new Admin;
         $create_data = \ModelHelper::dbColumFilter($create_data_row, self::TABLE_NAME);
+        if (array_key_exists('is_enabled', $create_data)) {
+            $create_data['is_enabled'] = (int) $create_data['is_enabled'];
+        } else {
+            $create_data['is_enabled'] = 1;
+        }
+        if (array_key_exists('is_hidden', $create_data)) {
+            $create_data['is_hidden'] = (int) $create_data['is_hidden'];
+        } else {
+            $create_data['is_hidden'] = 0;
+        }
+        if (array_key_exists('icon_path', $create_data) && empty($create_data['icon_path'])) {
+            $create_data['icon_path'] = null;
+        }
         $create_data['password'] = Hash::make($create_data['password']);
         $admin = $admin->create($create_data);
         return $admin;
@@ -42,10 +55,19 @@ class AdminService
     {
         $admin = new Admin;
         $update_data = \ModelHelper::dbColumFilter($update_data, self::TABLE_NAME);
+        if (array_key_exists('is_enabled', $update_data)) {
+            $update_data['is_enabled'] = (int) $update_data['is_enabled'];
+        }
+        if (array_key_exists('is_hidden', $update_data)) {
+            $update_data['is_hidden'] = (int) $update_data['is_hidden'];
+        }
         if (empty($update_data['password'])) {
             unset($update_data['password']);
         } else {
             $update_data['password'] = Hash::make($update_data['password']);
+        }
+        if (array_key_exists('icon_path', $update_data) && empty($update_data['icon_path'])) {
+            $update_data['icon_path'] = null;
         }
         $admin = $admin::where('id', $id)->update($update_data);
 
@@ -109,19 +131,24 @@ class AdminService
 
     public static function get_contract_ranking()
     {
-        $one_month_ago = now()->subMonth();
+        // 「今月」にしたい場合、月初〜月末の範囲で絞る必要があります
+        $startOfMonth = now()->startOfMonth();
+        $endOfMonth = now()->endOfMonth();
 
         return BuildingRoom::select('charge_admin_id', DB::raw('COUNT(*) as contract_count'))
             ->whereIn('status_type_id', [
                 \App\Enums\BuildingRoomStatusEnum::AGENCY_CONTRACT->value,
                 \App\Enums\BuildingRoomStatusEnum::CONTRACT->value,
             ])
-            ->where('updated_at', '>=', $one_month_ago)
+            ->whereBetween('updated_at', [$startOfMonth, $endOfMonth])
             ->whereNotNull('charge_admin_id')
+            ->whereHas('admin', function ($query) {
+                $query->where('is_hidden', false);
+            })
             ->groupBy('charge_admin_id')
             ->orderByDesc('contract_count')
             ->with('admin') // admin名なども取得したい場合
-            ->limit(3)
+            ->limit(5)
             ->get();
     }
 }

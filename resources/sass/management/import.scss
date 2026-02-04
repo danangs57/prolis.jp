@@ -20,7 +20,7 @@
 
             .head_title {
                 justify-content: center;
-                margin-bottom: 20px;
+                margin-bottom: 5px;
 
                 div,
                 p {
@@ -38,6 +38,7 @@
                 display: flex;
                 justify-content: center;
                 align-items: center;
+                width: 490px;
             }
         }
     }
@@ -46,5 +47,39 @@
 .building-import-result {
     .warning_input {
         background-color: #ffdddd;
+    }
+}
+
+/* Upload button loading state */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.basic-btn {
+    .spinner {
+        display: none;
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 6px;
+    }
+
+    &.loading {
+        background-color: v.$colorLightGray !important;
+        color: #fff !important;
+        pointer-events: none;
+
+        .spinner {
+            display: inline-block;
+        }
+
+        .btn-label {
+            display: none;
+        }
     }
 }

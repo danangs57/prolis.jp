@@ -2,6 +2,19 @@
 @use "_variable" as v;
 @use 'mixin' as mx;
 
+.tippy-box[data-theme='light'] {
+    background-color: #ffffff;
+    color: #111111;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 2px 3px;
+}
+
+.tippy-box[data-theme='light'] .tippy-arrow {
+    color: #ffffff;
+}
+
 body {
     padding: 0;
     margin: 0;
@@ -49,12 +62,29 @@ img {
     vertical-align: top;
 }
 
+select {
+    -webkit-appearance: none;
+    appearance: none;
+    color: #000;
+}
+
+input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    color: #000;
+    text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+}
+
 input,
 select,
 textarea {
     background-color: #FFFFFF;
     border: 1px solid v.$colorLightGray;
-
+    border-radius: 0;
     line-height: 30px;
     padding: 0 5px;
     width: 100%;
@@ -69,6 +99,12 @@ textarea {
         background-color: lightgray;
         cursor: auto;
         opacity: 1;
+    }
+
+    @include mx.sp {
+        font-size: 13px;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
     }
 }
 
@@ -130,12 +166,67 @@ select {
 
 .warning {
     background-color: #fee4e4;
+
+    .building-room-line-under {
+        background-color: #fee4e4 !important;
+    }
 }
 
+
+.building-room-line-under {
+    // background-color: #FFF8DC;
+}
+
+
 .constraint {
-    background-color: #d7ffd7;
+    background-color: #06C755;
+
+    .building-room-line-under {
+        background-color: #06C755 !important;
+        ;
+    }
+}
+
+.status-no-connection {
+    background-color: #a9a9a9;
+    color: #ffffff;
+
+    .building-room-line-under {
+        background-color: #a9a9a9 !important;
+    }
+
+    a,
+    button,
+    p,
+    span,
+    label {
+        color: #ffffff;
+    }
+}
+
+.status-sold {
+    background-color: #ffa500;
+
+    .building-room-line-under {
+        background-color: #ffa500 !important;
+    }
 }
 
 .reminder {
     background-color: #ffe852;
+    color: #333333;
+
+    .building-room-line-under {
+        background-color: #ffe852 !important;
+    }
+
+    p {
+        color: #333333;
+    }
+
+    .building-room-line-under {
+        // span {
+        //     color: #333333;
+        // }
+    }
 }

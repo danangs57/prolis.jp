@@ -19,6 +19,7 @@ $(function () {
             const instance = tippy(element, {
                 content: tips,
                 allowHTML: true,
+                theme: "light",
             });
             window.tippy_instances.push(instance);
         });

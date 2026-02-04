@@ -46,11 +46,6 @@ export const postGetData = (url, csrfToken, param = {}) => {
 };
 export const toast = (text = "エラーが発生しました") => {
     $("#head-toast").text(text);
-    $("#head-toast").css({
-        "margin-left": -$("#head-toast").outerWidth() / 2 + "px",
-        "margin-top": -$("#head-toast").outerHeight() / 2 + "px",
-    });
-
     $("#head-toast").show();
     setTimeout(function () {
         $("#head-toast").fadeOut();
@@ -88,9 +83,14 @@ window.changeToggle = (
     const selectDom = $(`[jsToggleName='${name}'][jsToggleValue='${value}']`);
     if (type === "single") {
         $(`[jsToggleName='${name}'][jsToggleValue]`).hide();
-        $(doms).removeClass("select");
+        $(`[jsToggleTarget='${name}']`).removeClass("select");
+        $(`[jsToggleTarget='${name}'][data-default-select]`).removeAttr(
+            "data-default-select"
+        );
+        $(element).addClass("select");
+    } else {
+        $(element).toggleClass("select");
     }
-    $(element).toggleClass("select");
     //ViewTypeによって、表示の切り替え方を変更
     if (viewType === "slide") {
         //transitionがあると２重にアニメーションがかかるので削除
@@ -121,7 +121,31 @@ $(function () {
         $(target).slideToggle(300, function () {
             container_resize();
         });
+        $(this).blur();
     });
+
+    $("body").on("input change", ".clone_same_name", function () {
+        const name = $(this).attr("name");
+        if (!name) {
+            return;
+        }
+        const value = $(this).val();
+        $(".clone_same_name").each((_, element) => {
+            if (element === this) {
+                return;
+            }
+            if ($(element).attr("name") === name) {
+                if (element.tagName === "SELECT") {
+                    // For select, also trigger change in case it is necessary
+                    $(element).val(value).trigger("change");
+                } else {
+                    $(element).val(value);
+                }
+            }
+        });
+    });
+
+    $(".clone_same_name").trigger("change");
 
     /**
      * 全てのチェックボックスを選択
@@ -142,5 +166,31 @@ $(function () {
             $(`[name='${name}']`).length ===
             $(`[name='${name}']`).filter(":checked").length;
         $(target).prop("checked", is_all_checked);
+    });
+});
+$(function () {
+    const referrer = document.referrer;
+    const currentHost = location.host;
+
+    // 直前ページのドメインが現在と同じかチェック
+    const isSameDomain = referrer && new URL(referrer).host === currentHost;
+
+    if (!isSameDomain) {
+        // 異なるドメイン or リファラなし → 無効化
+        $(".history-back").addClass("disabled").css({
+            "pointer-events": "none",
+            opacity: "0.5",
+            cursor: "not-allowed",
+        });
+    } else {
+        // 同一ドメイン → 戻る処理を有効に
+        $(".history-back").on("click", function (e) {
+            e.preventDefault();
+            history.back();
+        });
+    }
+
+    $(".first-click").each(function () {
+        $(this).trigger("click");
     });
 });

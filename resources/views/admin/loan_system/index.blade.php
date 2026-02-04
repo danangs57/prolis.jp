@@ -1,35 +1,51 @@
-<x-managements.container>
-    <div class="loan_container">
+<x-managements.container :hideReminder="true">
+    <div class="loan_container sp_container">
         <div class="loan_container_in">
             <div class="loan_container_back_white">
                 <div class="left">
                     <p class="title">ローンシミュレーション</p>
                     <div class="input_area">
-                        <div class="input_area_item">
+                        <div class="input_area_item" style="width:100%">
                             <p class="input_area_item_title">購入価格</p>
-                            <p class="input_area_item_input">
-                                <input class="enter_next_focus"
-                                    name="purchase_price" type="number">
-                            </p>
+                            <div class="flex"
+                                style="calc(100% - 110px);align-items: center;flex: 1;">
+                                <p class="purchase_price_display"
+                                    style="width:50%">¥0</p>
+                                <p class="input_area_item_input"
+                                    style="width:50%;padding-right:0px">
+                                    <input class="enter_next_focus"
+                                        name="purchase_price" type="number"
+                                        min="0" step="1"
+                                        inputmode="numeric">
+                                </p>
+                            </div>
                         </div>
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済年数</p>
                             <p class="input_area_item_input">
                                 <select class="enter_next_focus"
                                     name="loan_year" type="number">
-                                    @for ($i = 1; $i <= 35; $i++)
+                                    @for ($i = 1; $i <= 50; $i++)
                                         <option value="{{ $i }}">
                                             {{ $i }}年</option>
                                     @endfor
                                 </select>
                             </p>
                         </div>
-                        <div class="input_area_item">
+                        <div class="input_area_item" style="width:100%">
                             <p class="input_area_item_title">金利(%)</p>
-                            <p class="input_area_item_input">
-                                <input class="enter_next_focus"
-                                    name="interest_rate" type="number">
-                            </p>
+                            <div class="flex"
+                                style="calc(100% - 110px);align-items: center;flex: 1;">
+                                <p class="interest_rate_display"
+                                    style="width:50%">-%</p>
+                                <p class="input_area_item_input"
+                                    style="width:50%;padding-right:0px">
+                                    <input class="enter_next_focus"
+                                        name="interest_rate" type="number"
+                                        min="0" step="0.01"
+                                        inputmode="numeric">
+                                </p>
+                            </div>
                         </div>
                         <div class="input_area_item">
                             <p class="input_area_item_title">返済方式</p>

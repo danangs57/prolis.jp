@@ -1,23 +1,23 @@
 <x-managements.container>
+
     <x-managements.main
-        sideName="{{ $building_room->building->name . '_' . $building_room->room_number }}">
-        <div class="flex"
+        sideSubName="所有者一覧/{{ $building_room->building->name . '_' . $building_room->room_number }}">
+        <div class="pc_div_flex sp_container building-room-edit-container flex"
+            data-reminder-exclude-building-room-id="{{ $building_room->id }}"
             style="height: auto;overflow: auto;flex: 1;align-items: start;">
-            <div
-                style="display: flex;width:calc(100% - 300px);align-items: stretch;margin-bottom:0px">
-                <div class="left-container"
-                    style="margin-right: 10px;height: auto;">
+            <div class="building-room-left-container">
+                <div class="left-container">
                     @include('admin.building_room.parts.building')
                 </div>
                 <div style="flex:1;box-sizing: border-box;">
-                    <x-managements.edit-form :data="$building_room"
+                    <x-managements.edit-form :data="$building_room" isMargin="false"
                         route="admin.building_room" :head="['基本情報']">
                         @include('admin.building_room.parts.index')
                     </x-managements.edit-form>
                 </div>
             </div>
-            <div class="right-container"
-                style="height: calc(100% - 30px);margin-bottom:30px">
+            <div class="right-container building-room-right-container"
+                style="">
                 @include('admin.building_room.parts.memo')
             </div>
         </div>

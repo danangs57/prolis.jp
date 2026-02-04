@@ -6,6 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\UserAuth;
+use App\Http\Middleware\RefreshAdminActivity;
 use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin_auth' => AdminAuth::class,
             'user_auth' => UserAuth::class,
+            'refresh_admin_activity' => RefreshAdminActivity::class,
         ]);
     })
     // CSRF除外

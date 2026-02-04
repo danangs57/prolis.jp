@@ -39,6 +39,24 @@ enum BuildingRoomStatusEnum: int
     }
 
     /**
+     * Resolve status enum while allowing empty inputs to map to null.
+     */
+    public static function fromNullable(int|string|null $value): ?self
+    {
+        if ($value === null || $value === '' || $value === 0 || $value === '0') {
+            return null;
+        }
+
+        $enum = self::tryFrom((int) $value);
+
+        if ($enum === null) {
+            throw new \ValueError(sprintf('%s is not a valid %s value', $value, self::class));
+        }
+
+        return $enum;
+    }
+
+    /**
      * type
      */
     public function type(): string
@@ -65,17 +83,17 @@ enum BuildingRoomStatusEnum: int
     public function bg_class(): string | null
     {
         return match ($this) {
-            self::NO_CONNECTION => null,
+            self::NO_CONNECTION => 'status-no-connection',
             self::COMPLAINT => 'warning',
             self::RE_APPOINTMENT => null,
-            self::PROSPECT => null,
+            self::PROSPECT => 'reminder',
             self::AGENCY_CONTRACT => null,
             self::CONTRACT => 'constraint',
-            self::SOLD => null,
+            self::SOLD => 'status-sold',
             self::TEL_FORBIDDEN => 'warning',
             self::BUYER => null,
-            self::PAYMENT_WAITING => null,
-            self::SELF_MANAGEMENT => null,
+            self::PAYMENT_WAITING => 'reminder',
+            self::SELF_MANAGEMENT => 'reminder',
             self::REGISTER_COPY_OBTAINED => null,
         };
     }

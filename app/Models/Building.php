@@ -17,7 +17,13 @@ class Building extends Authenticatable
 
     public function building_rooms()
     {
-        return $this->hasMany(BuildingRoom::class, 'building_id');
+        return $this->hasMany(BuildingRoom::class, 'building_id')
+            ->orderByRaw('CAST(room_number AS UNSIGNED) ASC');
+    }
+
+    public function import_files()
+    {
+        return $this->hasMany(BuildingImportFile::class)->orderBy('created_at', 'desc');
     }
 
     public function getPrefectureTypeLabelAttribute()

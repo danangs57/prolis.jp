@@ -1,8 +1,33 @@
 @charset "utf-8";
 @use "_/_variable" as v;
+@use "_/_mixin" as mx;
 
 .dashboard-container {
     display: flex;
+    height: 100%;
+    overflow-y: hidden;
+
+    @include mx.sp {
+        display: block;
+        height: calc(100% - 50px);
+        overflow: auto;
+        padding: 0px 10px;
+        padding-bottom: 20px;
+        overflow-y: auto;
+    }
+
+    .dashboard-container-inner {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        @include mx.sp {
+            height: auto;
+            overflow-y: auto;
+
+        }
+    }
 
     .container {
         box-shadow: 3px 3px 3px 2px rgba(0, 0, 0, 0.1);
@@ -21,6 +46,61 @@
         border-bottom: 2px solid v.$colorBlue;
         margin-bottom: 15px;
         color: v.$colorBlue;
+    }
+
+    .dashboard-search-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 6px 4px 6px;
+        border-radius: 999px;
+        background-color: #eef0f5;
+        margin-bottom: 15px;
+
+        &__input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0 0 0 0);
+        }
+
+        &__label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 5px 20px 3px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #5f6479;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease,
+                box-shadow 0.2s ease, transform 0.2s ease;
+            background-color: transparent;
+        }
+
+        &__icon {
+            font-size: 18px;
+        }
+
+        &__input:checked+&__label,
+        &__label.is-active {
+            color: v.$colorBlue;
+            font-weight: 700;
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            transform: translateY(-1px);
+        }
+
+        &__input:focus-visible+&__label {
+            box-shadow: 0 0 0 2px rgba(v.$colorBlue, 0.35);
+        }
     }
 
     .sub-title {
@@ -44,11 +124,27 @@
     .ranking-list {
         li {
             padding: 5px 0;
-            border-bottom: 1px solid gray;
+            font-weight: bold;
 
             &:last-child {
                 border-bottom: none;
             }
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: v.$colorBlue;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            margin-right: 6px;
+            vertical-align: middle;
+            line-height: 1;
         }
     }
 
@@ -69,12 +165,23 @@
 
                 >p {
                     flex: 1;
+                    font-weight: bold;
 
                     &:last-child {
                         text-align: right;
                     }
                 }
             }
+        }
+    }
+
+    .charge-container {
+        margin-left: 20px;
+        width: 250px;
+
+        @include mx.sp {
+            margin-left: 0px;
+            width: 100%;
         }
     }
 }

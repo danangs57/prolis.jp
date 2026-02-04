@@ -36,7 +36,7 @@ class BuildingRoomService
             }
         }
 
-        if ($building_room->owner) {
+        if ($building_room->owner ?? false) {
             $owner = $building_room->owner;
             $columns = Schema::getColumnListing('owners');
             foreach ($columns as $column) {
@@ -52,12 +52,48 @@ class BuildingRoomService
 
     public static function get_data($id, $where = null)
     {
-        $building_room = new BuildingRoom;
+        $query = BuildingRoom::query();
 
-        if ($id) $building_room = $building_room->where('id', $id);
-        if ($where) $building_room = $building_room->where($where);
+        if ($id) {
+            $query->where('id', $id);
+        }
+        if ($where) {
+            $query->where($where);
+        }
 
-        return $building_room->first();
+        return $query
+            ->with([
+                'building',
+                'owner.building_rooms',
+                'owners.owner',
+                'pastOwners.owner',
+                'latestDisplayMemo',
+                'latestDisplayMemos',
+                'building_room_reminder_not_completed_order_by_reminder_at',
+            ])
+            ->first();
+    }
+
+    /**
+     * 部屋詳細画面専用：必要最低限のみ eager load したデータを取得
+     */
+    public static function get_detail_data($id)
+    {
+        if (!$id) {
+            return null;
+        }
+
+        return BuildingRoom::query()
+            ->where('id', $id)
+            ->with([
+                'building',
+                'owner',
+                'owners.owner',
+                'pastOwners.owner',
+                'building_room_reminder_not_completed_order_by_reminder_at',
+                'building_room_memos_order_by_id_desc',
+            ])
+            ->first();
     }
 
     public static function get_all_data($where = null, bool $is_use_pagination = true)
@@ -65,7 +101,14 @@ class BuildingRoomService
         $building_rooms = new BuildingRoom;
 
         if ($where) $building_rooms = \ModelHelper::dbSearchAndSort($building_rooms, $where);
-        $building_rooms->with('building', 'owner.building_rooms');
+
+        $building_rooms = $building_rooms->with([
+            'building',
+            'owner.building_rooms',
+            'owners.owner',
+            'latestDisplayMemo',
+            'latestDisplayMemos',
+        ]);
         $building_rooms = $is_use_pagination ? $building_rooms->paginate(config('const.util.PAGE_NATION_COUNT')) : $building_rooms->get();
 
         return $building_rooms;
@@ -76,6 +119,12 @@ class BuildingRoomService
         $building_rooms = new BuildingRoom;
 
         if ($where) $building_rooms = \ModelHelper::dbSearchAndSort($building_rooms, $where);
+        // 物件名
+        if ($where['etc_searches']['building_name'] ?? false) {
+            $building_rooms = $building_rooms->whereHas('building', function ($query) use ($where) {
+                $query->where('name', 'like', '%' . $where['etc_searches']['building_name'] . '%');
+            });
+        }
 
         // 所有者名
         if ($where['etc_searches']['owner_name'] ?? false) {
@@ -126,7 +175,23 @@ class BuildingRoomService
             });
         }
 
-        $building_rooms = $building_rooms->paginate(config('const.util.PAGE_NATION_COUNT'));
+        // リマインダーがあるもの
+        if ($where['etc_searches']['is_reminder'] ?? false) {
+            $building_rooms = $building_rooms->whereHas('building_room_reminders_not_completed_order_by_id_desc');
+            $building_rooms = $building_rooms->where('charge_admin_id', Auth::guard('admin')->user()->id);
+        }
+        $building_rooms = $building_rooms->with([
+            'building',
+            'owner.building_rooms',
+            'owners.owner',
+            'latestDisplayMemo',
+            'latestDisplayMemos',
+        ]);
+
+        $building_rooms = $building_rooms
+            ->orderByRaw('(SELECT name FROM owners WHERE owners.id = building_rooms.owner_id) ASC')
+            ->orderBy('building_rooms.room_number')
+            ->paginate(config('const.util.PAGE_NATION_COUNT'));
 
         return $building_rooms;
     }
@@ -135,7 +200,8 @@ class BuildingRoomService
     public static function create_data($create_data_row, $update_columns = [])
     {
         $building_room = new BuildingRoom;
-        $create_data = \ModelHelper::dbColumFilter($create_data_row, self::TABLE_NAME);
+        $prepared_data = self::prepareAttributes($create_data_row);
+        $create_data = \ModelHelper::dbColumFilter($prepared_data, self::TABLE_NAME);
         $building_room = $building_room->create($create_data);
         self::create_search_note_column($building_room->id);
         return $building_room;
@@ -144,10 +210,47 @@ class BuildingRoomService
     public static function update_data($id, $update_data, $update_columns = [])
     {
         $building_room = new BuildingRoom;
-        $update_data = \ModelHelper::dbColumFilter($update_data, self::TABLE_NAME);
+        $prepared_data = self::prepareAttributes($update_data);
+        $update_data = \ModelHelper::dbColumFilter($prepared_data, self::TABLE_NAME);
         $building_room = $building_room::where('id', $id)->update($update_data);
         self::create_search_note_column($id);
         return $building_room;
+    }
+
+    private static function prepareAttributes(array $attributes): array
+    {
+        if (array_key_exists('area', $attributes)) {
+            $attributes['area'] = self::sanitizeAreaValue($attributes['area']);
+        }
+
+        return $attributes;
+    }
+
+    private static function sanitizeAreaValue($value)
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $stringValue = (string) $value;
+        $targets = [
+            'm2',
+            'M2',
+            'ｍ2',
+            'ｍ２',
+            'm２',
+            'M２',
+            'Ｍ2',
+            'Ｍ２',
+            'm²',
+            'M²',
+            'ｍ²',
+            'Ｍ²',
+            '㎡',
+        ];
+        $sanitized = str_replace($targets, '', $stringValue);
+
+        return trim($sanitized);
     }
 
     /**
@@ -155,15 +258,27 @@ class BuildingRoomService
      */
     public static function status_change($id, $status_type_id)
     {
+        $normalized_status_type_id = in_array($status_type_id, [null, '', '0', 0], true)
+            ? null
+            : (int) $status_type_id;
+
         $building_room = new BuildingRoom;
-        $building_room = $building_room::where('id', $id)->update(['status_type_id' => $status_type_id]);
+        $building_room = $building_room::where('id', $id)->update([
+            'status_type_id' => $normalized_status_type_id,
+        ]);
+
+        $building_room = new BuildingRoom;
+        $building_room = $building_room->find($id);
+        $building_room->charge_admin_id = Auth::guard('admin')->user()->id;
+        $building_room->save();
 
         $building_room_memo = new BuildingRoomMemo;
         $building_room_memo = $building_room_memo::create([
             'admin_id' => Auth::guard('admin')->user()->id,
             'building_room_id' => $id,
-            'status_type_id' => $status_type_id,
+            'status_type_id' => $normalized_status_type_id,
         ]);
+
 
         return $building_room_memo;
     }

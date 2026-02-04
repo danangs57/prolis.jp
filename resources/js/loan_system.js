@@ -94,6 +94,34 @@ $(function () {
         }
     });
 
+    $(document).on("input", '[name="purchase_price"]', function () {
+        const raw = $(this).val();
+        const numeric = parseInt(raw, 10);
+
+        if (Number.isFinite(numeric)) {
+            $(this).val(numeric);
+        }
+
+        const text = Number.isFinite(numeric)
+            ? `¥${numeric.toLocaleString()}`
+            : "¥0";
+
+        $(this)
+            .closest(".flex")
+            .find(".purchase_price_display")
+            .text(text);
+    });
+
+    $(document).on("input", '[name="interest_rate"]', function () {
+        const raw = $(this).val();
+        const numeric = parseFloat(raw);
+        const text = Number.isFinite(numeric) ? `${numeric} %` : "-%";
+        $(this)
+            .closest(".flex")
+            .find(".interest_rate_display")
+            .text(text);
+    });
+
     $(document).on("click", ".item_in_detail_toggle", function () {
         $(this).find(".toggle").toggleClass("open");
         $(this).next().slideToggle(200);

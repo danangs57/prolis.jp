@@ -20,13 +20,47 @@ class OwnerService
     }
     public static function get_all_data($where = null, bool $is_use_pagination = true)
     {
-        $owners = new Owner;
+        $owners = Owner::with([
+            'building_rooms.building',
+            'building_rooms.owner',
+            'building_rooms.owners.owner',
+        ]);
 
+        if ($where['etc_searches']['status_type_id'] ?? false) {
+            $owners = $owners->whereHas('building_rooms', function ($query) use ($where) {
+                $query->where('status_type_id', $where['etc_searches']['status_type_id']);
+            });
+        } else {
+            $owners = $owners->whereHas('building_rooms');
+        }
+        if ($where['etc_searches']['charge_admin_id'] ?? false) {
+            $owners = $owners->whereHas('building_rooms', function ($query) use ($where) {
+                $query->where('charge_admin_id', $where['etc_searches']['charge_admin_id']);
+            });
+        }
         if ($where) $owners = \ModelHelper::dbSearchAndSort($owners, $where);
         $owners = $is_use_pagination ? $owners->paginate(config('const.util.PAGE_NATION_COUNT')) : $owners->get();
 
         return $owners;
     }
+    public static function get_all_data_for_select($id = null)
+    {
+        $owner = new Owner;
+        if ($id) {
+            $owners = $owner->where('id', $id)->pluck('name', 'id');
+        } else {
+            $owners = Owner::pluck('name', 'id');
+        }
+
+        return $owners;
+    }
+    public static function get_all_data_raw()
+    {
+        $owners = Owner::with(['building_rooms.building', 'building_rooms.owner'])->get();
+
+        return $owners;
+    }
+
     public static function create_data($create_data_row, $update_columns = [])
     {
         $owner = new Owner;

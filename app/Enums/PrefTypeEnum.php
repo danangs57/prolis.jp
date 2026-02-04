@@ -51,6 +51,7 @@ enum PrefTypeEnum: int
     case MIZUHO = 45;     // 宮崎県
     case KAGOSHIMA = 46;  // 鹿児島県
     case OKINAWA = 47;    // 沖縄県
+    case OTHER = 48;      // その他
 
     /**
      * 日本語のラベルを取得
@@ -105,6 +106,7 @@ enum PrefTypeEnum: int
             self::MIZUHO => '宮崎県',
             self::KAGOSHIMA => '鹿児島県',
             self::OKINAWA => '沖縄県',
+            self::OTHER => '海外',
         };
     }
 
@@ -161,6 +163,7 @@ enum PrefTypeEnum: int
             self::MIZUHO => '宮崎',
             self::KAGOSHIMA => '鹿児島',
             self::OKINAWA => '沖縄',
+            self::OTHER => '海外',
         };
     }
 

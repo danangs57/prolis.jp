@@ -7,9 +7,12 @@
         @csrf
         <div class="head js-tab-head-area upsert-head">
             @foreach ($head as $key => $value)
-                <p @if ($key == 0) class="select" @endif
-                    onclick="changeToggle(this,'edit',{{ $key }})"
-                    jsToggleName="edit">
+                @php
+                    $tabClass = $key === 0 ? 'select' : '';
+                @endphp
+                <p @if ($tabClass !== '') class="{{ $tabClass }}" @endif
+                    data-target-value="{{ $key }}" jsToggleTarget="edit"
+                    onclick="changeToggle(this,'edit',{{ $key }})">
                     {{ $value }}
                 </p>
             @endforeach

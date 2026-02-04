@@ -21,6 +21,21 @@ class BuildingRoom extends Authenticatable
         return $this->belongsTo(Building::class, 'building_id');
     }
 
+    public function owners()
+    {
+        return $this->hasMany(BuildingRoomOwner::class, 'building_room_id')
+            ->where('is_history', false)
+            ->orderByDesc('is_main_owner')
+            ->orderBy('id');
+    }
+
+    public function pastOwners()
+    {
+        return $this->hasMany(BuildingRoomOwner::class, 'building_room_id')
+            ->where('is_history', true)
+            ->orderByDesc('updated_at');
+    }
+
     public function owner()
     {
         return $this->belongsTo(Owner::class);
@@ -28,9 +43,53 @@ class BuildingRoom extends Authenticatable
 
     public function building_room_memos_order_by_id_desc()
     {
-        return $this->hasMany(BuildingRoomMemo::class)->orderBy('id', 'desc');
+        return $this->hasMany(BuildingRoomMemo::class)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('id');
     }
 
+    public function getLatestDisplayMemoAttribute()
+    {
+        return $this->getRelationValue('latestDisplayMemo');
+    }
+
+    public function latestDisplayMemo()
+    {
+        return $this->hasOne(BuildingRoomMemo::class)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('id');
+    }
+
+    public function getLatestDisplayMemosAttribute()
+    {
+        return $this->getRelationValue('latestDisplayMemos');
+    }
+
+    public function latestDisplayMemos()
+    {
+        return $this->hasMany(BuildingRoomMemo::class)
+            ->orderByDesc('is_pinned')
+            ->orderByDesc('id')
+            ->limit(5);
+    }
+    public function building_room_reminders_not_completed_order_by_id_desc()
+    {
+        return $this->hasMany(BuildingRoomReminder::class)->whereNull('completed_at')->orderBy('reminder_at', 'asc');
+    }
+    public function building_room_reminders_order_by_id_desc()
+    {
+        return $this->hasMany(BuildingRoomReminder::class)->orderBy('id', 'desc');
+    }
+    public function building_room_reminders_completed_order_by_completed_at()
+    {
+        return $this->hasMany(BuildingRoomReminder::class)
+            ->whereNotNull('completed_at')
+            ->orderBy('completed_at', 'desc');
+    }
+    public function building_room_reminder_not_completed_order_by_reminder_at()
+    {
+        return $this->hasOne(BuildingRoomReminder::class)->whereNull('completed_at')->orderBy('reminder_at', 'asc');
+    }
     public function getStatusTypeLabelAttribute()
     {
         if ($this->status_type_id) {

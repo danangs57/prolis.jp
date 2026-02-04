@@ -1,14 +1,29 @@
-<div class="memo-item" csrf_token="{{ csrf_token() }}"
+@php
+    $pinIcon = asset(
+        $building_room_memo->is_pinned
+            ? 'images/icon/pin_on.svg'
+            : 'images/icon/pin_off.svg',
+    );
+@endphp
+<div class="memo-item {{ $building_room_memo->is_pinned ? 'is-pinned' : '' }}"
+    data-is_pinned="{{ $building_room_memo->is_pinned ? '1' : '0' }}"
+    data-memo-id="{{ $building_room_memo->id }}"
+    data-building-room-id="{{ $building_room_memo->building_room_id }}"
+    csrf_token="{{ csrf_token() }}"
     save_route="{{ route('admin.building_room.memo.save', ['building_room_memo_encrypt_id' => $building_room_memo->encrypt_id]) }}"
     delete_route="{{ route('admin.building_room.memo.delete', ['building_room_memo_encrypt_id' => $building_room_memo->encrypt_id]) }}">
+    <button class="memo-pin-btn" type="button" aria-label="対応記録のピン留め切替"
+        route="{{ route('admin.building_room.memo.pin_toggle', ['building_room_memo_encrypt_id' => $building_room_memo->encrypt_id]) }}">
+        <img src="{{ $pinIcon }}" alt="ピンアイコン">
+    </button>
     <div class="memo-item-in">
-        <div class="flex" style="margin-bottom: -10px">
+        <div class="flex" style="margin-bottom: 0px">
             <div style="box-sizing: border-box;width:120px">
                 <x-managements.form.select name="_status_type_id"
                     value="{{ $building_room_memo->status_type_id ?? '' }}"
                     selectType="enum" label="ステータス" :choices="\App\Enums\BuildingRoomStatusEnum::cases()" />
             </div>
-            <div style="box-sizing: border-box;width:120px;padding-right:0px">
+            <div style="box-sizing: border-box;width:110px;padding-right:0px">
                 <x-managements.form.select name="_phone_support_human_type_id"
                     value="{{ $building_room_memo->phone_support_human_type_id ?? '' }}"
                     selectType="enum" label="電話対応者" :choices="\App\Enums\PhoneSupportHumanEnum::cases()" />

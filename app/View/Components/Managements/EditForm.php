@@ -18,7 +18,9 @@ class EditForm extends Component
     public $fullRoute;
     public $isUpdateButton = true;
     public $isBackButton = true;
-    public function __construct($data, $route, $head, Request $request, $fullRoute = null, $isUpdateButton = true, $isBackButton = true)
+    public $isMargin = true;
+    public $firstClickKey = null;
+    public function __construct($data, $route, $head, Request $request, $fullRoute = null, $isUpdateButton = true, $isBackButton = true, $isMargin = true, $firstClickKey = null)
     {
         $request->formData = $data;
         $this->route = $route;
@@ -27,6 +29,8 @@ class EditForm extends Component
         $this->fullRoute = $fullRoute;
         $this->isUpdateButton = $isUpdateButton;
         $this->isBackButton = $isBackButton;
+        $this->isMargin = $isMargin;
+        $this->firstClickKey = $firstClickKey;
     }
 
     /**

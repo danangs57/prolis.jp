@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BuildingRoom;
 use App\Models\BuildingRoomMemo;
+use Illuminate\Support\Facades\Auth;
 
 class BuildingRoomMemoService
 {
@@ -30,11 +31,16 @@ class BuildingRoomMemoService
         return $building_room_memos;
     }
 
-    public static function create_data($create_data_row, $update_columns = [])
+    public static function create_data($create_data_row, $update_columns = [], $is_change_charge_admin_id = true)
     {
         $building_room_memo = new BuildingRoomMemo;
         $create_data = \ModelHelper::dbColumFilter($create_data_row, self::TABLE_NAME);
         $building_room_memo = $building_room_memo->create($create_data);
+
+        if ($is_change_charge_admin_id) {
+            $building_room_memo->building_room->charge_admin_id = Auth::guard('admin')->user()->id;
+            $building_room_memo->building_room->save();
+        }
         return $building_room_memo;
     }
 
@@ -43,6 +49,11 @@ class BuildingRoomMemoService
         $building_room_memo = new BuildingRoomMemo;
         $update_data = \ModelHelper::dbColumFilter($update_data, self::TABLE_NAME);
         $building_room_memo = $building_room_memo::where('id', $id)->update($update_data);
+
+        $building_room_memo = BuildingRoomMemo::find($id);
+        $building_room = BuildingRoom::find($building_room_memo->building_room_id);
+        $building_room->charge_admin_id = Auth::guard('admin')->user()->id;
+        $building_room->save();
         return $building_room_memo;
     }
 

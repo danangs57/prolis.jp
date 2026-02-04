@@ -1,5 +1,6 @@
 @charset "utf-8";
 @use "_/_variable" as v;
+@use "_/_mixin" as mx;
 
 #popup-container {
     position: fixed;
@@ -18,12 +19,13 @@
         transform: translate(-50%, -50%);
         background-color: white;
         padding: 20px;
-
-        min-width: 70vw;
-
         max-width: 80vw;
         max-height: 80vh;
         overflow: auto;
+
+        @include mx.sp {
+            width: 90vw;
+        }
 
         .basic_list {
             display: flex;
@@ -168,5 +170,28 @@
 
             }
         }
+
+        .close_btn {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background-color: black;
+            color: white;
+            width: 24px;
+            height: 20px;
+            cursor: pointer;
+            padding-bottom: 5px;
+
+            .material-icons {
+                margin: 0;
+            }
+        }
+    }
+}
+
+.staff-tab-head {
+    @include mx.sp {
+        margin-bottom: -17px !important;
+        margin-left: 10px;
     }
 }
